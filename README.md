@@ -100,6 +100,10 @@ Voice uses the LiveKit service configured in your server settings.
 Architecture and detailed reference: [project overview](KSCTowerNetwork-dev/docs/PROJECT_OVERVIEW.md) and [documentation index](KSCTowerNetwork-dev/docs/README.md). Maintainer publication checks are recorded in [repository setup](REPOSITORY_SETUP.md).
 
 
+## Support development
+
+This tool is open source. If it saves you time, you can support ongoing work through [GitHub Sponsors](https://github.com/sponsors/SpaceFoon).
+
 <a name="licenses-and-optional-assets"></a>
 
 ## ⚖️ Licenses and optional assets
