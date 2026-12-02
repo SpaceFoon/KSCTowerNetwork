@@ -46,7 +46,7 @@ Ground / Tower / Approach / CTAF / Guard / ATIS. Replaces the current one-room-p
 
 Tower controllers and moderators can re-tune other users' **voice frequency** — the realistic "contact KSC Ground 121.7" handoff for controllers, and the "get this griefer off Guard" tool for mods.
 
-> Scope reminder (see [GLOSSARY.md](docs/GLOSSARY.md) "Room"): this feature only moves a user between **frequency voice rooms** (`freq-*`). It does *not* eject them from their **tower session** (the lobby "room" that owns telemetry, hull-cam, chat, strip, and squawk). Their session is untouched; only their primary radio frequency changes.
+> Scope reminder (see [GLOSSARY.md](GLOSSARY.md) "Room"): this feature only moves a user between **frequency voice rooms** (`freq-*`). It does *not* eject them from their **tower session** (the lobby "room" that owns telemetry, hull-cam, chat, strip, and squawk). Their session is untouched; only their primary radio frequency changes.
 
 **Lifted into [PER_FREQUENCY_CHANNELS_PLAN.md](PER_FREQUENCY_CHANNELS_PLAN.md) section 6** since it shares the tune state machine, token reissue, and Redis key with self-tuning. Highlights: two modes — `suggest` (controller, pilot acknowledges with **Tune** / **Decline**, auto-applies after 8 s) and `force` (mod+, immediate, non-dismissable banner). Push delivered via LiveKit data message on Guard with SSE fallback. Self-tune always wins over a forced move (mods enforce, don't pin). Per-actor rate limits + abuse alerting on force-tune storms. Audit entry on every push for the operational timeline ([REAL_TOWER_ROADMAP.md](REAL_TOWER_ROADMAP.md) section 7).
 
