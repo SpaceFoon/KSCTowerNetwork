@@ -70,7 +70,7 @@ The first phase that needs backend changes - and the only phase that surfaces an
 
 - New telemetry field: `gps.activeWaypointId` (string, optional). The plugin POSTs this when the pilot has one selected so the controller can see what they're navigating to.
 - Tower button on each strip: "Direct to..." dropdown of the same waypoint list (also bundled or fetched from `/waypoints` endpoint - decide at build time).
-- Pushed via LiveKit data message (same channel as the move-user push in [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md) section 1.3a) with `suggest` semantics: pilot sees a banner ("Tower suggests: direct DESSY") with **Accept** / **Decline**, defaults to Accept after 8 s.
+- Pushed via LiveKit data message (same channel as the move-user push in [per-frequency-channels](../voice/per-frequency-channels/README.md) section 1.3a) with `suggest` semantics: pilot sees a banner ("Tower suggests: direct DESSY") with **Accept** / **Decline**, defaults to Accept after 8 s.
 - Audit entry on every push, same shape as the move-user audit.
 - No `force` mode - controllers can't seize the GPS. They can ask only.
 
@@ -188,5 +188,5 @@ Cosmetic "I want a VOR needle in my cockpit" isn't enough - that's a separate pl
 ## Cross-cutting notes
 
 - **Settings hygiene**: each new toggle (GPS panel show/hide, units, hot-spot threshold) should land under one named feature flag, per the same rule called out in [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md) "Cross-cutting risks." Don't add three independent booleans.
-- **Beacon coupling**: any new instrument that consumes telemetry from the publisher should treat `BeaconActive=false` as "NO FIX" or equivalent, never as zeroed-out fake data. Document the convention in [PROJECT_OVERVIEW.md](../../architecture/PROJECT_OVERVIEW.md) when this plan ships.
+- **Beacon coupling**: any new instrument that consumes telemetry from the publisher should treat `BeaconActive=false` as "NO FIX" or equivalent, never as zeroed-out fake data. Document the convention in [project-overview](../../architecture/project-overview/README.md) when this plan ships.
 - **Wire-shape stability**: the `temperature` and `gps` blocks are the first new top-level objects since the original payload locked. Be conservative - add fields nullable, never rename, never reuse names. Backend schema additions go in the same PR as the publisher change so the wire never lies.

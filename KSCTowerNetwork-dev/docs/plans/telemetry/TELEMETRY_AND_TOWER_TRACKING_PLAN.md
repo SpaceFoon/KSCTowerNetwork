@@ -85,7 +85,3 @@ This document captures **planned** features for KSCTowerNetwork: (1) optional in
 - **Room definition:** Is “50 in a room” the **LiveKit voice room**, a **chat session**, or a **logical community**? Tracking UI should key off **tower sessions** (`sessionId`), not voice participant count.
 - **Privacy:** Whether non-assigned tower users may see all active telemetry or only assigned sessions—product decision.
 - **Map:** Optional second phase: 2D map per body (lat/lon plot) using the same aggregate API.
-
----
-
-*Last updated: 2026-04-09 — planning document only; not yet implemented.*

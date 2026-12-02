@@ -53,7 +53,7 @@ Router is in `App.tsx`. Routes:
 The lobby's **`GET /v1/lobby/rooms`** list omits soft-closed sessions. Besides
 the pilot/controller **Close** button, the backend may close a room after
 telemetry silence (`PILOT_IDLE_CLOSE_SECONDS` / `PILOT_IDLE_SWEEP_INTERVAL_SECONDS`
-in [SETTINGS_REFERENCE.md](../reference/SETTINGS_REFERENCE.md#telemetry)) — see
+in [settings-reference](../reference/settings-reference/backend-env.md#telemetry)) — see
 [TROUBLESHOOTING.md → Lobby and tower sessions](../../operations/TROUBLESHOOTING.md#lobby-and-tower-sessions).
 
 `AppShell.tsx` wraps every authenticated route with the persistent header

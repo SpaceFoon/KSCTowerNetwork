@@ -191,7 +191,7 @@ tables and profiling notes.
    encode. Stale (>10 s) frames return `503 {reason: "los"}` so the UI can
    distinguish "lost feed" from "no such session".
 
-See [BACKEND.md → HullCam pipeline](components/BACKEND.md#hullcam-pipeline) for the
+See [backend → HullCam pipeline](components/backend/hullcam-transport-and-limits.md#hullcam-pipeline) for the
 full set of limits, sizes, and tunables.
 
 ### ACARS / chat

@@ -1250,7 +1250,7 @@ namespace KSCTowerNetwork
             // --- Mods (radiation, Kerbalism life-support, CommNet) ---------------
             // Top-level radiation/radiationAvailable kept for one release of
             // back-compat with consumers that haven't migrated to the kerbalism
-            // namespace yet (per docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md §2). The full
+            // namespace yet (per docs/plans/telemetry/kerbalism-telemetry/plugin-burndown-and-probe.md §2). The full
             // Kerbalism block (life support + per-crew dose + storm) goes
             // through AppendKerbalismBlock — the consumer prefers the namespaced
             // version when both are present.
@@ -2658,10 +2658,10 @@ namespace KSCTowerNetwork
         /// }
         /// </code>
         ///
-        /// Brought forward from docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md Phase 4: the Tower
+        /// Brought forward from docs/plans/telemetry/kerbalism-telemetry/alerts-and-life-support.md Phase 4: the Tower
         /// Desk renders these fields directly so the controller can ask "how
         /// many days of food left?" without waiting on the deferred CapCom
-        /// seat from docs/plans/positions/MISSION_OPS_SEATS_PLAN.md.
+        /// seat from docs/plans/positions/mission-ops-seats/seat-desks.md.
         /// </summary>
         private static void AppendKerbalismBlock(StringBuilder sb, Vessel v, bool first)
         {

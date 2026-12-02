@@ -7,4 +7,4 @@ Hosting, deploying, releasing and fixing running systems.
 - [DEPLOYMENT.md](DEPLOYMENT.md): Production and community-server deployment, client and server
 - [RELEASING.md](RELEASING.md): Build and publish client and server ZIPs
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md): Symptom-first lookup for specific failures
-- [REVIEW_AND_TROUBLESHOOTING.md](REVIEW_AND_TROUBLESHOOTING.md): Security review findings plus common debugging walkthroughs
+- [review-and-troubleshooting](review-and-troubleshooting): Security review findings plus common debugging walkthroughs

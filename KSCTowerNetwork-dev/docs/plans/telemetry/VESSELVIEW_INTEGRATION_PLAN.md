@@ -8,7 +8,7 @@ Give web Tower Desk controllers a "schematic of the inbound vessel" view so they
 
 There are three plausible ways to deliver that view. They are not equivalent in cost, fidelity, or fragility, so this doc evaluates all three and picks one for v1.
 
-Cross-references: extends the per-pilot tile family in [GHOSTS_AND_TOWER_VIEW_PLAN.md](GHOSTS_AND_TOWER_VIEW_PLAN.md) Part B, reuses the JPEG upload path from [TowerHullCamRelay.cs](../../../PluginSrc/TowerHullCamRelay.cs), and reuses the reflection-into-an-optional-mod pattern from [TowerKosScreenAutoCapture.cs](../../../PluginSrc/TowerKosScreenAutoCapture.cs).
+Cross-references: extends the per-pilot tile family in [GHOSTS_AND_TOWER_VIEW_PLAN.md](ghosts-and-tower-view/README.md) Part B, reuses the JPEG upload path from [TowerHullCamRelay.cs](../../../PluginSrc/TowerHullCamRelay.cs), and reuses the reflection-into-an-optional-mod pattern from [TowerKosScreenAutoCapture.cs](../../../PluginSrc/TowerKosScreenAutoCapture.cs).
 
 ---
 
@@ -118,7 +118,7 @@ Exit: descriptions match what the player actually sees in-game. (No CKAN edits n
 }
 ```
 
-- `GET /v1/tower/vessel-schematic/{sessionId}` - returns the latest manifest for the session, or 404. Auth-gated to any authenticated user (same shape as `/active-aircraft` in [GHOSTS_AND_TOWER_VIEW_PLAN.md](GHOSTS_AND_TOWER_VIEW_PLAN.md) Phase 1).
+- `GET /v1/tower/vessel-schematic/{sessionId}` - returns the latest manifest for the session, or 404. Auth-gated to any authenticated user (same shape as `/active-aircraft` in [GHOSTS_AND_TOWER_VIEW_PLAN.md](ghosts-and-tower-view/README.md) Phase 1).
 - Wire both endpoints into `backend/src/routes/api.ts`. Add a repo accessor in `backend/src/services/repository.ts`.
 
 Exit: `curl -X POST` with a hand-crafted manifest comes back from the GET unchanged; oversized body returns 413; missing manifest returns 404.

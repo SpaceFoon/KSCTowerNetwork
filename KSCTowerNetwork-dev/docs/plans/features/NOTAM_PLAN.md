@@ -18,7 +18,7 @@ Lifted from [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md) sect
 - **Single source of truth for ATIS.** The ATIS service from [ATIS_PLAN.md](../voice/ATIS_PLAN.md) reads active NOTAMs and formats them at the end of the broadcast (after weather, runway, altimeter). One feed, one truth.
 - **Cheap to ship.** CRUD + a small UI + an ATIS hook. No real-time push needed in v1 - NOTAMs change on minute-scale, not second-scale; cache TTL covers it.
 
-Cross-references: [ATIS_PLAN.md](../voice/ATIS_PLAN.md) (ATIS auto-quotes active NOTAMs), [RUNWAY_LOCKS_PLAN.md](../positions/RUNWAY_LOCKS_PLAN.md) (`closure` severity can mark a runway visually), [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md) (NOTAMs can target a frequency), [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) section 7 (timeline persistence), [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md).
+Cross-references: [ATIS_PLAN.md](../voice/ATIS_PLAN.md) (ATIS auto-quotes active NOTAMs), [RUNWAY_LOCKS_PLAN.md](../positions/RUNWAY_LOCKS_PLAN.md) (`closure` severity can mark a runway visually), [per-frequency-channels](../voice/per-frequency-channels/README.md) (NOTAMs can target a frequency), [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) section 7 (timeline persistence), [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md).
 
 ---
 
@@ -60,7 +60,7 @@ Validation:
 
 - `body` non-empty, ≤500 chars; reject HTML / markdown rendering (display as plain text).
 - `affectedRunwayIds` must reference real ids in [RUNWAY_LOCKS_PLAN.md](../positions/RUNWAY_LOCKS_PLAN.md)'s `runways.json`.
-- `affectedFrequencyIds` must reference real ids in [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md)'s `frequencies.json`.
+- `affectedFrequencyIds` must reference real ids in [per-frequency-channels](../voice/per-frequency-channels/README.md)'s `frequencies.json`.
 - `effectiveUntilMs > effectiveFromMs` if set; max window 30 days (forces re-issuance for long-lived items, prevents zombie NOTAMs).
 - `severity = closure` requires `affectedRunwayIds` non-empty.
 

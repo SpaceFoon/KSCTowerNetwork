@@ -9,7 +9,7 @@ Catalog of immersion / role-play features that extend KSCTowerNetwork beyond pur
 This is a *companion* to:
 
 - [REAL_TOWER_ROADMAP.md](REAL_TOWER_ROADMAP.md) - the authoritative ATC mechanics roadmap.
-- [GHOSTS_AND_TOWER_VIEW_PLAN.md](telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md) - in-game ghost traffic + tower hull-cam.
+- [ghosts-and-tower-view](telemetry/ghosts-and-tower-view/README.md) - in-game ghost traffic + tower hull-cam.
 - [TELEMETRY_AND_TOWER_TRACKING_PLAN.md](telemetry/TELEMETRY_AND_TOWER_TRACKING_PLAN.md) - aggregate telemetry surface.
 - [VOICE_IMPLEMENTATION_PLAN.md](../archive/VOICE_IMPLEMENTATION_PLAN.md) - voice + Kerbalizer.
 
@@ -40,7 +40,7 @@ Auto-generated `"Kerbin Space Center Information Alpha. Time 1342 Zulu. Wind 270
 
 Ground / Tower / Approach / CTAF / Guard / ATIS. Replaces the current one-room-per-session model with persistent frequency rooms; each user has one primary (transmit) and N monitors (listen-only).
 
-**Lifted into its own implementation plan: [PER_FREQUENCY_CHANNELS_PLAN.md](voice/PER_FREQUENCY_CHANNELS_PLAN.md).** Highlights: declarative `frequencies.json` config, `issueLiveKitToken` extended to multi-room grants, Redis-backed tuning state, sub-second tune knob feel, ATIS frequency move folded in, prereq for handoff (roadmap section 6) and the multi-role expansion in section 4 below.
+**Lifted into its own implementation plan: [per-frequency-channels](voice/per-frequency-channels/README.md).** Highlights: declarative `frequencies.json` config, `issueLiveKitToken` extended to multi-room grants, Redis-backed tuning state, sub-second tune knob feel, ATIS frequency move folded in, prereq for handoff (roadmap section 6) and the multi-role expansion in section 4 below.
 
 ### 1.3a Controller / mod move-user ("contact Tower 118.5")
 
@@ -48,7 +48,7 @@ Tower controllers and moderators can re-tune other users' **voice frequency** �
 
 > Scope reminder (see [GLOSSARY.md](../GLOSSARY.md) "Room"): this feature only moves a user between **frequency voice rooms** (`freq-*`). It does *not* eject them from their **tower session** (the lobby "room" that owns telemetry, hull-cam, chat, strip, and squawk). Their session is untouched; only their primary radio frequency changes.
 
-**Lifted into [PER_FREQUENCY_CHANNELS_PLAN.md](voice/PER_FREQUENCY_CHANNELS_PLAN.md) section 6** since it shares the tune state machine, token reissue, and Redis key with self-tuning. Highlights: two modes — `suggest` (controller, pilot acknowledges with **Tune** / **Decline**, auto-applies after 8 s) and `force` (mod+, immediate, non-dismissable banner). Push delivered via LiveKit data message on Guard with SSE fallback. Self-tune always wins over a forced move (mods enforce, don't pin). Per-actor rate limits + abuse alerting on force-tune storms. Audit entry on every push for the operational timeline ([REAL_TOWER_ROADMAP.md](REAL_TOWER_ROADMAP.md) section 7).
+**Lifted into [per-frequency-channels](voice/per-frequency-channels/README.md) section 6** since it shares the tune state machine, token reissue, and Redis key with self-tuning. Highlights: two modes — `suggest` (controller, pilot acknowledges with **Tune** / **Decline**, auto-applies after 8 s) and `force` (mod+, immediate, non-dismissable banner). Push delivered via LiveKit data message on Guard with SSE fallback. Self-tune always wins over a forced move (mods enforce, don't pin). Per-actor rate limits + abuse alerting on force-tune storms. Audit entry on every push for the operational timeline ([REAL_TOWER_ROADMAP.md](REAL_TOWER_ROADMAP.md) section 7).
 
 **Dual-name + nav-code path:** the same plan extends the frequency schema with a short English `shortName` (e.g. `stock2`, `RSS-twr`, `guard`) and a globally-unique 3-or-4-digit `navCode` (e.g. `185`). The number is the lingua franca: a controller types just `185` in the room chat and the chat parser converts it into a suggested tune-push to every pilot they're talking to; a pilot punches `185` into the in-game radio's nav keypad and self-tunes. Squawk codes (`7700` / `7600` / `7500` / `1200`) are reserved and never assignable as nav codes.
 
@@ -100,7 +100,7 @@ Assignable transponder code per session, with emergency code semantics (7700 / 7
 
 Quick "fuel remaining 00:42, souls 5" RP card the tower can request.
 
-**Lifted into its own implementation plan: [KERBALISM_TELEMETRY_PLAN.md](telemetry/KERBALISM_TELEMETRY_PLAN.md).** Highlights: stock-derived `fuelSecondsRemaining` + `ecSecondsRemaining` (no Kerbalism dependency, ships in Phase 2), bundled with the Kerbalism failure-event plumbing and the deferred life-support / habitat / crew-health / storm telemetry that the mission-ops seats consume. Tower button on the strip = "request POB/fuel/EC"; pilot's plugin auto-replies with the next telemetry tick + a chat message.
+**Lifted into its own implementation plan: [kerbalism-telemetry](telemetry/kerbalism-telemetry/README.md).** Highlights: stock-derived `fuelSecondsRemaining` + `ecSecondsRemaining` (no Kerbalism dependency, ships in Phase 2), bundled with the Kerbalism failure-event plumbing and the deferred life-support / habitat / crew-health / storm telemetry that the mission-ops seats consume. Tower button on the strip = "request POB/fuel/EC"; pilot's plugin auto-replies with the next telemetry tick + a chat message.
 
 ### 2.5 Aircraft type / weight class chip
 
@@ -160,15 +160,15 @@ When a controller hands off (roadmap section 6), auto-generate a summary: active
 
 ## 4. Multi-role expansion (new seats at the desk)
 
-All of these depend on per-frequency channels (1.3) and tower-scoped active-aircraft (the endpoint introduced in [GHOSTS_AND_TOWER_VIEW_PLAN.md](telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md) Phase 1).
+All of these depend on per-frequency channels (1.3) and tower-scoped active-aircraft (the endpoint introduced in [ghosts-and-tower-view](telemetry/ghosts-and-tower-view/README.md) Phase 1).
 
-**4.4 / 4.5 / 4.6 are lifted as a single multi-seat pack into [MISSION_OPS_SEATS_PLAN.md](positions/MISSION_OPS_SEATS_PLAN.md)** with one important twist on top of [GROUND_SEAT_PLAN.md](positions/GROUND_SEAT_PLAN.md)'s `controllerScopes`: a single tower controller can hold *multiple* of these positions concurrently (Tower + RSO + CapCom at the same time), not just swap between them. Active-TX position selector drives voice routing; alert/strip filters are the union of held positions. Each seat-specific section below cross-links the same plan.
+**4.4 / 4.5 / 4.6 are lifted as a single multi-seat pack into [mission-ops-seats](positions/mission-ops-seats/README.md)** with one important twist on top of [GROUND_SEAT_PLAN.md](positions/GROUND_SEAT_PLAN.md)'s `controllerScopes`: a single tower controller can hold *multiple* of these positions concurrently (Tower + RSO + CapCom at the same time), not just swap between them. Active-TX position selector drives voice routing; alert/strip filters are the union of held positions. Each seat-specific section below cross-links the same plan.
 
 ### 4.1 Ground controller seat
 
 Owns taxi clearances and pushback, separate from Tower.
 
-**Lifted into its own implementation plan: [GROUND_SEAT_PLAN.md](positions/GROUND_SEAT_PLAN.md).** Highlights: `controllerScopes` sub-capability on the existing `controller` role, declarative `requiredScope` per position, server-side `stripPhase` detector + `stripFilters` (ground-domain / air-domain / boundary window), per-transition write-scope enforcement on `runwayLocks`, scope-aware variant of TowerDesk with auto-tuned Ground frequency. First real exercise of [HANDOFF_PLAN.md](positions/HANDOFF_PLAN.md) + [PER_FREQUENCY_CHANNELS_PLAN.md](voice/PER_FREQUENCY_CHANNELS_PLAN.md) + [RUNWAY_LOCKS_PLAN.md](positions/RUNWAY_LOCKS_PLAN.md) together.
+**Lifted into its own implementation plan: [GROUND_SEAT_PLAN.md](positions/GROUND_SEAT_PLAN.md).** Highlights: `controllerScopes` sub-capability on the existing `controller` role, declarative `requiredScope` per position, server-side `stripPhase` detector + `stripFilters` (ground-domain / air-domain / boundary window), per-transition write-scope enforcement on `runwayLocks`, scope-aware variant of TowerDesk with auto-tuned Ground frequency. First real exercise of [HANDOFF_PLAN.md](positions/HANDOFF_PLAN.md) + [per-frequency-channels](voice/per-frequency-channels/README.md) + [RUNWAY_LOCKS_PLAN.md](positions/RUNWAY_LOCKS_PLAN.md) together.
 
 ### 4.2 Approach / Departure seat
 
@@ -189,19 +189,19 @@ IFR-style clearance copy ("cleared to KKSC2, climb maintain FL120, squawk 4521")
 
 For rocket ops. Different fantasy, same infrastructure.
 
-**Covered by [MISSION_OPS_SEATS_PLAN.md](positions/MISSION_OPS_SEATS_PLAN.md) Phase 2.** Highlights: dedicated Range Safety Desk variant (trajectory tape, downrange distance, exclusion-zone polygon editor on the map), HOLD / SCRUB / ABORT buttons (ABORT is a critical alert + LiveKit data message, not an auto-fired `ActionGroup.Abort`), phase-of-flight chip (PRE-LAUNCH → LIFTOFF → MAX-Q → ORBIT-INSERTION). HOLD / SCRUB tie into [TowerCountdownState.cs](../../PluginSrc/TowerCountdownState.cs).
+**Covered by [mission-ops-seats](positions/mission-ops-seats/README.md) Phase 2.** Highlights: dedicated Range Safety Desk variant (trajectory tape, downrange distance, exclusion-zone polygon editor on the map), HOLD / SCRUB / ABORT buttons (ABORT is a critical alert + LiveKit data message, not an auto-fired `ActionGroup.Abort`), phase-of-flight chip (PRE-LAUNCH → LIFTOFF → MAX-Q → ORBIT-INSERTION). HOLD / SCRUB tie into [TowerCountdownState.cs](../../PluginSrc/TowerCountdownState.cs).
 
 ### 4.5 Recovery / SAR coordinator
 
 Once a vessel splashes down, switches to recovery mode.
 
-**Covered by [MISSION_OPS_SEATS_PLAN.md](positions/MISSION_OPS_SEATS_PLAN.md) Phase 3.** Highlights: splashdown auto-trigger off the existing `situation` field, drift-estimate ellipse on the map (last-known surface velocity, configurable per-minute decay), recovery-state lifecycle (SPLASHED → DRIFTING → RECOVERED → LOST), pinned SAR coordination chat with auto-prefilled splashdown coords + crew manifest.
+**Covered by [mission-ops-seats](positions/mission-ops-seats/README.md) Phase 3.** Highlights: splashdown auto-trigger off the existing `situation` field, drift-estimate ellipse on the map (last-known surface velocity, configurable per-minute decay), recovery-state lifecycle (SPLASHED → DRIFTING → RECOVERED → LOST), pinned SAR coordination chat with auto-prefilled splashdown coords + crew manifest.
 
 ### 4.6 CapCom (mission control)
 
 Single-pilot voice channel with mission elapsed time overlay.
 
-**Covered by [MISSION_OPS_SEATS_PLAN.md](positions/MISSION_OPS_SEATS_PLAN.md) Phase 4.** Highlights: per-mission *dynamic* position (auto-provisioned when a crewed vessel reaches orbit, auto-archived 5 min after landing — not a fixed entry in `positions.json`), private LiveKit subroom per mission, MET clock from `universalTime`, crew manifest with per-crew dose + stress chips when [KERBALISM_TELEMETRY_PLAN.md](telemetry/KERBALISM_TELEMETRY_PLAN.md) Phase 4 is enabled, annotation log piped to the timeline. Concurrent-positions model means one user can be CapCom for multiple missions at once (subject to the per-user position cap).
+**Covered by [mission-ops-seats](positions/mission-ops-seats/README.md) Phase 4.** Highlights: per-mission *dynamic* position (auto-provisioned when a crewed vessel reaches orbit, auto-archived 5 min after landing — not a fixed entry in `positions.json`), private LiveKit subroom per mission, MET clock from `universalTime`, crew manifest with per-crew dose + stress chips when [kerbalism-telemetry](telemetry/kerbalism-telemetry/README.md) Phase 4 is enabled, annotation log piped to the timeline. Concurrent-positions model means one user can be CapCom for multiple missions at once (subject to the per-user position cap).
 
 ---
 
@@ -241,7 +241,7 @@ Scripted JSON: "engine failure on takeoff", "go-around for runway incursion", "t
 
 - Tower runs from [AdminDesk.tsx](../../web/src/pages/AdminDesk.tsx).
 - Scenario engine pushes timed events (alerts, weather changes, fake traffic ghosts) into the room.
-- Reuses ghost fleet from [GHOSTS_AND_TOWER_VIEW_PLAN.md](telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md) for scripted "intruder" aircraft.
+- Reuses ghost fleet from [ghosts-and-tower-view](telemetry/ghosts-and-tower-view/README.md) for scripted "intruder" aircraft.
 
 ---
 
@@ -251,7 +251,7 @@ Scripted JSON: "engine failure on takeoff", "go-around for runway incursion", "t
 
 Replace `Kerbal-1234` with `Bobcat 7` / `Jeb Air 101`.
 
-**Combined with 2.3 into one implementation plan: [IDENTITY_PLAN.md](features/IDENTITY_PLAN.md).** Per-account (not per-session) callsign with regex validation, case-insensitive uniqueness, reserved-prefix denylist (cross-coordinated with `KSC-TOWER-*` from [GHOSTS_AND_TOWER_VIEW_PLAN.md](telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md)), and a sweep of every UI surface that currently shows raw session ids.
+**Combined with 2.3 into one implementation plan: [IDENTITY_PLAN.md](features/IDENTITY_PLAN.md).** Per-account (not per-session) callsign with regex validation, case-insensitive uniqueness, reserved-prefix denylist (cross-coordinated with `KSC-TOWER-*` from [ghosts-and-tower-view](telemetry/ghosts-and-tower-view/README.md)), and a sweep of every UI surface that currently shows raw session ids.
 
 ### 6.2 Airline / agency liveries
 
@@ -269,7 +269,7 @@ Kerbin time on every desk header.
 
 ### 6.4 Tower webcam (cosmetic)
 
-Already covered as the *primary* deliverable in [GHOSTS_AND_TOWER_VIEW_PLAN.md](telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md). Cross-referenced here for completeness.
+Already covered as the *primary* deliverable in [ghosts-and-tower-view](telemetry/ghosts-and-tower-view/README.md). Cross-referenced here for completeness.
 
 ### 6.5 NOTAM board
 

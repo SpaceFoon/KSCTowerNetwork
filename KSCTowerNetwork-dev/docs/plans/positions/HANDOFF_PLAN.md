@@ -6,7 +6,7 @@
 
 Implement controller-to-controller handoff with an auto-generated relief brief: when one controller hands a position to another, the inbound controller sees a modal summarizing active runway, pattern traffic, current ATIS letter, open strips, and outstanding alerts. Inbound clicks **Acknowledge** to complete the handoff; the brief is persisted to the timeline.
 
-This is the manual-first prerequisite for [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) section 6 (formal handoff mechanics) and a natural follow-on to [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md) (you can only hand off a *position*, and a position is a frequency + a strip filter).
+This is the manual-first prerequisite for [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) section 6 (formal handoff mechanics) and a natural follow-on to [per-frequency-channels](../voice/per-frequency-channels/README.md) (you can only hand off a *position*, and a position is a frequency + a strip filter).
 
 Lifted from [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md) section 3.6.
 
@@ -18,9 +18,9 @@ Lifted from [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md) sect
 - **Manual transition with a generated brief.** No "auto handoff at shift change" magic. Outgoing initiates; incoming accepts; both sides see the brief.
 - **Brief is a snapshot, not a live view.** Frozen at handoff request time so both sides are looking at the same picture during verbal readback.
 - **Everything is logged.** Even rejected or expired handoffs leave a timeline trail.
-- **Reuses existing pieces.** Frequencies from [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md), runway state from [RUNWAY_LOCKS_PLAN.md](RUNWAY_LOCKS_PLAN.md), ATIS letter from [ATIS_PLAN.md](../voice/ATIS_PLAN.md), alerts from [COMMS_SAFETY_PLAN.md](../voice/COMMS_SAFETY_PLAN.md), strips from the existing tower-aircraft endpoint.
+- **Reuses existing pieces.** Frequencies from [per-frequency-channels](../voice/per-frequency-channels/README.md), runway state from [RUNWAY_LOCKS_PLAN.md](RUNWAY_LOCKS_PLAN.md), ATIS letter from [ATIS_PLAN.md](../voice/ATIS_PLAN.md), alerts from [COMMS_SAFETY_PLAN.md](../voice/COMMS_SAFETY_PLAN.md), strips from the existing tower-aircraft endpoint.
 
-Cross-references: [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) sections 6 (handoff) + 7 (timeline), [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md), [RUNWAY_LOCKS_PLAN.md](RUNWAY_LOCKS_PLAN.md), [ATIS_PLAN.md](../voice/ATIS_PLAN.md), [COMMS_SAFETY_PLAN.md](../voice/COMMS_SAFETY_PLAN.md), [IDENTITY_PLAN.md](../features/IDENTITY_PLAN.md) (callsigns appear in the brief).
+Cross-references: [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) sections 6 (handoff) + 7 (timeline), [per-frequency-channels](../voice/per-frequency-channels/README.md), [RUNWAY_LOCKS_PLAN.md](RUNWAY_LOCKS_PLAN.md), [ATIS_PLAN.md](../voice/ATIS_PLAN.md), [COMMS_SAFETY_PLAN.md](../voice/COMMS_SAFETY_PLAN.md), [IDENTITY_PLAN.md](../features/IDENTITY_PLAN.md) (callsigns appear in the brief).
 
 ---
 
@@ -48,7 +48,7 @@ Declarative `backend/data/positions.json`:
 ]
 ```
 
-Loaded by a new `backend/src/services/positions.ts`. Frequencies referenced here must exist in [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md)'s `frequencies.json`.
+Loaded by a new `backend/src/services/positions.ts`. Frequencies referenced here must exist in [per-frequency-channels](../voice/per-frequency-channels/README.md)'s `frequencies.json`.
 
 ### Position ownership (Redis)
 
@@ -262,7 +262,7 @@ Exit: handoff history visible from a "shift log" view; plugin shows current cont
 | Handoff sent to wrong recipient | Recipient picker shows online controller list with callsigns + position; reject + reason path is fast. |
 | Brief grows huge with many strips | 50-strip cap with `+N more`; strips sorted by recency. |
 | Brief stale by ack time | Acceptable - that's the point of the snapshot. Inbound calls "live" view (same TowerDesk) immediately after ack. |
-| Voice didn't auto-tune to the new position | Out of scope intentionally; toast prompts manual tune. Future automation lives in [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md). |
+| Voice didn't auto-tune to the new position | Out of scope intentionally; toast prompts manual tune. Future automation lives in [per-frequency-channels](../voice/per-frequency-channels/README.md). |
 | Position abandoned during emergency | Mods can force-release; force-release auto-creates an `unowned-during-alert` warning on the alerts feed. |
 | Outgoing controller dishonestly omits a flag in the note | Brief auto-pulls flagged strips and unresolved alerts regardless of note - the note can't hide them. |
 | Handoff during ATIS letter rotation | Brief captures the letter at snapshot; if it changes mid-ack the inbound sees a small "ATIS rotated to D" toast on accept. |

@@ -9,8 +9,8 @@ you measure your own fleet.
 Pair with:
 
 - [ARCHITECTURE.md → Ports, firewall, live transport](ARCHITECTURE.md#ports-firewall-and-live-transport)
-- [SETTINGS_REFERENCE.md](reference/SETTINGS_REFERENCE.md) (plugin `settings.cfg` + backend `.env`)
-- [BACKEND.md → Logging](components/BACKEND.md#logging) (`httpRequestLogSilence.ts`)
+- [settings-reference](reference/settings-reference/README.md) (plugin `settings.cfg` + backend `.env`)
+- [backend → Logging](components/backend/auth-routes-and-migrations.md#logging) (`httpRequestLogSilence.ts`)
 
 ---
 
@@ -22,7 +22,7 @@ Pair with:
 |---|---|---|---|
 | Telemetry | **1–5 s** per vessel (`nextTelemetrySeconds` from HTTP JSON; faster near runway / low AGL) | `POST /v1/telemetry/:sessionId` over HTTPS | Authenticated production traffic uses HTTPS. Local development can opt into empty-token UDP. |
 | Ghost fleet roster | **`ghostFleetPollSeconds`** (default **2 s**, clamped 1–10 in settings) | `GET /v1/tower/active-aircraft` over HTTPS | Local-development UDP query is optional; it is not an authenticated production path. |
-| HullCam | **1–2 fps** per camera when relay on | **HTTP only** — `POST /v1/hullcam/...` | See [BACKEND.md → HullCam pipeline](components/BACKEND.md#hullcam-pipeline). |
+| HullCam | **1–2 fps** per camera when relay on | **HTTP only** — `POST /v1/hullcam/...` | See [backend → HullCam pipeline](components/backend/hullcam-transport-and-limits.md#hullcam-pipeline). |
 | Lobby / session / messages | On demand + UI timers | Various `GET /v1/session/...`, `/lobby/rooms`, etc. | Lower rate than telemetry when not on Tower Desk. |
 | Session chat (callouts) | **Rare** — only when `onApproach` and crossing 30/20/10 km KSC distance rings (debounced ~4 s) | `POST /v1/session/:id/messages` from `TowerTelemetryPublisher` | Optional auto-callouts; same auth as ACARS; negligible vs telemetry unless misconfigured. |
 

@@ -1,7 +1,7 @@
 # Agent Guide — KSCTowerNetwork
 
 > If you are an AI agent working in this repo, **read this whole file**, then
-> open [`PROJECT_OVERVIEW.md`](../architecture/PROJECT_OVERVIEW.md), then dive into the
+> open [`project-overview`](../architecture/project-overview/README.md), then dive into the
 > relevant per-subsystem doc ([`README.md`](../README.md) is the
 > doc index). Treat files under `plans/` as **future** intent unless they
 > describe testing/CI process.
@@ -9,19 +9,19 @@
 ## Doc map (read in this order)
 
 1. **[`AGENTS.md`](agent-guide.md)** (this file) — rules + 60-second orientation.
-2. **[`PROJECT_OVERVIEW.md`](../architecture/PROJECT_OVERVIEW.md)** — full file inventory and architecture.
+2. **[`project-overview`](../architecture/project-overview/README.md)** — full file inventory and architecture.
 3. **[`README.md`](../README.md)** — per-subsystem deep-dives index:
    - [`ARCHITECTURE.md`](../architecture/ARCHITECTURE.md) — diagrams, data flows, ports / firewall / UDP+WS.
    - [`PERFORMANCE_AND_HOT_PATHS.md`](../architecture/PERFORMANCE_AND_HOT_PATHS.md) — hot routes, profiling, `/live/metrics`.
-   - [`BACKEND.md`](../architecture/components/BACKEND.md) — Express service.
+   - [`backend`](../architecture/components/backend/README.md) — Express service.
    - [`TOWER_LOGIC.md`](../architecture/TOWER_LOGIC.md) — shipped tower rules (`backend/src/tower/`).
    - [`WEB_SPA.md`](../architecture/components/WEB_SPA.md) — React frontend.
-   - [`PLUGIN.md`](../architecture/components/PLUGIN.md) — KSP C# plugin.
+   - [`plugin`](../architecture/components/plugin/README.md) — KSP C# plugin.
    - [`TOWER_RADIO_UI.md`](../architecture/TOWER_RADIO_UI.md) — cockpit radio MHz / 25 kHz COM / VOL / procedural LCD.
    - [`VOICE_BRIDGE.md`](../architecture/components/VOICE_BRIDGE.md) — bridge protocol.
    - [`API_REFERENCE.md`](../architecture/reference/API_REFERENCE.md) — endpoints.
    - [`AUTH_AND_ROLES.md`](../architecture/reference/AUTH_AND_ROLES.md) — tokens, roles, capabilities.
-   - [`SETTINGS_REFERENCE.md`](../architecture/reference/SETTINGS_REFERENCE.md) — every env var / cfg key.
+   - [`settings-reference`](../architecture/reference/settings-reference/README.md) — every env var / cfg key.
    - [`DEVELOPMENT.md`](DEVELOPMENT.md) — local setup.
    - [`DEPLOYMENT.md`](../operations/DEPLOYMENT.md) — production deploy.
    - [`TROUBLESHOOTING.md`](../operations/TROUBLESHOOTING.md) — symptom-first lookup.
@@ -62,14 +62,14 @@ web clients). Spectator **booth** commentary uses `tower-{sessionId}-booth`
 
 ## Authoritative docs (read before editing the matching subsystem)
 
-- [`PROJECT_OVERVIEW.md`](../architecture/PROJECT_OVERVIEW.md) — start here. File-by-file
+- [`project-overview`](../architecture/project-overview/README.md) — start here. File-by-file
   inventory, full HTTP API list, settings reference, deployment summary.
 - [`AUDIT.md`](audits/AUDIT.md) — known foot guns. Skim the **Critical** section
   before any change that touches auth, persistence, or the bridge.
 - [`REAL_TOWER_ROADMAP.md`](../plans/REAL_TOWER_ROADMAP.md) — ATC mechanics roadmap.
 - [`ROLEPLAY_FEATURES_CATALOG.md`](../plans/ROLEPLAY_FEATURES_CATALOG.md) — immersion
   features (squawk, callsigns, multi-role seats, ATIS, etc.).
-- [`GHOSTS_AND_TOWER_VIEW_PLAN.md`](../plans/telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md) — in-game
+- [`ghosts-and-tower-view`](../plans/telemetry/ghosts-and-tower-view/README.md) — in-game
   ghost traffic + tower-view stream.
 - [`TELEMETRY_AND_TOWER_TRACKING_PLAN.md`](../plans/telemetry/TELEMETRY_AND_TOWER_TRACKING_PLAN.md)
 - [`VOICE_IMPLEMENTATION_PLAN.md`](../archive/VOICE_IMPLEMENTATION_PLAN.md)
@@ -166,6 +166,6 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#persistent-local-development-ports).
 - Run `ReadLints` on the files you touched.
 - If you edited C#, rebuild via `build-plugin.ps1` (KSP must be closed).
 - If you edited the bridge, rebuild via `build-bridge-runtime.ps1`.
-- Update `PROJECT_OVERVIEW.md` if you changed the file inventory, the env
+- Update the matching part of [project-overview](../architecture/project-overview/README.md) if you changed the file inventory, the env
   surface, the HTTP API, or the role/capability matrix.
 - Don't create commits unless the user explicitly asks.

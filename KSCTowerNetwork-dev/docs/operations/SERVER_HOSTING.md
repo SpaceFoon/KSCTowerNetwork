@@ -255,7 +255,7 @@ If install/build fails, investigate before restarting with mixed outputs. The Ub
 | Charts unavailable after update | Restore/reinstall the generated chart folder after the web build |
 | Works until SSH closes | Run the backend under systemd, not only a foreground terminal |
 
-See [Troubleshooting](TROUBLESHOOTING.md) and [Settings reference](../architecture/reference/SETTINGS_REFERENCE.md) for deeper diagnostics.
+See [Troubleshooting](TROUBLESHOOTING.md) and [Settings reference](../architecture/reference/settings-reference/README.md) for deeper diagnostics.
 
 ## Windows server commands
 

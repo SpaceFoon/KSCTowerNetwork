@@ -8,7 +8,7 @@ First multi-seat expansion: split Ground from Tower. Ground owns taxi clearances
 
 This is the *first real exercise* of three foundational systems shipped earlier:
 
-- [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md) - Ground = `freq-gnd-ksc`, Tower = `freq-twr-ksc`. Already declarative.
+- [per-frequency-channels](../voice/per-frequency-channels/README.md) - Ground = `freq-gnd-ksc`, Tower = `freq-twr-ksc`. Already declarative.
 - [HANDOFF_PLAN.md](HANDOFF_PLAN.md) - position model already supports `tower-ksc` and `ground-ksc` with `frequencyId` + `stripFilter`.
 - [RUNWAY_LOCKS_PLAN.md](RUNWAY_LOCKS_PLAN.md) - Ground sets `hold-short`, Tower sets `cleared` / `line-up`. Two seats with different write scopes.
 
@@ -26,7 +26,7 @@ Lifted from [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md) sect
 - **Ground writes to a constrained set of state.** Hold-short locks, ground frequency NOTAMs, taxi clearances. Cannot grant takeoff. Tower retains exclusive `cleared` / `line-up`.
 - **Identical UI shell, different filter + write scope.** No new desk. `TowerDesk.tsx` already takes a "scope" prop in spirit; this plan formalizes it.
 
-Cross-references: [HANDOFF_PLAN.md](HANDOFF_PLAN.md) (positions), [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md) (Ground frequency), [RUNWAY_LOCKS_PLAN.md](RUNWAY_LOCKS_PLAN.md) (write scope split), [PATTERN_SCORING_PLAN.md](../features/PATTERN_SCORING_PLAN.md) (phase detector pattern), [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md), [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) sections 3 (clearances) + 6 (handoff).
+Cross-references: [HANDOFF_PLAN.md](HANDOFF_PLAN.md) (positions), [per-frequency-channels](../voice/per-frequency-channels/README.md) (Ground frequency), [RUNWAY_LOCKS_PLAN.md](RUNWAY_LOCKS_PLAN.md) (write scope split), [PATTERN_SCORING_PLAN.md](../features/PATTERN_SCORING_PLAN.md) (phase detector pattern), [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md), [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) sections 3 (clearances) + 6 (handoff).
 
 ---
 
@@ -197,7 +197,7 @@ Server-side enforcement; the disabled-button UX above is a hint, the gate is her
 
 ### 8. Voice / frequency wiring
 
-Already in place from [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md). Ground seat's auto-tune behavior:
+Already in place from [per-frequency-channels](../voice/per-frequency-channels/README.md). Ground seat's auto-tune behavior:
 
 - On `claim ground-ksc` → if `freq-gnd-ksc` not in current monitor set, add it; set as primary.
 - On `release ground-ksc` → leave the frequency monitored unless user explicitly untunes (avoids audio cliff during a quick release).
@@ -270,7 +270,7 @@ Exit: ground controller cannot click "cleared takeoff"; chevron at `lineup` open
 | Strip flickers between `taxi` and `hold-short` near the line | 3-frame hysteresis in detector + a 5-second debounce on `taxi → hold-short` transitions specifically. |
 | Existing `controller` users lose seats due to scope rollout | Default `controllerScopes = undefined` interpreted as `all`. No migration for current users. |
 | Two ground controllers race-claim `ground-ksc` | Already handled by [HANDOFF_PLAN.md](HANDOFF_PLAN.md)'s `SET NX` ownership. |
-| Ground seat can't see emergencies on Tower frequency | Ground monitors Tower frequency by default (read-only), via the multi-room grant from [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md). Switching primary stays manual. |
+| Ground seat can't see emergencies on Tower frequency | Ground monitors Tower frequency by default (read-only), via the multi-room grant from [per-frequency-channels](../voice/per-frequency-channels/README.md). Switching primary stays manual. |
 | `holdShortPolygons` mis-drawn → strips never reach `hold-short` | Validation script + admin tool to draw/edit polygons (Phase 5 polish). Until then, hand-author with care; Phase 2 includes an "expected phase" debug overlay on the map. |
 | Ground UI changes confuse existing Tower users | Scope check is per *active position*, not per user. A user with `all` scope sees Tower UI when no position claimed; sees Ground UI only when actively on Ground. |
 | Boundary window strips visible to both = double-clearance risk | Visible ≠ writable. Tower can't clear taxi; Ground can't clear takeoff. Server enforces. |
@@ -328,7 +328,7 @@ Exit: ground controller cannot click "cleared takeoff"; chevron at `lineup` open
 - [web/src/pages/AdminDesk.tsx](../../../web/src/pages/AdminDesk.tsx) - user-editor UI for `controllerScopes`.
 - `web/src/components/RunwayPanel.tsx` (from [RUNWAY_LOCKS_PLAN.md](RUNWAY_LOCKS_PLAN.md)) - read-only / partial-write rendering based on scope.
 - `web/src/components/PositionBar.tsx` (from [HANDOFF_PLAN.md](HANDOFF_PLAN.md)) - scope chip on each position.
-- `web/src/audio/useVoiceTuning.ts` (from [PER_FREQUENCY_CHANNELS_PLAN.md](../voice/PER_FREQUENCY_CHANNELS_PLAN.md)) - auto-tune on position claim helper.
+- `web/src/audio/useVoiceTuning.ts` (from [per-frequency-channels](../voice/per-frequency-channels/README.md)) - auto-tune on position claim helper.
 
 **Plugin**
 

@@ -212,7 +212,7 @@ export const telemetrySchema = z.object({
   radiation: finiteNum().optional(),
   radiationAvailable: z.boolean().optional(),
   /**
-   * Kerbalism Phase 4 (docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md) brought forward onto the
+   * Kerbalism Phase 4 (docs/plans/telemetry/kerbalism-telemetry/alerts-and-life-support.md) brought forward onto the
    * Tower Desk: life-support resource burn-down, per-crew radiation dose, and
    * storm window. Top-level capability flag stays even when the namespaced
    * block is absent so consumers can render "Kerbalism not installed" without

@@ -36,7 +36,7 @@ What's missing:
 - **Emergency codes drive UI**, not the other way around. Setting 7700 changes marker color, surfaces an alert, and (eventually) freezes the strip from auto-archival. Setting 1200 means VFR / unassigned and is the nominal default.
 - **Reserved prefixes can't be claimed.** `KSC-TOWER-*` (from ghost plan), `ATIS-*`, `BOT-*`, anything matching a controller seat name.
 
-Cross-references: [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md) (entry); [GHOSTS_AND_TOWER_VIEW_PLAN.md](../telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md) (reserved `KSC-TOWER-*` prefix); [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) section 8 (emergency squawks feed the alert engine).
+Cross-references: [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md) (entry); [ghosts-and-tower-view](../telemetry/ghosts-and-tower-view/README.md) (reserved `KSC-TOWER-*` prefix); [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) section 8 (emergency squawks feed the alert engine).
 
 ---
 

@@ -174,7 +174,7 @@ export interface TelemetrySample {
   crewCapacity?: number;
   /** Names of currently boarded kerbals. */
   crewNames?: string[];
-  /** Kerbalism radiation in rad/s when Kerbalism is installed. Kept top-level for one release of back-compat; prefer `kerbalism.radiation` going forward (per docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md §2). */
+  /** Kerbalism radiation in rad/s when Kerbalism is installed. Kept top-level for one release of back-compat; prefer `kerbalism.radiation` going forward (per docs/plans/telemetry/kerbalism-telemetry/plugin-burndown-and-probe.md §2). */
   radiation?: number;
   /** True when Kerbalism radiation reading is present. */
   radiationAvailable?: boolean;
@@ -182,7 +182,7 @@ export interface TelemetrySample {
   kerbalismAvailable?: boolean;
   /**
    * Kerbalism life-support burn-down + per-crew dose + storm window. Brought
-   * forward from docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md Phase 4 onto the Tower Desk.
+   * forward from docs/plans/telemetry/kerbalism-telemetry/alerts-and-life-support.md Phase 4 onto the Tower Desk.
    * Each sub-block is independently optional.
    */
   kerbalism?: {

@@ -74,7 +74,7 @@ The backend may have **auto-closed** the session after **`PILOT_IDLE_CLOSE_SECON
 successful `scene_left` path, game crash, beacon off with no further samples, or
 long AFK with no flight scene sending telemetry. **Fix:** start telemetry again
 and open a new room, or raise / disable the idle window — see
-[SETTINGS_REFERENCE.md → Telemetry](../architecture/reference/SETTINGS_REFERENCE.md#telemetry)
+[settings-reference → Telemetry](../architecture/reference/settings-reference/backend-env.md#telemetry)
 (`PILOT_IDLE_CLOSE_SECONDS`, `PILOT_IDLE_SWEEP_INTERVAL_SECONDS`).
 
 ### My room stayed in the lobby after I closed KSP

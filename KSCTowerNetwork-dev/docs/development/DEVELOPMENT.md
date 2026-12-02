@@ -138,7 +138,7 @@ exercised by `plugin-tests/run-listen-ui-tests.ps1`. From `KSCTowerNetwork-dev/`
 npm run test:plugin-listen-ui
 ```
 
-See [PLUGIN.md → Automated tests](../architecture/components/PLUGIN.md#automated-tests-listen-ui-logic).
+See [plugin → Automated tests](../architecture/components/plugin/listen-ui-and-tests.md#automated-tests-listen-ui-logic).
 
 ## Building the bridge runtime
 

@@ -13,4 +13,4 @@ The COMM radio footer used to expose **PARK AT KSC TWR**, which moved `Camera.ma
 
 Re-enable only after validating camera restore on your minimum supported KSP version(s).
 
-**Tower video to the web app** does not use this feature. Use **Flight** + Hullcam VDS + JRTI + `TowerHullCamRelay` with a stationary tower marker craft and **Stream as Tower** (`KSC-TOWER-*`). See [GHOSTS_AND_TOWER_VIEW_PLAN.md](../plans/telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md) Part B and in the install: `GameData/KSCTowerNetwork/PluginData/TOWER_CAM_README.txt`.
+**Tower video to the web app** does not use this feature. Use **Flight** + Hullcam VDS + JRTI + `TowerHullCamRelay` with a stationary tower marker craft and **Stream as Tower** (`KSC-TOWER-*`). See [ghosts-and-tower-view](../plans/telemetry/ghosts-and-tower-view/README.md) Part B and in the install: `GameData/KSCTowerNetwork/PluginData/TOWER_CAM_README.txt`.

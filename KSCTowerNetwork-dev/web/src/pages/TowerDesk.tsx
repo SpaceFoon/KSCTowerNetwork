@@ -747,7 +747,7 @@ export function TowerDesk({
           <td>
             {formatCrew(telemetry)}
             {/*
-              Phase 4 (docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md): when the plugin sent the
+              Phase 4 (docs/plans/telemetry/kerbalism-telemetry/alerts-and-life-support.md): when the plugin sent the
               richer `crewStats` array, render trait + level + Kerbalism dose
               per kerbal. Falls back to the comma-joined `crewNames` for older
               plugin builds so the row never blank-flashes mid-upgrade.

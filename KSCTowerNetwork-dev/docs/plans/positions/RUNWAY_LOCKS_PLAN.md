@@ -104,7 +104,7 @@ All in [backend/src/routes/api.ts](../../../backend/src/routes/api.ts).
 
 ### 4. Auto-`occupied` detector
 
-A small ticker (every 5 s) walks the active-aircraft list (from [GHOSTS_AND_TOWER_VIEW_PLAN.md](../telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md) Phase 1's `/tower/active-aircraft`) and, for each runway:
+A small ticker (every 5 s) walks the active-aircraft list (from [ghosts-and-tower-view](../telemetry/ghosts-and-tower-view/README.md) Phase 1's `/tower/active-aircraft`) and, for each runway:
 
 - If any vessel is within the runway's bounding box and `radarAlt < 30 m` -> mark as occupied.
 - Set the `lastOccupancyChange` timestamp.

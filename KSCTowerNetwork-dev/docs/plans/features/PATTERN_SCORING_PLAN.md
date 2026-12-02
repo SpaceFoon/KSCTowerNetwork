@@ -28,7 +28,7 @@ Lifted from [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md) sect
 - **Targets are configurable per runway.** "Standard pattern" varies per airfield; pilots get a per-runway profile they can also override per session for instructional differences.
 - **Consumer of telemetry, not a new ingest path.** Same flow as `WEIGHT_CLASS_PLAN.md` - pure derivation.
 
-Cross-references: [RUNWAY_LOCKS_PLAN.md](../positions/RUNWAY_LOCKS_PLAN.md) (runway geometry source), [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) sections 4 (conflict engine consumes pattern leg) + 5 (sequencer consumes pattern leg) + 7 (timeline persistence), [WEIGHT_CLASS_PLAN.md](WEIGHT_CLASS_PLAN.md) (same derive-only architecture), [GHOSTS_AND_TOWER_VIEW_PLAN.md](../telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md) (training scenarios consume pattern events for ghost-driven AI traffic), [TELEMETRY_AND_TOWER_TRACKING_PLAN.md](../telemetry/TELEMETRY_AND_TOWER_TRACKING_PLAN.md).
+Cross-references: [RUNWAY_LOCKS_PLAN.md](../positions/RUNWAY_LOCKS_PLAN.md) (runway geometry source), [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) sections 4 (conflict engine consumes pattern leg) + 5 (sequencer consumes pattern leg) + 7 (timeline persistence), [WEIGHT_CLASS_PLAN.md](WEIGHT_CLASS_PLAN.md) (same derive-only architecture), [ghosts-and-tower-view](../telemetry/ghosts-and-tower-view/README.md) (training scenarios consume pattern events for ghost-driven AI traffic), [TELEMETRY_AND_TOWER_TRACKING_PLAN.md](../telemetry/TELEMETRY_AND_TOWER_TRACKING_PLAN.md).
 
 ---
 

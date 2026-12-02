@@ -84,8 +84,8 @@ This is consistent with the "real solar system shows a different map for them" b
 - Navaids
 - Launch sites
 - Basemap tiles / SVG, planetary radius
-- Ghost visibility ([GHOSTS_AND_TOWER_VIEW_PLAN.md](../plans/telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md)) - same `WorldId` only
-- Per-airport ATC frequencies ([PER_FREQUENCY_CHANNELS_PLAN.md](../plans/voice/PER_FREQUENCY_CHANNELS_PLAN.md)) - see migration below
+- Ghost visibility ([ghosts-and-tower-view](../plans/telemetry/ghosts-and-tower-view/README.md)) - same `WorldId` only
+- Per-airport ATC frequencies ([per-frequency-channels](../plans/voice/per-frequency-channels/README.md)) - see migration below
 - Controller positions ([HANDOFF_PLAN.md](../plans/positions/HANDOFF_PLAN.md))
 - ATIS broadcasts ([ATIS_PLAN.md](../plans/voice/ATIS_PLAN.md))
 - NOTAMs ([NOTAM_PLAN.md](../plans/features/NOTAM_PLAN.md)) - airport-scoped, transitively world-scoped
@@ -146,7 +146,7 @@ Below is the canonical fix for each plan. Every plan should add a "World scoping
 - `stripPhase` detector reads the *vessel's* current world from telemetry to look up the right polygons.
 - Scope checks remain user-level (`controllerScopes`); position scope checks remain per-position (already inherits world via position lookup).
 
-### `PER_FREQUENCY_CHANNELS_PLAN.md`
+### Per-frequency channels plan
 
 - `frequencies.json` becomes per-world. A frequency id is `{worldId}/{freq-slug}`. UI label may abbreviate to "KSC TWR" but server uses the disambiguated id.
 - Multi-room grants in tokens carry world-scoped frequency ids.
@@ -180,7 +180,7 @@ Below is the canonical fix for each plan. Every plan should add a "World scoping
 
 - No change.
 
-### `GHOSTS_AND_TOWER_VIEW_PLAN.md`
+### Ghosts and tower view plan
 
 - Already designed around per-session world (good). Make the same-world rule explicit in the rendering filter: `if (subject.worldId !== viewer.worldId) skip`.
 - Tower view (hull-cam) is bound to the *publisher's* world; when a viewer of a different world subscribes, the UI shows a banner "Tower view from Earth-RSS KSC" so they know they're looking at someone else's universe.
@@ -206,7 +206,7 @@ And renders, in order:
 4. **Time / sun row**: subject's local UT, derived day/night, sun angle. Day/night derived from `subjectUt` modulo body's `rotationPeriodSec` plus longitude.
 5. **Phase / pattern row**: `currentStripPhase` + `currentPatternLeg` ([GROUND_SEAT_PLAN.md](../plans/positions/GROUND_SEAT_PLAN.md), [PATTERN_SCORING_PLAN.md](../plans/features/PATTERN_SCORING_PLAN.md)).
 6. **Telemetry row**: alt AGL, ground speed, heading, vertical speed.
-7. **Voice row**: subject's primary frequency + monitored set ([PER_FREQUENCY_CHANNELS_PLAN.md](../plans/voice/PER_FREQUENCY_CHANNELS_PLAN.md)).
+7. **Voice row**: subject's primary frequency + monitored set ([per-frequency-channels](../plans/voice/per-frequency-channels/README.md)).
 8. **NOTAMs row**: any active NOTAMs at subject's airport ([NOTAM_PLAN.md](../plans/features/NOTAM_PLAN.md)).
 
 When `sameWorld === false`, action buttons (e.g., "request fuel report", "send taxi clearance") are disabled with a tooltip "Different world".
@@ -312,10 +312,10 @@ Plans to update with this pointer:
 - [PATTERN_SCORING_PLAN.md](../plans/features/PATTERN_SCORING_PLAN.md)
 - [HANDOFF_PLAN.md](../plans/positions/HANDOFF_PLAN.md)
 - [GROUND_SEAT_PLAN.md](../plans/positions/GROUND_SEAT_PLAN.md)
-- [PER_FREQUENCY_CHANNELS_PLAN.md](../plans/voice/PER_FREQUENCY_CHANNELS_PLAN.md)
+- [per-frequency-channels](../plans/voice/per-frequency-channels/README.md)
 - [ATIS_PLAN.md](../plans/voice/ATIS_PLAN.md)
 - [NOTAM_PLAN.md](../plans/features/NOTAM_PLAN.md)
-- [GHOSTS_AND_TOWER_VIEW_PLAN.md](../plans/telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md)
+- [ghosts-and-tower-view](../plans/telemetry/ghosts-and-tower-view/README.md)
 - [COMMS_SAFETY_PLAN.md](../plans/voice/COMMS_SAFETY_PLAN.md) (lighter - alerts are world-agnostic, just stamped)
 
 [ROLEPLAY_FEATURES_CATALOG.md](../plans/ROLEPLAY_FEATURES_CATALOG.md) gets a top-of-file note pointing here.

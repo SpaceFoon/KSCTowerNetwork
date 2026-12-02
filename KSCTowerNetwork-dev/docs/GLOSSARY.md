@@ -35,6 +35,7 @@ Terms and acronyms used across the codebase, in design docs, and in the UI.
 | Term | Meaning |
 |---|---|
 | **Active room** | Server-truth answer to "is this user actually in a tower room right now?". The user is *active* in a session iff they are its pilot or its assigned controller AND `status !== "closed"`. Returned by `GET /v1/me/active-room` and polled by the SPA shell to (a) render the topbar room pill, (b) show/hide the Tower + Wall nav links, (c) gate the `/tower` and `/tower/wall` routes (no active room → bounce to `/lobby`), and (d) sync `localStorage[ksc_tower_chat_session_id]` so all the desks load the same session. The pre-2026 SPA derived this purely from a localStorage value, which let the topbar show stale session ids and let `/tower` mount on the `dev-shared` bootstrap session — voice "looked ready" while talking into an empty LiveKit room. |
+| **Beacon** | Pilot-side toggle that pauses telemetry POSTs without disconnecting voice. Persists in `auth.cfg`. |
 | **Booth (spectator)** | Side-channel chat + LiveKit voice for everyone in the tower session **except** the pilot. Web `BoothDesk`; token `flavor: "booth"`. Not mixed into the KSP bridge (bridge only subscribes to the ops room). |
 | **Bridge** (unqualified) | The voice bridge Node process. |
 | **Bridge identity** | LiveKit identity used by the voice bridge (`ksp_bridge` by default). Subscribe-only. |
@@ -45,7 +46,7 @@ Terms and acronyms used across the codebase, in design docs, and in the UI.
 | **Countdown** | Launch or takeoff timer shared in a tower session. The pilot can request one, and the tower runs it. A scrub works for 60 s after T-0. See [API_REFERENCE.md](architecture/reference/API_REFERENCE.md). |
 | **Exchange code** | One-time short string minted by the web app to pair the in-game plugin with a user account. |
 | **Frequency** | A named voice channel (`freq-{id}`), tuned by MHz in the radio panel. Presets live in `backend/src/config/radioPresets.ts`. |
-| **Ghost** | Pilot-to-pilot in-game craft visualization. See `GHOSTS_AND_TOWER_VIEW_PLAN.md`. |
+| **Ghost** | Pilot-to-pilot in-game craft visualization. See [ghosts-and-tower-view](plans/telemetry/ghosts-and-tower-view/README.md). |
 | **Invite code** | Code an admin creates in the Owner desk. With `REGISTRATION_MODE=invite_only` a new user needs one to register. See [SERVER_HOSTING.md](operations/SERVER_HOSTING.md). |
 | **Owner** | The single privileged role pinned by `OWNER_USER_ID`. Cannot be banned/demoted. |
 | **Pilot idle close** | Background backend timer (`pilotIdleSessionSweep.ts`). When `lastTelemetryAt` for a tower session is older than `PILOT_IDLE_CLOSE_SECONDS`, the server calls the same soft-close as lobby **Close** (`status: closed`). Skips `dev-shared`, provisioned `ksc-radio-*` channels, `KSC-TOWER-*` hullcam ids, and sessions that never received telemetry. Set `PILOT_IDLE_CLOSE_SECONDS=0` to disable. |
@@ -58,10 +59,12 @@ Terms and acronyms used across the codebase, in design docs, and in the UI.
 | **Server radio** | Always-on channels provisioned by the backend, with session ids `ksc-radio-*`: `twr` (KSC Tower), `gnd` (KSC Ground), `emrg` (Global Emergency). Any pilot+ may post there. Defined in `repository.ts` (`SERVER_RADIO_*`). |
 | **Session** | One ATC interaction between a pilot and a controller. Has an id, a callsign, a squawk, a status, etc. |
 | **Spectator** | A `guest` browsing a tower session read-only. Write routes return `403 spectator_read_only`. They use the Booth for chat and voice. |
-| **Stream as Tower** | Radio-panel toggle that sends HullCam JPEGs from a stationary tower marker craft to the web under a `KSC-TOWER-*` camera id. See [GHOSTS_AND_TOWER_VIEW_PLAN.md](plans/telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md). |
+| **Stream as Tower** | Radio-panel toggle that sends HullCam JPEGs from a stationary tower marker craft to the web under a `KSC-TOWER-*` camera id. See [ghosts-and-tower-view](plans/telemetry/ghosts-and-tower-view/README.md). |
 | **Tower** | The UI-facing name for a controller. Also the LiveKit room prefix (`tower-{sessionId}`). |
+| **Tower view** | A flight-scene KSP client with a Hullcam VDS + JRTI stack, parked near KSC, streaming JPEGs as `KSC-TOWER-*` while **Stream as Tower** is on. Not the Space Centre UI camera. See [ghosts-and-tower-view](plans/telemetry/ghosts-and-tower-view/README.md) Part B and [DISABLED_FEATURES.md](product/DISABLED_FEATURES.md). |
 | **Tower wall** | Customizable monitor wall in the web app (`TowerWall.tsx`) with per-pilot status and telemetry cards. Route `/tower/wall`. |
 | **Tower web** | The web SPA's auth token type (`tower_web`). |
+| **Tower-eligible role** | `controller` or higher. Controls who may publish on voice and who sees admin UI. |
 | **Vessel manifest** | Parts tree of the active vessel, uploaded by `TowerVesselManifestPublisher.cs` when the craft changes. Kept in memory (`vesselManifestStore.ts`) and drawn by the web `VesselSchematicPanel`. |
 | **Voice bridge** | See "Bridge". The Node process that owns the LiveKit room from the KSP machine. |
 | **World / worldId** | The planet pack a player runs (stock Kerbin, RSS Earth, JNSQ, ...). Airfields and some features are scoped by `(worldId, airportId)`. Each player also has their own UT clock. See [../WORLD_AND_TIME_MODEL.md](architecture/WORLD_AND_TIME_MODEL.md). |

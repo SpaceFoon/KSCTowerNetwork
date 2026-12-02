@@ -115,7 +115,7 @@ Exit: in-game voice has the same squelch tail as the web client.
 
 ### Phase 4 - Polish
 
-- Multiple squelch profiles (aviation / CB / military) selectable per channel - depends on per-frequency channels [PER_FREQUENCY_CHANNELS_PLAN.md](PER_FREQUENCY_CHANNELS_PLAN.md).
+- Multiple squelch profiles (aviation / CB / military) selectable per channel - depends on per-frequency channels [PER_FREQUENCY_CHANNELS_PLAN.md](per-frequency-channels/README.md).
 - Subtle randomization of tail length (+/- 30 ms) so consecutive transmissions don't sound mechanical.
 
 ---

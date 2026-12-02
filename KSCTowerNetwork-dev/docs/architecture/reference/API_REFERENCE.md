@@ -95,7 +95,7 @@ WebSocket upgrades use **`LIVE_WS_PATH`** on the same HTTP server (default `/v1/
 | `GET` | `/hullcam/:sessionId/:cameraId/snapshot.jpg` | `[auth]` | Latest frame. **Content-negotiated**: returns `image/webp` when the client's `Accept` header includes it (downscaled to ≤960 px wide, q72 → ~60% smaller than the original), otherwise `image/jpeg` (downscaled, mozjpeg q78). Original JRTI bytes are returned as a fallback if re-encode fails. Response carries `Vary: Accept`, `X-Frame-Age-Ms`, `X-Frame-Bytes-Orig` (raw bytes posted by the pilot). `503 {reason: "los"}` when no fresh frame exists. |
 | `POST` | `/hullcam/:sessionId/:cameraId` | `[auth]` + `hullcamLimiter` (5 fps/user) | Raw JPEG body. Pilot's plugin uploads. Body must be `Content-Type: image/jpeg`, ≤192 KB, start with `0xFF 0xD8` (JPEG SOI). Optional `X-Camera-Name` header (URL-encoded, ≤64 chars after sanitization). For non-`KSC-TOWER-*` session ids, only the session's pilot may publish. |
 
-`snapshotUrl` in the list response is a **path** (`/v1/hullcam/.../snapshot.jpg`), not an absolute URL — the browser uses the SPA's configured API origin. **Transport / CPU / bandwidth / RAM:** see [BACKEND.md → HullCam pipeline](../components/BACKEND.md#hullcam-pipeline) (including *Transport stack* and *Capacity planning*).
+`snapshotUrl` in the list response is a **path** (`/v1/hullcam/.../snapshot.jpg`), not an absolute URL — the browser uses the SPA's configured API origin. **Transport / CPU / bandwidth / RAM:** see [backend → HullCam pipeline](../components/backend/hullcam-transport-and-limits.md#hullcam-pipeline) (including *Transport stack* and *Capacity planning*).
 
 ## Voice
 

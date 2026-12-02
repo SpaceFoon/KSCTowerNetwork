@@ -6,7 +6,7 @@ supporting pieces it relies on for **MHz display**, **COM channel spacing**,
 **helmet listen volume**, and **preset arrows**.
 
 For voice TCP, bridge spawn, and ON AIR semantics, see
-[`PLUGIN.md`](components/PLUGIN.md) and [`VOICE_BRIDGE.md`](components/VOICE_BRIDGE.md). For IVA
+[`plugin`](components/plugin/README.md) and [`VOICE_BRIDGE.md`](components/VOICE_BRIDGE.md). For IVA
 hardware sync, see [`INTEGRATIONS.md`](../product/INTEGRATIONS.md).
 
 ---
@@ -115,7 +115,7 @@ A compact **VOL** button sits to the right of the listen **power** row
   file is read; **`auth.cfg` is always merged afterward** (even if
   `settings.cfg` is missing), so the in-game **VOL** control and other auth
   keys override seeds when present. See
-  [`SETTINGS_REFERENCE.md`](reference/SETTINGS_REFERENCE.md).
+  [`settings-reference`](reference/settings-reference/README.md).
 
 ---
 

@@ -23,7 +23,7 @@ Load in flight
 --------------
   - Launch or place the craft **landed** near the KSC tower / runway so the
     HullCam sees the same airspace as ghost traffic (see docs:
-    docs/plans/telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md).
+    docs/plans/telemetry/ghosts-and-tower-view/tower-view.md).
   - Confirm JRTI lists the camera (browser: http://127.0.0.1:8080/cameras ).
   - In-game: CAM on, TWR on if you are the dedicated tower publisher.
 

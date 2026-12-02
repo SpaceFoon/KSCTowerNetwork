@@ -2,7 +2,7 @@
 
 Voice, telemetry, text (ACARS), and tower-side tooling for Kerbal Space Program — **no shared physics or save**; it is an ATC-style layer on top of normal KSP.
 
-Developer docs: start with [`docs/architecture/PROJECT_OVERVIEW.md`](docs/architecture/PROJECT_OVERVIEW.md) and the index at [`docs/README.md`](docs/README.md).
+Developer docs: start with [`docs/architecture/project-overview/`](docs/architecture/project-overview/README.md) and the index at [`docs/README.md`](docs/README.md).
 
 ---
 

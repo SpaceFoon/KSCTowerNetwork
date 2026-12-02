@@ -21,7 +21,7 @@ Lifted from [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md) sect
 - **Mayday = crisis, full alert ceremony.** One button, one confirmation tap, then everything happens automatically: alert event, recording, squawk, strip freeze, banner on every controller's screen.
 - **Both surfaces share the alert engine even before it formally exists.** Build the alert event shape now (severity, source, payload, timestamps) and stub the persistence; roadmap section 8 will adopt the same shape.
 
-Cross-references: [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md), [IDENTITY_PLAN.md](../features/IDENTITY_PLAN.md), [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) sections 7 (timeline) + 8 (alerts), [VOICE_IMPLEMENTATION_PLAN.md](../../archive/VOICE_IMPLEMENTATION_PLAN.md), [PER_FREQUENCY_CHANNELS_PLAN.md](PER_FREQUENCY_CHANNELS_PLAN.md) (records on the *frequency* once it exists, the session room until then).
+Cross-references: [ROLEPLAY_FEATURES_CATALOG.md](../ROLEPLAY_FEATURES_CATALOG.md), [IDENTITY_PLAN.md](../features/IDENTITY_PLAN.md), [REAL_TOWER_ROADMAP.md](../REAL_TOWER_ROADMAP.md) sections 7 (timeline) + 8 (alerts), [VOICE_IMPLEMENTATION_PLAN.md](../../archive/VOICE_IMPLEMENTATION_PLAN.md), [PER_FREQUENCY_CHANNELS_PLAN.md](per-frequency-channels/README.md) (records on the *frequency* once it exists, the session room until then).
 
 ---
 
@@ -147,7 +147,7 @@ Idempotent: if there's already an active mayday alert for this session, return t
 LiveKit egress API initiated server-side from `backend/src/services/livekit.ts` (existing module - extend with `startTrackEgress`):
 
 - Capture for 60 s.
-- Output: per-participant audio in the active voice room (initially the per-session room; once [PER_FREQUENCY_CHANNELS_PLAN.md](PER_FREQUENCY_CHANNELS_PLAN.md) ships, the *frequency* room the pilot is tuned to).
+- Output: per-participant audio in the active voice room (initially the per-session room; once [PER_FREQUENCY_CHANNELS_PLAN.md](per-frequency-channels/README.md) ships, the *frequency* room the pilot is tuned to).
 - Storage: local disk first (configurable via env `RECORDINGS_DIR`); S3 / object-store integration deferred.
 - On completion, attach the file URL to the `AlertEvent.recordingUrl`.
 

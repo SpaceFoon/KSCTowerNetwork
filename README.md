@@ -86,7 +86,7 @@ Voice uses the LiveKit service configured in your server settings.
 | Install optional Kerbin charts on your website | [Chart download and installation](KSCTowerNetwork-dev/docs/architecture/reference/AEROCHART_REFERENCE.md) |
 | Build or develop the game plugin, web app or player bridge | [Development](KSCTowerNetwork-dev/docs/development/DEVELOPMENT.md) |
 | Choose required/optional player mods | [Mod integrations](KSCTowerNetwork-dev/docs/product/INTEGRATIONS.md) |
-| Diagnose a problem or look up a setting | [Troubleshooting](KSCTowerNetwork-dev/docs/operations/TROUBLESHOOTING.md), [settings](KSCTowerNetwork-dev/docs/architecture/reference/SETTINGS_REFERENCE.md) |
+| Diagnose a problem or look up a setting | [Troubleshooting](KSCTowerNetwork-dev/docs/operations/TROUBLESHOOTING.md), [settings](KSCTowerNetwork-dev/docs/architecture/reference/settings-reference/README.md) |
 
 
 <a name="source-layout"></a>
@@ -99,7 +99,7 @@ Voice uses the LiveKit service configured in your server settings.
 | `KSCTowerNetwork-voice-bridge/voice-bridge/` | Player voice bridge source, tests and release builders |
 | `GameData/KSCTowerNetwork/` | Runtime templates, patches, IVA props and kOS scripts |
 
-Architecture and detailed reference: [project overview](KSCTowerNetwork-dev/docs/architecture/PROJECT_OVERVIEW.md) and [documentation index](KSCTowerNetwork-dev/docs/README.md). Maintainer publication checks are recorded in [repository setup](REPOSITORY_SETUP.md).
+Architecture and detailed reference: [project overview](KSCTowerNetwork-dev/docs/architecture/project-overview/README.md) and [documentation index](KSCTowerNetwork-dev/docs/README.md). Maintainer publication checks are recorded in [repository setup](REPOSITORY_SETUP.md).
 
 
 ## Support development

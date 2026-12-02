@@ -374,4 +374,4 @@ Cadence uses `TELEMETRY_CLOSE_AGL_M` / `TELEMETRY_*_SECONDS` from env when
 | Formal runway lock / reservation | **Planned** (`RUNWAY_LOCKS_PLAN.md`) |
 | Ground seat / taxi routing | **Planned** (`GROUND_SEAT_PLAN.md`) |
 | Controller handoff workflow | **Planned** (`HANDOFF_PLAN.md`) |
-| Per-frequency voice rooms | **Partial / plan** (`PER_FREQUENCY_CHANNELS_PLAN.md`) |
+| Per-frequency voice rooms | **Partial / plan** (per-frequency-channels plan) |
