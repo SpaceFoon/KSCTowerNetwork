@@ -10,6 +10,7 @@ Multiplayer air traffic control for KSP: web tower desk, KSP plugin, voice bridg
 - [archive](archive/README.md): old material; don't read unless a task points here
 - [GLOSSARY.md](GLOSSARY.md): terms and acronyms
 - [NOTICE.md](NOTICE.md): third-party asset notices
+- [INTEGRATIONS.md](INTEGRATIONS.md): old link target; real page is in product/
 
 ## Adding a doc
 
