@@ -110,7 +110,7 @@ export const telemetrySchema = z.object({
    */
   overheating: z.boolean().optional(),
   /**
-   * Structured temperature block (see COCKPIT_INSTRUMENTS_PLAN.md §2). Three
+   * Structured temperature block (see docs/plans/telemetry/COCKPIT_INSTRUMENTS_PLAN.md §2). Three
    * max-ratio buckets across the whole airframe (0..1+ — clamping to 1.0 is a
    * UI concern, not a wire concern; reentry can briefly read >1), the ambient
    * external/atmospheric temperatures in Celsius, and an optional hot-part
@@ -212,7 +212,7 @@ export const telemetrySchema = z.object({
   radiation: finiteNum().optional(),
   radiationAvailable: z.boolean().optional(),
   /**
-   * Kerbalism Phase 4 (KERBALISM_TELEMETRY_PLAN.md) brought forward onto the
+   * Kerbalism Phase 4 (docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md) brought forward onto the
    * Tower Desk: life-support resource burn-down, per-crew radiation dose, and
    * storm window. Top-level capability flag stays even when the namespaced
    * block is absent so consumers can render "Kerbalism not installed" without

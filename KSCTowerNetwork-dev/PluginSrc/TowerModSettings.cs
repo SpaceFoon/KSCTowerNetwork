@@ -195,7 +195,7 @@ namespace KSCTowerNetwork
         /// Server-issued role string from the most recent <c>POST /auth/login</c> response
         /// (e.g. "guest", "pilot", "controller", "mod", "owner"). Used by UI to decide whether
         /// to show controller-only affordances (Stream as Tower toggle; Space Centre
-        /// "Park at KSC tower" remains off — see docs/DISABLED_FEATURES.md).
+        /// "Park at KSC tower" remains off — see docs/product/DISABLED_FEATURES.md).
         /// Empty until the next successful login.
         /// </summary>
         public static string TowerUserRole { get; private set; }

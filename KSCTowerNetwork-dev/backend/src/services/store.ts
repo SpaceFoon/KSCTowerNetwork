@@ -145,7 +145,7 @@ export interface TelemetrySample {
    */
   overheating?: boolean;
   /**
-   * Structured temperature block (see COCKPIT_INSTRUMENTS_PLAN.md §2).
+   * Structured temperature block (see docs/plans/telemetry/COCKPIT_INSTRUMENTS_PLAN.md §2).
    * `engineMaxRatio`/`skinMaxRatio`/`internalMaxRatio` are 0..1+ ratios across
    * the whole airframe (>1 briefly possible during reentry). `externalC`/
    * `atmosphericC` are Celsius. `hotPart` is the worst-offender callout above
@@ -231,14 +231,14 @@ export interface TelemetrySample {
   /**
    * True when the plugin reached the Kerbalism API at all (any sub-method
    * succeeded). The `kerbalism` block below is only emitted when this is true.
-   * See KERBALISM_TELEMETRY_PLAN.md §2 for the namespace migration plan.
+   * See docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md §2 for the namespace migration plan.
    */
   kerbalismAvailable?: boolean;
   /**
    * Kerbalism life-support / per-crew dose / storm window. Brought forward
-   * from KERBALISM_TELEMETRY_PLAN.md Phase 4 onto the Tower Desk so the
+   * from docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md Phase 4 onto the Tower Desk so the
    * controller can read "days of food / water / O2 left" without waiting on
-   * the deferred CapCom seat from MISSION_OPS_SEATS_PLAN.md. Each sub-block
+   * the deferred CapCom seat from docs/plans/positions/MISSION_OPS_SEATS_PLAN.md. Each sub-block
    * is independently optional — an old Kerbalism build without `StormIncoming`
    * still publishes `lifeSupport` and `crew`.
    */

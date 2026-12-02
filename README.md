@@ -21,6 +21,8 @@
   </p>
 </div>
 
+Docs: [KSCTowerNetwork-dev/docs/README.md](KSCTowerNetwork-dev/docs/README.md).
+
 <a name="downloads-and-releases"></a>
 
 ## 📦 Downloads and releases
@@ -29,7 +31,7 @@
 > A release provides separate **Client** (Windows x64 KSP plugin + voice bridge) and
 > **Server** (built backend + website) ZIPs.
 
-Controllers use the hosted website. See [release build and installation](KSCTowerNetwork-dev/docs/RELEASING.md).
+Controllers use the hosted website. See [release build and installation](KSCTowerNetwork-dev/docs/operations/RELEASING.md).
 
 
 **[Browse release downloads →](https://github.com/SpaceFoon/KSCTowerNetwork/releases)**
@@ -45,7 +47,7 @@ Controllers use the hosted website. See [release build and installation](KSCTowe
   </tr>
   <tr>
     <th align="left" valign="top">🧑‍🚀 Pilot:</th>
-    <td><p>Install the built Client ZIP into KSP, launch the game, and click the Tower toolbar button. Enter your operator's server address in the login window and sign in. The client remembers the address. See <a href="KSCTowerNetwork-dev/docs/DEPLOYMENT.md#client-and-server-release-zips">deployment</a> for installation details.</p>
+    <td><p>Install the built Client ZIP into KSP, launch the game, and click the Tower toolbar button. Enter your operator's server address in the login window and sign in. The client remembers the address. See <a href="KSCTowerNetwork-dev/docs/operations/DEPLOYMENT.md#client-and-server-release-zips">deployment</a> for installation details.</p>
 <p>Pilots use the same Client ZIP for every server. To change servers, log out, open Tower login again, and enter the new address. Operators share their server address and account instructions; no server-specific client rebuild is needed.</p>
 <p>This source checkout contains runtime templates; use a built player release.</p></td>
   </tr>
@@ -78,13 +80,13 @@ Voice uses the LiveKit service configured in your server settings.
 | **You want to…** | **Read** |
 | --- | --- |
 | Join the controller queue from the operator's website | [Controller overview](#what-runs-where) |
-| Install the KSP client, sign in, and pair with an operator | [Pilot deployment](KSCTowerNetwork-dev/docs/DEPLOYMENT.md#client-and-server-release-zips) |
-| Use the prebuilt server or set up an existing Linux/Windows host manually | [Server hosting: prerequisites through first login](KSCTowerNetwork-dev/docs/SERVER_HOSTING.md) |
+| Install the KSP client, sign in, and pair with an operator | [Pilot deployment](KSCTowerNetwork-dev/docs/operations/DEPLOYMENT.md#client-and-server-release-zips) |
+| Use the prebuilt server or set up an existing Linux/Windows host manually | [Server hosting: prerequisites through first login](KSCTowerNetwork-dev/docs/operations/SERVER_HOSTING.md) |
 | Install a complete backend and website on a fresh Ubuntu VPS or VM | [Ubuntu bootstrap guide](KSCTowerNetwork-dev/deploy/README.md) |
-| Install optional Kerbin charts on your website | [Chart download and installation](KSCTowerNetwork-dev/docs/AEROCHART_REFERENCE.md) |
-| Build or develop the game plugin, web app or player bridge | [Development](KSCTowerNetwork-dev/docs/DEVELOPMENT.md) |
-| Choose required/optional player mods | [Mod integrations](KSCTowerNetwork-dev/docs/INTEGRATIONS.md) |
-| Diagnose a problem or look up a setting | [Troubleshooting](KSCTowerNetwork-dev/docs/TROUBLESHOOTING.md), [settings](KSCTowerNetwork-dev/docs/SETTINGS_REFERENCE.md) |
+| Install optional Kerbin charts on your website | [Chart download and installation](KSCTowerNetwork-dev/docs/architecture/reference/AEROCHART_REFERENCE.md) |
+| Build or develop the game plugin, web app or player bridge | [Development](KSCTowerNetwork-dev/docs/development/DEVELOPMENT.md) |
+| Choose required/optional player mods | [Mod integrations](KSCTowerNetwork-dev/docs/product/INTEGRATIONS.md) |
+| Diagnose a problem or look up a setting | [Troubleshooting](KSCTowerNetwork-dev/docs/operations/TROUBLESHOOTING.md), [settings](KSCTowerNetwork-dev/docs/architecture/reference/SETTINGS_REFERENCE.md) |
 
 
 <a name="source-layout"></a>
@@ -97,7 +99,7 @@ Voice uses the LiveKit service configured in your server settings.
 | `KSCTowerNetwork-voice-bridge/voice-bridge/` | Player voice bridge source, tests and release builders |
 | `GameData/KSCTowerNetwork/` | Runtime templates, patches, IVA props and kOS scripts |
 
-Architecture and detailed reference: [project overview](KSCTowerNetwork-dev/docs/PROJECT_OVERVIEW.md) and [documentation index](KSCTowerNetwork-dev/docs/README.md). Maintainer publication checks are recorded in [repository setup](REPOSITORY_SETUP.md).
+Architecture and detailed reference: [project overview](KSCTowerNetwork-dev/docs/architecture/PROJECT_OVERVIEW.md) and [documentation index](KSCTowerNetwork-dev/docs/README.md). Maintainer publication checks are recorded in [repository setup](REPOSITORY_SETUP.md).
 
 
 ## Support development

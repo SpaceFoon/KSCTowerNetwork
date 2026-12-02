@@ -12,7 +12,7 @@ namespace KSCTowerNetwork
     /// Uploads a parts-tree manifest of the active vessel to the tower backend so the
     /// web Tower Desk's <c>VesselSchematicPanel</c> can render an SVG schematic of
     /// the inbound craft. Pairs with the JS-schematic option in
-    /// <c>VESSELVIEW_INTEGRATION_PLAN.md</c>; deliberately does not touch the
+    /// <c>docs/plans/telemetry/VESSELVIEW_INTEGRATION_PLAN.md</c>; deliberately does not touch the
     /// in-game VesselView mod (which has no public API surface for "give me the
     /// current frame").
     /// </summary>

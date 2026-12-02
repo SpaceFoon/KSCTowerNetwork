@@ -1107,7 +1107,7 @@ namespace KSCTowerNetwork
             AppendBool(sb, "fuelLow", ComputeFuelLow(scan), false);
             AppendBool(sb, "docked", scan.Docked, false);
 
-            // Temperature block (see COCKPIT_INSTRUMENTS_PLAN.md §2). Five
+            // Temperature block (see docs/plans/telemetry/COCKPIT_INSTRUMENTS_PLAN.md §2). Five
             // always-present fields + an optional `hotPart` callout. KSP's
             // externalTemperature/atmosphericTemperature are Kelvin; convert to
             // Celsius on the wire so consumers don't have to know.
@@ -1250,7 +1250,7 @@ namespace KSCTowerNetwork
             // --- Mods (radiation, Kerbalism life-support, CommNet) ---------------
             // Top-level radiation/radiationAvailable kept for one release of
             // back-compat with consumers that haven't migrated to the kerbalism
-            // namespace yet (per KERBALISM_TELEMETRY_PLAN.md §2). The full
+            // namespace yet (per docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md §2). The full
             // Kerbalism block (life support + per-crew dose + storm) goes
             // through AppendKerbalismBlock — the consumer prefers the namespaced
             // version when both are present.
@@ -1311,7 +1311,7 @@ namespace KSCTowerNetwork
             public Dictionary<string, ResourceTotal> Resources;
             public double EvaPropellantRatio;
 
-            // Temperature aggregation (see COCKPIT_INSTRUMENTS_PLAN.md §2). Each
+            // Temperature aggregation (see docs/plans/telemetry/COCKPIT_INSTRUMENTS_PLAN.md §2). Each
             // bucket is the max ratio across the whole airframe; HotPart tracks
             // the single highest-ratio part for the controller's "HOT: <name>"
             // callout. Kind is "engine" / "skin" / "internal" depending on which
@@ -1357,7 +1357,7 @@ namespace KSCTowerNetwork
                     continue;
                 }
 
-                // --- Temperature ratios (see COCKPIT_INSTRUMENTS_PLAN.md §2) ---
+                // --- Temperature ratios (see docs/plans/telemetry/COCKPIT_INSTRUMENTS_PLAN.md §2) ---
                 // Compute the two stock ratios up front; engine bucket is bumped
                 // below if this part hosts a ModuleEngines.
                 double internalRatio = (p.maxTemp > 0) ? (p.temperature / p.maxTemp) : 0d;
@@ -1373,7 +1373,7 @@ namespace KSCTowerNetwork
                 }
 
                 // Legacy `overheating` bool — preserved one release for backend
-                // back-compat, see COCKPIT_INSTRUMENTS_PLAN.md §2.5.
+                // back-compat, see docs/plans/telemetry/COCKPIT_INSTRUMENTS_PLAN.md §2.5.
                 if (internalRatio > 0.85 || skinRatio > 0.85)
                 {
                     s.Overheating = true;
@@ -2658,10 +2658,10 @@ namespace KSCTowerNetwork
         /// }
         /// </code>
         ///
-        /// Brought forward from KERBALISM_TELEMETRY_PLAN.md Phase 4: the Tower
+        /// Brought forward from docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md Phase 4: the Tower
         /// Desk renders these fields directly so the controller can ask "how
         /// many days of food left?" without waiting on the deferred CapCom
-        /// seat from MISSION_OPS_SEATS_PLAN.md.
+        /// seat from docs/plans/positions/MISSION_OPS_SEATS_PLAN.md.
         /// </summary>
         private static void AppendKerbalismBlock(StringBuilder sb, Vessel v, bool first)
         {

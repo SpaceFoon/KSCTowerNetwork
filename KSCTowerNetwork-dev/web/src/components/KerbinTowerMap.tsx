@@ -94,7 +94,7 @@ export type Telemetry = {
   radiation?: number;
   radiationAvailable?: boolean;
   /**
-   * Kerbalism Phase 4 (KERBALISM_TELEMETRY_PLAN.md, brought forward onto the
+   * Kerbalism Phase 4 (docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md, brought forward onto the
    * Tower Desk): life-support resource burn-down + per-crew dose + storm
    * window. `kerbalismAvailable` is the capability flag — present even when
    * the namespaced block is omitted so the UI can render a "Kerbalism not
@@ -2029,7 +2029,7 @@ function BodyContextRow({
 
 /**
  * Display labels for Kerbalism life-support resources surfaced on the marker
- * modal (KERBALISM_TELEMETRY_PLAN.md Phase 4, brought forward). Mirrors the
+ * modal (docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md Phase 4, brought forward). Mirrors the
  * map declared in TowerDesk.tsx; kept duplicated rather than exported because
  * the two surfaces drift independently (the modal is denser and may want
  * shorter labels in future).
@@ -2226,7 +2226,7 @@ function KerbinMapMarkerModalView({
                 </div>
               ) : null}
               {/*
-                Kerbalism Phase 4 (KERBALISM_TELEMETRY_PLAN.md, brought forward
+                Kerbalism Phase 4 (docs/plans/telemetry/KERBALISM_TELEMETRY_PLAN.md, brought forward
                 onto the Tower Desk + marker modal): one row per life-support
                 resource the vessel carries, plus a storm warning when one is
                 inbound. Stock saves with no Kerbalism see no rows.

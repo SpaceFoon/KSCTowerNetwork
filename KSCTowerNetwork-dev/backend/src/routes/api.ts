@@ -3596,7 +3596,7 @@ apiRouter.post("/atis/admin/regen", requireAuth, requireRole("mod"), async (req,
  * Desk's VesselSchematicPanel — the controller sees an SVG schematic of
  * the inbound craft so they can spot stage configuration, missing landing
  * gear, or asymmetric loadouts at a glance. See
- * `VESSELVIEW_INTEGRATION_PLAN.md` for the design.
+ * `docs/plans/telemetry/VESSELVIEW_INTEGRATION_PLAN.md` for the design.
  *
  * Storage is in-memory only (`vesselManifestStore`); the publisher
  * regenerates within seconds of a backend restart, so persistence buys us

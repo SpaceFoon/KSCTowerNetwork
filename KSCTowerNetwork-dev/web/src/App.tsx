@@ -152,7 +152,7 @@ export default function App(): JSX.Element {
          * session" — without that, the page would silently mount on the
          * `dev-shared` bootstrap session and voice would "look ready" while
          * talking into an empty LiveKit room. Spectator mode is parked until
-         * there's a real read-only role on the backend; see REAL_TOWER_ROADMAP.md. */}
+         * there's a real read-only role on the backend; see docs/plans/REAL_TOWER_ROADMAP.md. */}
         <Route path="/tower" element={activeRoomOnly(<TowerPage />)} />
         <Route
           path="/tower/wall"

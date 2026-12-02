@@ -1004,7 +1004,7 @@ NEXT STEPS
      Configure release-config.json backend.origin and web.origin for https://${DOMAIN}.
      Existing players can change runtime server settings; no hardcoded C# URL edit is needed.
   4. Migrate WEB_LOGIN_USERS_JSON entries from "password" to "passwordHash"
-     (argon2id) per HOSTING.md §8 — backend is logging a WARN until you do.
+     (argon2id) per docs/operations/HOSTING.md §8 — backend is logging a WARN until you do.
 
 TO REDEPLOY (after pushing to ${APP_BRANCH}):
   sudo -u ${DEPLOY_USER} git -C ${APP_REPO_DIR} pull

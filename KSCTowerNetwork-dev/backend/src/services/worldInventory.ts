@@ -91,7 +91,7 @@ export type WorldInventoryRecord = WorldInventory & {
  * single-body view. Extending support to a new pack is a data-add (catalog + basemaps + one branch
  * here), not a schema change.
  *
- * See `WORLD_AND_TIME_MODEL.md` for the broader cross-cutting design this is the minimum viable
+ * See `docs/architecture/WORLD_AND_TIME_MODEL.md` for the broader cross-cutting design this is the minimum viable
  * version of.
  */
 export function deriveWorldId(inv: WorldInventory): string {

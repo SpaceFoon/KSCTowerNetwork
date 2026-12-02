@@ -8,7 +8,7 @@ Prepared on October 4, 2026, from the tracked working files in the previous `Spa
 - Excluded compiled DLLs, `obj/`, compiled bridge runtime app files, crash logs, and LiveKit scratch packaging.
 - Excluded the populated invite-code store. A missing store starts empty. Runtime invite/user stores, auth, and deployment configuration are ignored.
 - Replaced the tracked runtime `settings.cfg` with the local template. Per-install settings are ignored; edit `settings.example.cfg` for shared defaults.
-- Chart PDFs, all rendered pages, extracted transcripts/reference data, and the terrain SVG are excluded. The optional local installer generates a server-owned bundle from an upstream PDF downloaded separately. Fonts and cached game maps remain excluded. See KSCTowerNetwork-dev/docs/AEROCHART_REFERENCE.md.
+- Chart PDFs, all rendered pages, extracted transcripts/reference data, and the terrain SVG are excluded. The optional local installer generates a server-owned bundle from an upstream PDF downloaded separately. Fonts and cached game maps remain excluded. See KSCTowerNetwork-dev/docs/architecture/reference/AEROCHART_REFERENCE.md.
 - Retained the active bridge patch and its upstream Apache-2.0 license. Build release binaries from source and carry dependency notices into releases.
 
 ## Before opening the repository publicly
@@ -88,7 +88,7 @@ The game installation was not overwritten by this source-checkout move.
 
 Backend tests now preload isolated settings before imports and skip personal dotenv files. The standard test run covers 240 tests, with four optional tests skipped. Its cleanup hook releases database/Redis clients in each test child. Production JWT guards remain enforced.
 
-See `KSCTowerNetwork-dev/docs/DEVELOPMENT.md` for standalone-checkout builds
+See `KSCTowerNetwork-dev/docs/development/DEVELOPMENT.md` for standalone-checkout builds
 and local verification commands. Reinstall optional charts after each web
 build, which clears `web/dist/`.
 ## Legacy globe restoration - October 10, 2026
@@ -98,6 +98,6 @@ artwork and rotating WebGL globes. The renderer, inspector, starfield, texture
 registry, importer and preview were restored from the legacy checkout. Existing
 local stock KSP, OPM and AVP images were copied into ignored `web/public/globes/`
 with their provenance and license notices. These images do not accompany a clone;
-see `KSCTowerNetwork-dev/docs/WEB_SPA.md` for optional local imports.
+see `KSCTowerNetwork-dev/docs/architecture/components/WEB_SPA.md` for optional local imports.
 
-The final legacy source comparison and restored wall-map/session-globe connections are recorded in [the migration parity audit](KSCTowerNetwork-dev/docs/MIGRATION_PARITY.md). No further missing feature code was found; real in-game voice/telemetry validation remains outstanding.
+The final legacy source comparison and restored wall-map/session-globe connections are recorded in [the migration parity audit](KSCTowerNetwork-dev/docs/archive/MIGRATION_PARITY.md). No further missing feature code was found; real in-game voice/telemetry validation remains outstanding.

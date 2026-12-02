@@ -23,7 +23,7 @@ and extracted staging tree are not included. Dependency manifests and lockfiles 
 retain dependencies' own licenses and notices when packaging installed dependencies.
 ## Optional Kerbin chart reference
 
-Third-party chart PDFs, page images, transcripts and the extracted terrain SVG are excluded from this repository. Server owners may download the November 25, 2017 Kerbin Aeronautical Charts from the ASET upstream repository and generate a local installation. The charts and generated adaptations retain CC BY-NC-SA 3.0, separate from MIT code. See [download, installation and attribution](KSCTowerNetwork-dev/docs/AEROCHART_REFERENCE.md). Chart-derived navigation tables retained in source also retain their existing source attribution and license notices.
+Third-party chart PDFs, page images, transcripts and the extracted terrain SVG are excluded from this repository. Server owners may download the November 25, 2017 Kerbin Aeronautical Charts from the ASET upstream repository and generate a local installation. The charts and generated adaptations retain CC BY-NC-SA 3.0, separate from MIT code. See [download, installation and attribution](KSCTowerNetwork-dev/docs/architecture/reference/AEROCHART_REFERENCE.md). Chart-derived navigation tables retained in source also retain their existing source attribution and license notices.
 
 ## Optional material excluded from this snapshot
 

@@ -1,5 +1,5 @@
 # Portfolio screenshot (see KSCTowerNetwork-dev/scripts/portfolio-media/capture.sh and
-# KSCTowerNetwork-dev/docs/DEVELOPMENT.md "Portfolio screenshot").
+# KSCTowerNetwork-dev/docs/development/DEVELOPMENT.md "Portfolio screenshot").
 # The image is copied to the disk of the PC running this job, under
 # $HOME/portfolio-media/<repo>/latest/, and the portfolio's media puller reads it from
 # there. It is published without review, so it renders only the Flightwall preview's

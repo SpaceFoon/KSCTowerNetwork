@@ -1,7 +1,7 @@
 # CKAN metadata
 
 CKAN installs the Windows x64 client only. Server operators use the separate
-Server ZIP and [SERVER_HOSTING.md](../docs/SERVER_HOSTING.md). This repository
+Server ZIP and [SERVER_HOSTING.md](../docs/operations/SERVER_HOSTING.md). This repository
 has not been submitted to the CKAN catalog.
 
 | File | Purpose |
@@ -64,7 +64,7 @@ No catalog submission or CKAN installation was performed by this metadata check.
 
 ## Future releases
 
-Follow [RELEASING.md](../docs/RELEASING.md). Keep the assembly version and AVC
+Follow [RELEASING.md](../docs/operations/RELEASING.md). Keep the assembly version and AVC
 version aligned, and check KSP bounds against versions actually tested. The
 builder produces external .ckan metadata after the Client ZIP, filling its final
 URL, size and hashes. Do not embed an archive's own checksum inside that archive.

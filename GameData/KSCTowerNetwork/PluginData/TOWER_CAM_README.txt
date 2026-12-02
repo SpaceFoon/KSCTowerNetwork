@@ -23,12 +23,12 @@ Load in flight
 --------------
   - Launch or place the craft **landed** near the KSC tower / runway so the
     HullCam sees the same airspace as ghost traffic (see docs:
-    GHOSTS_AND_TOWER_VIEW_PLAN.md).
+    docs/plans/telemetry/GHOSTS_AND_TOWER_VIEW_PLAN.md).
   - Confirm JRTI lists the camera (browser: http://127.0.0.1:8080/cameras ).
   - In-game: CAM on, TWR on if you are the dedicated tower publisher.
 
 Space Centre "Park at KSC tower" is **disabled** in this plugin (camera bugs).
-On the repo clone, see: KSCTowerNetwork-dev/docs/DISABLED_FEATURES.md
+On the repo clone, see: KSCTowerNetwork-dev/docs/product/DISABLED_FEATURES.md
 
 Bundled .craft
 --------------

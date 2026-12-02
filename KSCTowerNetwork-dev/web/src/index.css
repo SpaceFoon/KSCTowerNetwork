@@ -1863,7 +1863,7 @@ label.auth-token-label {
   line-height: 1.35;
 }
 
-/* MarkerInfoPanel additions per WORLD_AND_TIME_MODEL.md: a "Body context" row pulled from the
+/* MarkerInfoPanel additions per docs/architecture/WORLD_AND_TIME_MODEL.md: a "Body context" row pulled from the
  * static system catalog and a same-vs-different-world badge. The badge stays subtle for the
  * common same-world case so it doesn't shout at controllers who never play with cross-world
  * subjects, and only ramps up styling when the subject is actually elsewhere. */

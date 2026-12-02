@@ -37,7 +37,7 @@ settings with pilots. Pilots download the standard Client ZIP and configure
 `PluginData/settings.cfg`. No server-specific client build is required.
 
 For an existing host or the prebuilt Server ZIP, use the alternative
-[server-only instructions](../docs/SERVER_HOSTING.md). Those instructions also
+[server-only instructions](../docs/operations/SERVER_HOSTING.md). Those instructions also
 cover Windows; they are not extra steps after this Ubuntu installer.
 
 ---
@@ -311,7 +311,7 @@ the operator and verify telemetry and voice. No config-file edit is needed.
 The client remembers the server. To switch, log out and reopen Tower login.
 Preserve personal settings.cfg and auth.cfg when updating. Every community uses
 the same neutral Client ZIP; no server-specific rebuild or repackaging is needed. Controllers only need the website and account.
-The [release builder](../docs/RELEASING.md) is for maintainers publishing new
+The [release builder](../docs/operations/RELEASING.md) is for maintainers publishing new
 versions, not a step in hosting a tower.
 
 ### Tower-only side (browser only, no KSP)
@@ -533,7 +533,7 @@ So ~$6/mo plus voice usage. A 4-hour session with 4 people talking is 16 person-
 |---|---|
 | `deploy/setup-vps.sh` | The actual provisioning script |
 | `deploy/README.md` | This document |
-| `docs/HOSTING.md` | Short hosting entry point linking this installer and manual alternatives |
+| `docs/operations/HOSTING.md` | Short hosting entry point linking this installer and manual alternatives |
 | `PRODUCTION_DEPLOYMENT_PLAN.md` | Original planning doc; superseded by this guide for VPS deployment |
 | `SECURITY_HARDENING.md` | Application-level security audit |
 | `KSCTowerNetwork-dev/backend/.env.development` | Local dev env (do NOT copy to production) |

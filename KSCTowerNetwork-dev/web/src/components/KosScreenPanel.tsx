@@ -14,7 +14,7 @@ import { apiCall, useApiQuery } from "../query/hooks";
  *     -> backend stores in session_kos_screen
  *     -> this panel polls and renders in a VT-style monospace block.
  *
- * Phase 2 (documented in docs/PLUGIN.md): interactive remote terminal via the
+ * Phase 2 (documented in docs/architecture/components/PLUGIN.md): interactive remote terminal via the
  * kOS telnet server is intentionally out of scope here.
  *
  * Why it doesn't use a plain `useApiQuery` for the polled fetch: the endpoint

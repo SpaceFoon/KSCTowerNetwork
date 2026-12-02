@@ -1,6 +1,6 @@
 # Bundled voice bridge runtime
 
-The current release recipe is [RELEASING.md](../../KSCTowerNetwork-dev/docs/RELEASING.md).
+The current release recipe is [RELEASING.md](../../KSCTowerNetwork-dev/docs/operations/RELEASING.md).
 It builds both Client and Server ZIPs from a clean committed source tree.
 
 ## Client runtime layout

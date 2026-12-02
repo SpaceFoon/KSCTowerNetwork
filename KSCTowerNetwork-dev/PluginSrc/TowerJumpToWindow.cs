@@ -14,7 +14,7 @@ namespace KSCTowerNetwork
     /// <para><b>Current build:</b> the feature is turned off via
     /// <see cref="TowerParkKscTwrEnabled"/> because moving <see cref="Camera.main"/> and
     /// reflectively patching <c>SpaceCenterCamera2</c> still left the Space Centre / tracking
-    /// camera in a broken state for many players. See <c>docs/DISABLED_FEATURES.md</c>.</para>
+    /// camera in a broken state for many players. See <c>docs/product/DISABLED_FEATURES.md</c>.</para>
     ///
     /// We deliberately do NOT spawn a vessel or change scenes; that would interact badly with
     /// flights in progress. Instead we move whichever <see cref="Camera.main"/> is active and
@@ -104,7 +104,7 @@ namespace KSCTowerNetwork
         {
             if (!TowerParkKscTwrEnabled)
             {
-                return "Park at KSC tower is off in this build (camera issues) — see docs/DISABLED_FEATURES.md.";
+                return "Park at KSC tower is off in this build (camera issues) — see docs/product/DISABLED_FEATURES.md.";
             }
             if (_isParked)
             {

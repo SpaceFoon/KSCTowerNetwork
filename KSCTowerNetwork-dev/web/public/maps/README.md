@@ -3,7 +3,7 @@
 ## Projection and size (locked for this UI)
 
 - **Projection:** equirectangular lon/lat, **2:1** world aspect (full Kerbin −180…180° lon, −90…90° lat mapped to the plate).
-- **ViewBox / bake size:** **596×298 px** — must match `KERBIN_MAP_VB_W` / `KERBIN_GEO_*` in [`src/components/KerbinTowerMap.tsx`](../src/components/KerbinTowerMap.tsx) (and `kerbinTerrainSvgPatch.ts`). If you change dimensions, update those constants and geo trim together.
+- **ViewBox / bake size:** **596×298 px** — must match `KERBIN_MAP_VB_W` / `KERBIN_GEO_*` in [`src/components/KerbinTowerMap.tsx`](../../src/components/KerbinTowerMap.tsx) (and `kerbinTerrainSvgPatch.ts`). If you change dimensions, update those constants and geo trim together.
 - **Shipped size budget:** for raster basemaps, aim for roughly **≤1 MB** WebP in the mod ZIP (adjust quality in the build script).
 
 ## Bundled basemaps
