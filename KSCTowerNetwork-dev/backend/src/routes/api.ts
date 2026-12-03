@@ -17,6 +17,7 @@ import {
   requireRole,
   userRoleFlags
 } from "../middleware/auth";
+import { LIVEKIT_TOKEN_ROUTE } from "../middleware/bridgeAuth";
 import {
   authLimiter,
   heavyPublishLimiter,
@@ -3801,7 +3802,7 @@ apiRouter.get("/tower/vessel-schematic/:sessionId", requireAuth, async (req, res
   });
 });
 
-apiRouter.post("/session/:sessionId/livekit-token", requireAuth, async (req, res) => {
+apiRouter.post(LIVEKIT_TOKEN_ROUTE, requireAuth, async (req, res) => {
   const sessionId = String(req.params.sessionId);
 
   const parsedBody = livekitTokenSchema.safeParse(req.body ?? {});
@@ -3813,6 +3814,12 @@ apiRouter.post("/session/:sessionId/livekit-token", requireAuth, async (req, res
     return;
   }
   const flavor: "ops" | "booth" | "lobby_ops" = parsedBody.data?.flavor ?? "ops";
+
+  const isScopedBridge = req.auth!.tokenType === "bridge";
+  if (isScopedBridge && (flavor !== "ops" || !req.auth!.bridgeSessionIds?.includes(sessionId))) {
+    res.status(403).json({ error: "Bridge credential is not authorized for this room" });
+    return;
+  }
 
   if (!isLiveKitConfigured()) {
     res.status(503).json({
@@ -3915,6 +3922,11 @@ apiRouter.post("/session/:sessionId/livekit-token", requireAuth, async (req, res
     return;
   }
 
+  if (isScopedBridge && session.status === "closed") {
+    res.status(404).json({ error: "Session not found" });
+    return;
+  }
+
   const roomName = flavor === "booth" ? boothLiveKitRoomName(session.id) : opsLiveKitRoomName(session.id);
 
   // Mod-issued kick cooldown: short-circuit before we do any LiveKit work so
@@ -4001,6 +4013,7 @@ apiRouter.post("/session/:sessionId/livekit-token", requireAuth, async (req, res
     //     subscribe path for local testing.
     //   - lobby listen uses flavor `lobby_ops` (handled above), not this branch.
     publishEligible =
+      !isScopedBridge &&
       (isServerRadioSession
         ? roleAtLeast(access.role, "pilot")
         : isPilot || isAssignedTower || isDevOpen) && hasVoice;

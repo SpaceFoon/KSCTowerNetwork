@@ -16,8 +16,8 @@ Skim **AUDIT.md** before changing auth, persistence, or the voice bridge.
 
 ## Security & operations
 
-1. **Voice bridge → backend has no `Authorization` header**  
-   The Node bridge only sends `Content-Type` and the dev identity header when fetching LiveKit tokens. The backend only honors `x-ksc-voice-identity` when dev open-auth is on; production forbids that env. **Strict production** deployments need a clear story: service JWT, proxy-injected bearer, or documented limitation. Verify your real setup matches what you assume.
+1. **Voice bridge → backend authentication — [FIXED]**
+   The production bridge uses an expiring bearer grant scoped to ops token requests for explicit sessions. The existing session access check still runs. See [provisioning and rotation](../../architecture/components/VOICE_BRIDGE.md#production-credentials).
 
 2. **JWT verification without explicit `algorithms`**  
    `jwt.verify` in `backend/src/middleware/auth.ts` should ideally pass `algorithms: ['HS256']` to pin algorithm choice (defense in depth).
@@ -53,6 +53,5 @@ Skim **AUDIT.md** before changing auth, persistence, or the voice bridge.
 
 ## Questions to resolve in your deployment
 
-- **Production voice bridge**: How does `POST /v1/session/:id/livekit-token` authenticate when `NODE_ENV=production` and Clerk/app JWT is required?
 - **`KSC-TOWER` publish policy**: Is “any logged-in user can publish to a guessed id” acceptable, or should publish be bound to the owning account?
 - **Multi-instance backend**: More than one Node process behind a load balancer can split in-memory state vs Redis; behavior can be subtle.

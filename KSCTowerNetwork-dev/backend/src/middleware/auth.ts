@@ -3,6 +3,7 @@ import type { NextFunction, Request, Response } from "express";
 import { verifyToken } from "@clerk/backend";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env";
+import { LIVEKIT_TOKEN_ROUTE, authenticateBridgeBearer } from "./bridgeAuth";
 import { SESSION_COOKIE_NAME } from "./csrf";
 import {
   capabilitiesFor,
@@ -283,6 +284,25 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
   const cred = extractCredential(req);
   if (!cred) {
     res.status(401).json({ error: "Missing credential (bearer token or session cookie)" });
+    return;
+  }
+
+  if (cred.token.startsWith("ksc_bridge_")) {
+    const grant = cred.source === "bearer" && req.method === "POST" && req.route?.path === LIVEKIT_TOKEN_ROUTE
+      ? authenticateBridgeBearer(cred.token)
+      : undefined;
+    if (!grant) {
+      res.status(401).json({ error: "Invalid bridge credential" });
+      return;
+    }
+    req.auth = {
+      userId: grant.identity,
+      tokenType: "bridge",
+      bridgeSessionIds: grant.sessionIds,
+      authSource: "bearer",
+      ip
+    };
+    next();
     return;
   }
 

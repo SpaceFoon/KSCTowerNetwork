@@ -137,6 +137,7 @@ const envSchema = z.object({
    */
   LIVEKIT_BRIDGE_IDENTITIES: z.string().default("ksp_bridge"),
   LIVEKIT_BRIDGE_DISPLAY_NAME: z.string().default("Kerbal Space Program (voice bridge)"),
+  LIVEKIT_BRIDGE_GRANTS_JSON: z.string().optional(),
   /** Live browser subscription transport path (plain WebSocket for now). */
   LIVE_WS_PATH: z.string().default("/v1/live/ws"),
   LIVE_WS_ENABLED: z.preprocess((v) => {

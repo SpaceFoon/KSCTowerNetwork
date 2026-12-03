@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   assertSafeBridgeBindHosts,
+  createLiveKitTokenRequester,
   buildLiveKitTokenRequestUrl,
   parseSessionTuneCommand,
   readLiveKitTokenFromJsonBody
@@ -75,4 +76,53 @@ test("readLiveKitTokenFromJsonBody throws on missing wsUrl", () => {
 
 test("readLiveKitTokenFromJsonBody rejects empty string token", () => {
   assert.throws(() => readLiveKitTokenFromJsonBody({ token: "", wsUrl: "wss://x" }), /missing token/);
+});
+
+const requesterOptions = {
+  apiBase: "https://tower.invalid/v1",
+  production: true,
+  devIdentityHeader: "x-ksc-voice-identity",
+  devBridgeIdentity: "ksp_bridge",
+  timeoutMs: 100
+};
+const credential = "ksc_bridge_" + "a".repeat(64);
+
+test("production requires a credential and HTTPS before issuing requests", () => {
+  assert.throws(() => createLiveKitTokenRequester(requesterOptions), /KSC_VOICE_BRIDGE_TOKEN is required/);
+  assert.throws(() => createLiveKitTokenRequester({
+    ...requesterOptions, apiBase: "http://tower.invalid/v1", credential
+  }), /require an HTTPS/);
+});
+
+test("authenticated token requests use a bearer and reject redirects", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+    assert.equal(url, "https://tower.invalid/v1/session/ksc-radio-twr/livekit-token");
+    assert.equal(init.method, "POST");
+    assert.equal(init.redirect, "error");
+    assert.equal(new Headers(init.headers).get("Authorization"), `Bearer ${credential}`);
+    assert.equal(new Headers(init.headers).has("x-ksc-voice-identity"), false);
+    return Response.json({ token: "livekit-jwt", wsUrl: "wss://livekit.invalid" });
+  });
+  const send = createLiveKitTokenRequester({ ...requesterOptions, credential });
+  assert.deepEqual(await send("ksc-radio-twr"), { token: "livekit-jwt", wsUrl: "wss://livekit.invalid" });
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
+test("development requests keep the identity header and omit the bearer", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async (_url: string, init: RequestInit) => {
+    assert.equal(new Headers(init.headers).has("Authorization"), false);
+    assert.equal(new Headers(init.headers).get("x-ksc-voice-identity"), "ksp_bridge");
+    return Response.json({ token: "livekit-jwt", wsUrl: "wss://livekit.invalid" });
+  });
+  await createLiveKitTokenRequester({ ...requesterOptions, production: false })("dev-shared");
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
+test("response errors omit echoed credentials and malformed success payloads", async (t) => {
+  const mockFetch = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ error: credential }, { status: 401 }));
+  const send = createLiveKitTokenRequester({ ...requesterOptions, credential });
+  await assert.rejects(send("ksc-radio-twr"), { message: "livekit-token HTTP 401" });
+  mockFetch.mock.mockImplementation(async () => Response.json({ token: credential }));
+  await assert.rejects(send("ksc-radio-twr"), { message: "livekit-token: missing wsUrl" });
 });

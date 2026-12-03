@@ -10,6 +10,60 @@ export function buildLiveKitTokenRequestUrl(apiBase: string, sessionId: string):
   return `${base}/session/${encodeURIComponent(sessionId)}/livekit-token`;
 }
 
+export function createLiveKitTokenRequester(opts: {
+  apiBase: string;
+  credential?: string;
+  production: boolean;
+  devIdentityHeader: string;
+  devBridgeIdentity: string;
+  timeoutMs: number;
+}): (sessionId: string) => Promise<{ token: string; wsUrl: string }> {
+  const { credential } = opts;
+  const headers = new Headers({ "Content-Type": "application/json" });
+  if (credential) {
+    if (!/^ksc_bridge_[a-f0-9]{64}$/.test(credential)) {
+      throw new Error("Invalid KSC_VOICE_BRIDGE_TOKEN format");
+    }
+    let secure = false;
+    try {
+      const api = new URL(opts.apiBase);
+      secure = api.protocol === "https:" && !api.username && !api.password && !api.search && !api.hash;
+    } catch {
+      // Report a fixed message so the configured value never appears in logs.
+    }
+    if (!secure) throw new Error("Bridge credentials require an HTTPS TOWER_API_BASE");
+    headers.set("Authorization", `Bearer ${credential}`);
+  } else {
+    if (opts.production) throw new Error("KSC_VOICE_BRIDGE_TOKEN is required in production");
+    headers.set(opts.devIdentityHeader, opts.devBridgeIdentity);
+  }
+
+  return async (sessionId) => {
+    const url = buildLiveKitTokenRequestUrl(opts.apiBase, sessionId);
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        method: "POST",
+        headers,
+        body: "{}",
+        signal: AbortSignal.timeout(opts.timeoutMs),
+        redirect: "error"
+      });
+    } catch (error) {
+      if (error instanceof Error && error.name === "TimeoutError") {
+        throw new Error(`livekit-token request timed out after ${opts.timeoutMs}ms`);
+      }
+      throw new Error("livekit-token request failed");
+    }
+    if (res.status === 404) throw new Error("livekit-token HTTP 404: Session not found");
+    if (!res.ok) throw new Error(`livekit-token HTTP ${res.status}`);
+    const body = await res.json().catch(() => {
+      throw new Error("livekit-token returned invalid JSON");
+    });
+    return readLiveKitTokenFromJsonBody(body);
+  };
+}
+
 /** `SESSION:<id>` after a line has been newline-split and trimmed. */
 export function parseSessionTuneCommand(line: string): string | null {
   if (!line.startsWith("SESSION:")) return null;
@@ -18,14 +72,14 @@ export function parseSessionTuneCommand(line: string): string | null {
 }
 
 /** Validates `/livekit-token` JSON body after a successful HTTP status. */
-export function readLiveKitTokenFromJsonBody(j: Record<string, unknown>): { token: string; wsUrl: string } {
-  const token = j.token;
-  const wsUrl = j.wsUrl;
+export function readLiveKitTokenFromJsonBody(j: unknown): { token: string; wsUrl: string } {
+  const body = typeof j === "object" && j !== null ? j as Record<string, unknown> : {};
+  const { token, wsUrl } = body;
   if (typeof token !== "string" || !token) {
-    throw new Error(`livekit-token: missing token: ${JSON.stringify(j)}`);
+    throw new Error("livekit-token: missing token");
   }
   if (typeof wsUrl !== "string" || !wsUrl) {
-    throw new Error(`livekit-token: missing wsUrl: ${JSON.stringify(j)}`);
+    throw new Error("livekit-token: missing wsUrl");
   }
   return { token, wsUrl };
 }

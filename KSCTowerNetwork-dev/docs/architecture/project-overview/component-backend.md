@@ -29,6 +29,7 @@ Key files:
 | `src/pilotIdleSessionSweep.ts` | Timer-driven soft-close of tower sessions with stale telemetry (`PILOT_IDLE_*` env). |
 | `src/config/env.ts` | Zod schema + production guards (refuses to boot with `DEV_*` flags or default JWT secret in prod). |
 | `src/middleware/auth.ts` | Token verification, role/capability gates, IP-ban gate. |
+| `src/middleware/bridgeAuth.ts` | Loads and authenticates expiring bearer grants for the LiveKit token route. |
 | `src/routes/api.ts` | All HTTP endpoints (~57 KB; one big router). |
 | `src/validation/telemetrySchemas.ts` | Zod schemas for telemetry samples and status, shared by the HTTP telemetry routes and the UDP worker. |
 | `src/services/repository.ts` | DB+Redis+in-memory repository (sessions, users, queues, bans, mutes, scoring, messages). The hub. |

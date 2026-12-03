@@ -106,8 +106,9 @@ On non-Windows the watchdog is a no-op (returns true).
 |---|---|---|
 | `TOWER_API_BASE` | `http://127.0.0.1:48787/v1` | Backend `/v1` URL. `start-bridge.cmd` injects this from the plugin's settings. |
 | `SESSION_ID` | `ksc-radio-twr` | Room name suffix; `tower-{SESSION_ID}` is the LiveKit room. `start-bridge.cmd` overrides this to `dev-shared` for local dev. |
-| `BRIDGE_IDENTITY` | `ksp_bridge` | LiveKit identity. Must match an entry in backend's `LIVEKIT_BRIDGE_IDENTITIES`. |
-| `DEV_VOICE_IDENTITY_HEADER` | `x-ksc-voice-identity` | Header name for dev identity injection on the token endpoint. |
+| `KSC_VOICE_BRIDGE_TOKEN` | unset | Per-bridge bearer credential. Required when the bridge process runs with `NODE_ENV=production`. |
+| `BRIDGE_IDENTITY` | `ksp_bridge` | Development identity. The backend grant determines the production identity. |
+| `DEV_VOICE_IDENTITY_HEADER` | `x-ksc-voice-identity` | Development identity header used when no bearer is configured. The backend accepts it only in dev open-auth. |
 | `PCM_HOST` / `PCM_PORT` | `127.0.0.1` / `47372` | Downlink listen socket. |
 | `CTL_HOST` / `CTL_PORT` | `127.0.0.1` / `47373` | Control listen socket. |
 | `ALLOW_NON_LOOPBACK_BIND` | unset | Set to `1` only for intentional trusted-LAN use; otherwise non-loopback PCM/CTL binds are refused. These sockets have no authentication. |
@@ -119,6 +120,36 @@ On non-Windows the watchdog is a no-op (returns true).
 | `SESSION_REJOIN_DELAY_MS` | `450` | Wait after leaving LiveKit before re-joining (prevents "Participant already exists" on session swap). Min 0. |
 | `LIVEKIT_TOKEN_FETCH_TIMEOUT_MS` | `8000` | Token-fetch request timeout. Min 1000. |
 | `CTL_MAX_BUFFER_BYTES` | `8192` | Maximum buffered bytes on the control (CTL) socket. Min 1024. |
+
+## Production credentials
+
+1. Use a dedicated bridge identity per installation and include it in the backend's
+   `LIVEKIT_BRIDGE_IDENTITIES`. Give it the pilot role and use the existing session
+   access policy. For ordinary rooms, register it as a spectator on each intended
+   session. Server-owned radio sessions already allow pilots.
+2. Generate a bearer by prefixing 32 bytes of cryptographically random data encoded
+   as lowercase hex with `ksc_bridge_`. Keep the bearer in a secret store and inject
+   it as `KSC_VOICE_BRIDGE_TOKEN` into the bridge process environment. For plugin
+   auto-start, pass it through the parent KSP environment. Set `NODE_ENV=production`
+   for the bridge and configure a trusted HTTPS `TOWER_API_BASE`. Keep the bearer
+   out of command arguments, plugin settings and release files.
+3. Hash the **complete bearer** as UTF-8 with SHA-256, without a trailing newline.
+   Set `LIVEKIT_BRIDGE_GRANTS_JSON` in the backend environment to an array with
+   one entry per bearer. Each entry has `sha256` (64 lowercase hex characters),
+   `identity` (the dedicated bridge identity), `sessionIds` (an explicit nonempty
+   list), and `expiresAt` (UTC ISO 8601). Restart the backend to load the grant.
+   Grants permit only ops token requests for listed sessions. Session membership
+   and moderation still apply. Bridge grants permit receiving audio and sending
+   existing PTT control data.
+4. To rotate, add a new hash and expiry alongside the current grant, restart the
+   backend, and restart KSP or the standalone bridge with the new bearer. Once it
+   can join the intended sessions, remove the old grant and restart the backend.
+   Removing a grant or reaching its expiry blocks new token requests. LiveKit
+   tokens already issued retain their 30-minute join lifetime, and connected
+   participants remain subject to normal room moderation.
+
+An unset grant list leaves bridge bearer authentication disabled. Local development
+continues to use the dev identity header with `DEV_OPEN_AUTH`.
 
 ## start-bridge.cmd
 

@@ -8,7 +8,8 @@ declare global {
         email?: string;
         displayName?: string;
         role?: string;
-        tokenType?: "clerk" | "plugin" | "guest";
+        tokenType?: "clerk" | "plugin" | "guest" | "bridge";
+        bridgeSessionIds?: readonly string[];
         /** How the credential was presented; `cookie` is the only path that requires CSRF.
          *  `dev-open-bridged` is dev-only — the request had no credential of its own but
          *  inherited the userId of the plugin_session JWT most recently seen on the same IP

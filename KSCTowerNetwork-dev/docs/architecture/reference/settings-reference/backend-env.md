@@ -33,6 +33,7 @@ Schema: `backend/src/config/env.ts` (Zod). Production guards reject development 
 | `LIVEKIT_WS_URL` | unset | Browser-facing wss URL. |
 | `LIVEKIT_URL` | unset | Fallback for dashboards that use this name. Placeholders containing `example.com` are ignored. |
 | `LIVEKIT_BRIDGE_IDENTITIES` | `ksp_bridge` | Comma-separated identities treated as the voice bridge (subscribe-only, clean display name). |
+| `LIVEKIT_BRIDGE_GRANTS_JSON` | unset | Hashed, expiring bridge credentials scoped to named sessions. See [voice bridge configuration](../../components/VOICE_BRIDGE.md#production-credentials). |
 | `LIVEKIT_BRIDGE_DISPLAY_NAME` | `Kerbal Space Program (voice bridge)` | What other participants see. |
 
 ## Telemetry

@@ -9,6 +9,7 @@
 | `APP_JWT_SECRET` | Long random secret. **Required in prod.** |
 | `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` / `LIVEKIT_WS_URL` | From LiveKit Cloud project. |
 | `LIVEKIT_BRIDGE_IDENTITIES` | CSV of identities treated as the KSP voice-bridge (default `ksp_bridge`). |
+| `LIVEKIT_BRIDGE_GRANTS_JSON` | Optional hashed, expiring bridge credentials scoped to named sessions. See [voice bridge configuration](../components/VOICE_BRIDGE.md#production-credentials). |
 | `MARIADB_*` / `REDIS_URL` | Persistence. |
 | `CORS_ORIGINS` | CSV allowlist. **Required in prod**: empty value causes startup to refuse with an error (loopback fallback is dev-only). |
 | `WEB_LOGIN_USERS_JSON` | JSON array `[{userId,email,password,role}]` for the email/password login. |

@@ -40,9 +40,8 @@ import {
 } from "@livekit/rtc-node";
 import {
   assertSafeBridgeBindHosts,
-  buildLiveKitTokenRequestUrl,
-  parseSessionTuneCommand,
-  readLiveKitTokenFromJsonBody
+  createLiveKitTokenRequester,
+  parseSessionTuneCommand
 } from "./bridgeProtocol.js";
 import { isLivekitTokenSessionNotFoundError, isParticipantAlreadyExistsJoinError } from "./livekitTokenErrors.js";
 
@@ -95,6 +94,15 @@ const CTL_MAX_BUFFER_BYTES = Math.max(
   Number(process.env.CTL_MAX_BUFFER_BYTES ?? "8192") || 8192
 );
 
+const requestLiveKitToken = createLiveKitTokenRequester({
+  apiBase: API_BASE,
+  credential: process.env.KSC_VOICE_BRIDGE_TOKEN,
+  production: process.env.NODE_ENV === "production",
+  devIdentityHeader: DEV_ID_HEADER,
+  devBridgeIdentity: BRIDGE_IDENTITY,
+  timeoutMs: LIVEKIT_TOKEN_FETCH_TIMEOUT_MS
+});
+
 async function isKspRunning(): Promise<boolean> {
   if (process.platform !== "win32") {
     return true;
@@ -136,30 +144,8 @@ function streamFromAudioStream(stream: AudioStream): AsyncIterable<AudioFrameT> 
   };
 }
 
-async function fetchLiveKitToken(): Promise<{ token: string; wsUrl: string }> {
-  const url = buildLiveKitTokenRequestUrl(API_BASE, currentSessionId);
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), LIVEKIT_TOKEN_FETCH_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", [DEV_ID_HEADER]: BRIDGE_IDENTITY },
-      body: "{}",
-      signal: controller.signal
-    });
-    const j = (await res.json()) as Record<string, unknown>;
-    if (!res.ok) {
-      throw new Error(`livekit-token HTTP ${res.status}: ${JSON.stringify(j)}`);
-    }
-    return readLiveKitTokenFromJsonBody(j);
-  } catch (e) {
-    if (e instanceof Error && e.name === "AbortError") {
-      throw new Error(`livekit-token request timed out after ${LIVEKIT_TOKEN_FETCH_TIMEOUT_MS}ms`);
-    }
-    throw e;
-  } finally {
-    clearTimeout(timer);
-  }
+function fetchLiveKitToken(): Promise<{ token: string; wsUrl: string }> {
+  return requestLiveKitToken(currentSessionId);
 }
 
 async function fetchLiveKitTokenWithRetry(maxAttempts = 40, delayMs = 1000): Promise<{ token: string; wsUrl: string }> {
