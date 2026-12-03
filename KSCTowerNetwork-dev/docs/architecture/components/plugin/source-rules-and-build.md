@@ -39,7 +39,6 @@ Nothing else may live at the mod root — `build-plugin.ps1` enforces that.
 | `TowerToolbar.cs` | Stock-toolbar buttons (radio, ACARS) + clamping/positioning. |
 | `TowerRadioGui.cs` | Main radio panel: power, freq tune, VU meters, PTT, utility row. Quick-tune ◀/▶ presets match `backend/src/config/radioPresets.ts`. **MHz LCD** is procedural segment rendering (no runtime font); **COM** snaps to **25 kHz**; **VOL** adjusts helmet listen gain (persisted in `auth.cfg`). See [`TOWER_RADIO_UI.md`](../../TOWER_RADIO_UI.md). **Live internet radio / stream stations are not shipped** — see [`RADIO_LIVE_STREAMS.md`](../../../plans/RADIO_LIVE_STREAMS.md). |
 | `TowerAcarsGui.cs` | ACARS message panel (incoming + outgoing, chat-like). Three channel tabs: **Session** (per-room ops chat, `/v1/session/{id}/messages`), **Lobby** (global text chat shared with the web portal's lobby, `/v1/lobby/messages`), and **DM** (1:1 with another logged-in user, `/v1/dm/{peer}/messages`). |
-| `TowerAcarsToolbar.cs` | Toolbar entry just for ACARS. |
 | `TowerAcarsKosBridge.cs` | File-based mailbox so kOS scripts can read/write ACARS via the kOS Archive volume. |
 | `TowerKosScreenAutoCapture.cs` | Reflection-based auto-capture: walks every active `kOS.Module.kOSProcessor`, diffs each `IScreenBufferLine` by `LastChangeTick`, and POSTs changed lines to `/v1/session/:id/kos-screen` so kOS terminal output mirrors to the web with no script-side opt-in. |
 | `TowerTelemetryPublisher.cs` | Posts vessel state to the backend. Handles the adaptive next-interval response. |

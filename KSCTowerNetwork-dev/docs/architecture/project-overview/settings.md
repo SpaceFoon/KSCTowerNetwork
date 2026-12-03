@@ -13,7 +13,6 @@
 | `CORS_ORIGINS` | CSV allowlist. Empty in prod = no cross-origin browsers (loopback only). |
 | `WEB_LOGIN_USERS_JSON` | JSON array `[{userId,email,password,role}]` for the email/password login. |
 | `OWNER_USER_ID` | Hard-pinned owner. |
-| `ADMIN_USER_IDS` | Legacy admin allowlist (still respected by some routes). |
 | `CLERK_SECRET_KEY` / `CLERK_JWT_KEY` | Optional Clerk verification path. |
 | `TELEMETRY_DEFAULT_SECONDS` / `TELEMETRY_CLOSE_SECONDS` / `TELEMETRY_CLOSE_AGL_M` | Adaptive cadence knobs. |
 | `ATIS_WEATHER_PATH` | Static KSC weather JSON for ATIS text (default `./data/atis.weather.json`, cwd = `backend/`). |

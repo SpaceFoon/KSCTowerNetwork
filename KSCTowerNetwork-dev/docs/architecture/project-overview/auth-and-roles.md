@@ -15,7 +15,7 @@ Token types (all signed with `APP_JWT_SECRET`):
   localStorage and (optionally) in the KSP plugin's `auth.cfg`.
 - `plugin_session` — issued by `POST /v1/auth/plugin/exchange` after the web
   client requested a one-time exchange code. KSP-only.
-- `guest` — issued by `POST /v1/guest/session`. Browser-only, IP-bannable.
+- `guest` — issued by `POST /v1/auth/guest`. Browser-only, IP-bannable.
 - (Optional) Clerk session JWT — verified via `verifyToken` if
   `CLERK_SECRET_KEY` / `CLERK_JWT_KEY` are set.
 

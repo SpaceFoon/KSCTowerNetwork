@@ -6,7 +6,7 @@ POST /v1/auth/login                   email/password → tower_web JWT
 GET  /v1/auth/me                      role + capabilities for the bearer
 POST /v1/auth/plugin/exchange-code    web-side: get short-lived code
 POST /v1/auth/plugin/exchange         KSP-side: code → plugin_session JWT
-POST /v1/guest/session                anonymous → guest JWT
+POST /v1/auth/guest                   anonymous → guest JWT
 ```
 
 Tower queue + sessions:
@@ -41,8 +41,8 @@ POST /v1/hullcam/:sid/:camId          JPEG frame upload
 GET  /v1/hullcam/:sid                 list + recent frame for each cam
 POST /v1/craft-thumbnail/:sid         pilot's saved editor PNG (matching craft name)
 GET  /v1/craft-thumbnail/:sid          matching saved PNG; craftName query; controller/member read
-POST /v1/world/inventory/:sid         pilot's planet/navaid scan
-GET  /v1/world/maps                   basemap manifest for current body
+POST /v1/world-inventory/:sessionId   pilot's planet/navaid scan
+POST /v1/world-maps/:sessionId        basemap manifest for current body
 ```
 
 Voice:

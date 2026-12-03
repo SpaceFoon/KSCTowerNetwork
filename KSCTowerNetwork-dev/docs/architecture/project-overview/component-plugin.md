@@ -1,6 +1,6 @@
 # KSP plugin (`KSCTowerNetwork-dev/PluginSrc/*.cs`)
 
-Compiled by `build-plugin.ps1` into `GameData/KSCTowerNetwork/Plugins/KSCTowerNetwork.Client.cs`.
+Compiled by `build-plugin.ps1` into `GameData/KSCTowerNetwork/Plugins/KSCTowerNetwork.Client.dll`.
 Built against KSP's bundled `Assembly-CSharp.dll` + `UnityEngine.*` modules
 under `KSP_x64_Data/Managed`.
 
@@ -27,7 +27,6 @@ under `KSP_x64_Data/Managed`.
 | `TowerCountdownState.cs` | In-memory snapshot of the synced launch countdown. Server epoch translated to local `Time.realtimeSinceStartup`. |
 | `TowerCountdownHud.cs` | IMGUI countdown overlay during flight. |
 | `TowerWorldInventory.cs` | One-shot scan at SpaceCenter entry: reports planet pack, navaids, launch sites, KK/MAS presence to the backend so the web map adjusts. |
-| `TowerAcarsToolbar.cs` | Second app-launcher button for the chat panel. |
-| `TowerAcarsGui.cs` | In-game ACARS chat panel (~39 KB): polls session + DM messages; sends drafts. Mirrors web `RoomPage`/`DmDesk`. |
+| `TowerAcarsGui.cs` | In-game ACARS chat panel (~39 KB): polls session + DM messages; sends drafts. Mirrors web `TowerDesk`/`DmDesk`. |
 | `TowerAcarsKosBridge.cs` | File-mailbox between backend ACARS and the kOS Archive (`Ships/Script/`). Auto-deploys `acars.ks` and `acars_lib.ks` from `GameData/KSCTowerNetwork/Scripts/`. |
 | `KSCTowerRpmMic.cs` | RasterPropMonitor `JSIActionGroupSwitch` plugin: an IVA cockpit button that sends `MIC_ON`/`MIC_OFF` to the bridge. |

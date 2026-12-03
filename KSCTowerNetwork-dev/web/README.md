@@ -30,7 +30,7 @@ Prerequisites: backend has `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, and `LIVEKIT
 
 - Paste a **Clerk session JWT** in **Session token** and click **Save to browser**.
 - **Tower desk**: queue endpoints need a Clerk token and `users.role = tower` in the DB (when MariaDB is used). In pure in-memory fallback without DB, role defaults may block queue; use DB or adjust backend for dev.
-- **Admin**: your Clerk user id must appear in backend `ADMIN_USER_IDS`.
+- **Admin**: your user id must be set as `OWNER_USER_ID` in the backend env, or your account must have the `mod` or higher role in the DB.
 
 ## Voice (`/voice`)
 

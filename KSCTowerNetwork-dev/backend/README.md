@@ -13,7 +13,7 @@ Express + TypeScript backend scaffold for the KSC Tower Network project.
 
 ## Quick start
 
-1. Copy `.env.example` to `.env` and fill secrets. For **local dev without Clerk**, set `DEV_BEARER_SECRET` (20+ chars) and paste that string as `Authorization: Bearer …` in the web UI / KSP plugin; set `ADMIN_USER_IDS` to match `DEV_USER_ID` if you need admin pages.
+1. Copy `.env.example` to `.env` and fill secrets. For **local dev without Clerk**, set `DEV_BEARER_SECRET` (20+ chars) and paste that string as `Authorization: Bearer …` in the web UI / KSP plugin; set `OWNER_USER_ID` to match `DEV_USER_ID` if you need owner/admin pages.
    - **Env file load order (non-production):** `.env` is loaded first, then `.env.development` (if present) overrides it. Put LiveKit keys in either file; restart the backend after changes.
 2. Install dependencies:
    - `npm install`

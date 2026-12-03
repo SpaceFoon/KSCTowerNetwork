@@ -41,7 +41,7 @@ Router is in `App.tsx`. Routes:
 |---|---|---|
 | `/login` | `LoginPage` | none |
 | `/lobby` | `LobbyPage` | pilot+ |
-| `/room/:id` | `RoomPage` | participant of session, or admin |
+| `/room/:id` | redirects to `/tower` (legacy URL) | — |
 | `/dm` | `DmDesk` | `chat:dm` capability |
 | `/tower` | `TowerPage` → `TowerDesk` | controller+ |
 | `/tower/wall` | `TowerWallPage` → `TowerWall` (same component as desk embed) | controller+ |
@@ -213,11 +213,6 @@ preview** and does not prove the authenticated relay.
 `/flightwall-preview.html?capture=portfolio` drops the controls and renders
 only the Traffic scenario at the viewport size; the automated portfolio
 screenshot uses it (see [DEVELOPMENT.md](../../development/DEVELOPMENT.md#portfolio-screenshot)).
-
-### `RoomPage.tsx`
-
-The pilot-side equivalent: chat with the assigned controller, voice room
-membership, scorecard. Used by browser-only "co-pilots" too.
 
 ### `AdminDesk.tsx`
 
