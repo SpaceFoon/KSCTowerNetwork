@@ -127,10 +127,23 @@ Copy-Item -LiteralPath $NodeExePath -Destination (Join-Path $runtimeNode "node.e
 
 $startCmd = @"
 @echo off
-setlocal
-set ROOT=%~dp0
+setlocal DisableDelayedExpansion
+set "ROOT=%~dp0"
 if not defined SESSION_ID set SESSION_ID=$SessionId
-if not defined TOWER_API_BASE set TOWER_API_BASE=$TowerApiBase
+if defined KSC_VOICE_BRIDGE_TOKEN goto require_api
+if /i not "%NODE_ENV%"=="production" goto development_api
+echo [voice-bridge] FATAL: KSC_VOICE_BRIDGE_TOKEN is required in production. 1>&2
+exit /b 89
+
+:require_api
+if defined TOWER_API_BASE goto api_configured
+echo [voice-bridge] FATAL: Configure the KSP server address or set HTTPS TOWER_API_BASE before starting the authenticated bridge. 1>&2
+exit /b 90
+
+:development_api
+if not defined TOWER_API_BASE set "TOWER_API_BASE=$TowerApiBase"
+
+:api_configured
 if not defined PCM_PORT set PCM_PORT=$PcmPort
 if not defined CTL_PORT set CTL_PORT=$CtlPort
 if not defined KSP_WATCHDOG set KSP_WATCHDOG=1
@@ -179,6 +192,13 @@ full list of keys; the bridge-relevant ones are:
   bridgeWorkingDirectory = GameData/KSCTowerNetwork/PluginData/bridge-runtime
   towerApiHost / towerApiPort / towerApiPath / towerApiTls
 
+For a production server, use a runtime built from source with scoped bridge
+authentication. Launch KSP with NODE_ENV=production and KSC_VOICE_BRIDGE_TOKEN
+provided by your operator in the process environment. Select the operator's
+HTTPS server address in Tower login. When starting the bridge directly, set
+TOWER_API_BASE to the HTTPS backend URL including /v1. The localhost HTTP
+default applies only to development launches without a bridge credential.
+
 Lifecycle
 ---------
 The bridge runs only while KSP is running. KSP_WATCHDOG inside bridge.js polls
@@ -190,8 +210,12 @@ Troubleshooting
 - "FATAL: ...node.exe is missing": this release was packaged without the
   bundled Node runtime. Rebuild via build-bridge-runtime.ps1 or drop a Windows
   x64 node.exe at node/node.exe.
-- "token fetch attempt N/40 failed": the backend at TOWER_API_BASE is not
-  reachable. Check towerApiHost/towerApiPort in settings.cfg.
+- "KSC_VOICE_BRIDGE_TOKEN is required in production": have the operator
+  provision a bridge credential and restart KSP with it in the environment.
+- "Configure the KSP server address or set HTTPS TOWER_API_BASE": select the
+  operator's HTTPS server in Tower login or set the URL for a standalone launch.
+- "livekit-token HTTP 401" or "HTTP 403": have the operator check grant expiry,
+  allowed session IDs and the bridge identity's session access.
 - ksp_bridge persists in LiveKit Participants list with KSP closed: only
   happens if the bridge was launched outside KSP (e.g. dev npm run dev) so
   the watchdog has nothing to watch.

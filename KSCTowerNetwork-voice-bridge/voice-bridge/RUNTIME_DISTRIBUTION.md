@@ -7,7 +7,9 @@ It builds both Client and Server ZIPs from a clean committed source tree.
 
 GameData/KSCTowerNetwork/PluginData/bridge-runtime contains:
 
-- start-bridge.cmd: plugin launcher with local defaults; the plugin passes the configured backend and session.
+- start-bridge.cmd: plugin launcher. The plugin passes the configured backend and
+  session. Production launches inherit the operator's credential and use the
+  explicitly configured HTTPS endpoint. Local development retains its HTTP default.
 - node/node.exe and node/LICENSE: portable Windows x64 Node 24 runtime and its third-party licenses.
 - app/dist/bridge.js: freshly compiled bridge.
 - app/package.json, package-lock.json and node_modules: locked production dependencies, including LiveKit's native Windows runtime.
@@ -31,6 +33,11 @@ the local LiveKit FFI crash guards, and bundles Node. Its output replaces the
 checkout runtime directory. The public release builder runs this inside isolated
 tracked-source staging so personal settings and optional game assets stay out.
 The maintainer's installed KSP directory is used only for compiler references.
+
+Rebuild the runtime after updating source. Published clients through v1.0.1
+predate production bridge bearer authentication. See
+[production credentials](../../KSCTowerNetwork-dev/docs/architecture/components/VOICE_BRIDGE.md#production-credentials)
+for operator provisioning and the KSP launch environment.
 
 ## Acceptance
 

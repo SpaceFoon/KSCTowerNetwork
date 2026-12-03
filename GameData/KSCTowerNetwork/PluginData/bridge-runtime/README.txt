@@ -21,6 +21,13 @@ full list of keys; the bridge-relevant ones are:
   bridgeWorkingDirectory = GameData/KSCTowerNetwork/PluginData/bridge-runtime
   towerApiHost / towerApiPort / towerApiPath / towerApiTls
 
+For a production server, use a runtime built from source with scoped bridge
+authentication. Launch KSP with NODE_ENV=production and KSC_VOICE_BRIDGE_TOKEN
+provided by your operator in the process environment. Select the operator's
+HTTPS server address in Tower login. When starting the bridge directly, set
+TOWER_API_BASE to the HTTPS backend URL including /v1. The localhost HTTP
+default applies only to development launches without a bridge credential.
+
 Lifecycle
 ---------
 The bridge runs only while KSP is running. KSP_WATCHDOG inside bridge.js polls
@@ -32,8 +39,12 @@ Troubleshooting
 - "FATAL: ...node.exe is missing": this release was packaged without the
   bundled Node runtime. Rebuild via build-bridge-runtime.ps1 or drop a Windows
   x64 node.exe at node/node.exe.
-- "token fetch attempt N/40 failed": the backend at TOWER_API_BASE is not
-  reachable. Check towerApiHost/towerApiPort in settings.cfg.
+- "KSC_VOICE_BRIDGE_TOKEN is required in production": have the operator
+  provision a bridge credential and restart KSP with it in the environment.
+- "Configure the KSP server address or set HTTPS TOWER_API_BASE": select the
+  operator's HTTPS server in Tower login or set the URL for a standalone launch.
+- "livekit-token HTTP 401" or "HTTP 403": have the operator check grant expiry,
+  allowed session IDs and the bridge identity's session access.
 - ksp_bridge persists in LiveKit Participants list with KSP closed: only
   happens if the bridge was launched outside KSP (e.g. dev npm run dev) so
   the watchdog has nothing to watch.

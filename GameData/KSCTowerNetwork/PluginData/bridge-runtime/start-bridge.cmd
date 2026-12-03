@@ -1,8 +1,21 @@
 @echo off
-setlocal
-set ROOT=%~dp0
+setlocal DisableDelayedExpansion
+set "ROOT=%~dp0"
 if not defined SESSION_ID set SESSION_ID=dev-shared
-if not defined TOWER_API_BASE set TOWER_API_BASE=http://127.0.0.1:48787/v1
+if defined KSC_VOICE_BRIDGE_TOKEN goto require_api
+if /i not "%NODE_ENV%"=="production" goto development_api
+echo [voice-bridge] FATAL: KSC_VOICE_BRIDGE_TOKEN is required in production. 1>&2
+exit /b 89
+
+:require_api
+if defined TOWER_API_BASE goto api_configured
+echo [voice-bridge] FATAL: Configure the KSP server address or set HTTPS TOWER_API_BASE before starting the authenticated bridge. 1>&2
+exit /b 90
+
+:development_api
+if not defined TOWER_API_BASE set "TOWER_API_BASE=http://127.0.0.1:48787/v1"
+
+:api_configured
 if not defined PCM_PORT set PCM_PORT=47372
 if not defined CTL_PORT set CTL_PORT=47373
 if not defined KSP_WATCHDOG set KSP_WATCHDOG=1

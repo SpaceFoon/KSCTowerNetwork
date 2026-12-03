@@ -18,6 +18,12 @@ with Node 24.22.1+ (24.x), npm, MariaDB, Redis, an HTTPS proxy and LiveKit.
 Rebuild and publish a new Client ZIP to distribute the Server address login
 field. Previously published clients do not gain this UI from a backend update.
 
+Production voice bridge authentication requires fresh Client and Server ZIPs
+built from source containing bridge bearer grants (first added in `6d7c36b`).
+Published v1.0.1 and earlier clients predate this change. Rebuild the bundled
+runtime when updating a source checkout. See the operator and client
+[bridge configuration](../architecture/components/VOICE_BRIDGE.md#production-credentials).
+
 ## Maintainer build (Windows x64)
 
 Use the canonical SpaceFoon/KSCTowerNetwork checkout and a clean committed main.
