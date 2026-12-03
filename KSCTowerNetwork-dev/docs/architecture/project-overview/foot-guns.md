@@ -2,12 +2,6 @@
 
 From `AUDIT.md` — the issues most likely to bite an editor today:
 
-- **Default web credentials** (`tower@ksc.local` / `tower12345`) ship as a
-  fallback when `WEB_LOGIN_USERS_JSON` is unset. Production guard does **not**
-  block this — set the JSON or set `DEV_DEFAULT_WEB_USER=0`.
-- **Tower-queue race**: `nextTowerExcluding` then `assignTower` is read-then-write
-  without a row lock. Two pilots calling at once can be assigned the same
-  controller. Plan: Lua script or `SELECT … FOR UPDATE`.
 - **`bans` table key collision**: ban + mute share `PRIMARY KEY (user_id)` so
   a mute upsert overwrites a ban row. Plan: composite `(user_id, kind)`.
 - **Plugin synchronous TCP on the main thread** (`TowerRadioGui`,

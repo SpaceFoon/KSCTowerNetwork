@@ -51,7 +51,7 @@ Express + TypeScript backend scaffold for the KSC Tower Network project.
 
 - Role scope is `tower` only for v1.
 - **Rooms model:** A **session** is the unit for both tower ops and chat. LiveKit uses `tower-{sessionId}`. **Pilots and plugins do not choose a room:** they call `POST /v1/session/call` and use the returned `sessionId` for chat, telemetry, and voice. Admins use `/admin/rooms/*` to see what is live.
-- **Web login model (email/password):** `POST /v1/auth/login` issues a backend JWT with `token_type=tower_web`, handled as a browser user (`tokenType=clerk`) for room/listen permissions. Configure users via `WEB_LOGIN_USERS_JSON`; fallback local dev account is `tower@ksc.local` / `tower12345`.
+- **Web login model (email/password):** `POST /v1/auth/login` issues a backend JWT with `token_type=tower_web`, handled as a browser user (`tokenType=clerk`) for room/listen permissions. Configure users via `WEB_LOGIN_USERS_JSON`; if it is unset, the dev account `tower@ksc.local` / `tower12345` works only with `DEV_DEFAULT_WEB_USER=1` outside production.
 
 ## Voice (LiveKit)
 

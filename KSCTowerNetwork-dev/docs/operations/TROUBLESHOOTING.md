@@ -198,11 +198,6 @@ On **Booth (spectators)**, the meter appears only after **Join booth voice**
 mute-or-ban upsert if both kinds are written. See `AUDIT.md` "High
 Severity". Schema fix: composite PK `(user_id, kind)`.
 
-### Tower assigned to multiple sessions
-
-Race in `nextTowerExcluding` + `assignTower`. See `AUDIT.md` "High
-Severity". Mitigation: serialize via Redis Lua or `SELECT ... FOR UPDATE`.
-
 ## Build scripts
 
 ### `build-plugin.ps1: KSP appears to be running`
