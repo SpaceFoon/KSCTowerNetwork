@@ -286,12 +286,14 @@ live KSP-to-browser path.
 The portfolio's Flightwall image (`tower-flightwall.jpg`, 1280x720) is rendered
 by CI with fictional data only: built-in sample traffic, no backend, KSP,
 LiveKit, real server or real callsigns.
-`.github/workflows/portfolio-media.yml` triggers on pushes to `main` and on
-pull requests that touch the web app or the capture scripts, and on demand.
+`.github/workflows/portfolio-media.yml` triggers on pushes to `main`, on
+`workflow_dispatch` (which also publishes when triggered on `main`), and on
+pull requests that touch the web app or the capture scripts.
 Non-fork PRs use the self-hosted `pc` runner; fork PRs use `ubuntu-latest`.
 The publish step (copy to `$HOME/portfolio-media/KSCTowerNetwork/latest/` on
-the `pc` runner) runs only on `main`-branch pushes — PRs render the image but
-do not publish it, so the portfolio is not affected by unreviewed changes.
+the `pc` runner) runs when `github.ref == 'refs/heads/main'` — that covers
+both `push` and `workflow_dispatch` on main — so PRs render the image but
+do not publish it, and the portfolio is not affected by unreviewed changes.
 The portfolio's media puller (`ci-media-pull.timer`, every 30 min) reads
 the image from that folder, imports it into the media library and rebuilds the
 portfolio checkout's `dist/`. It does **not** deploy to Cloudflare Pages;
