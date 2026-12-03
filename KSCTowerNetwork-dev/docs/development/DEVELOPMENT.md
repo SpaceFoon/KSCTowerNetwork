@@ -284,8 +284,7 @@ live KSP-to-browser path.
 ## Portfolio screenshot
 
 The portfolio's Flightwall image (`tower-flightwall.jpg`, 1280x720) is rendered
-by CI and published without human review, so it shows only the preview's
-built-in sample traffic: fictional Kerbal pilots and craft, no backend, KSP,
+by CI with fictional data only: built-in sample traffic, no backend, KSP,
 LiveKit, real server or real callsigns.
 `.github/workflows/portfolio-media.yml` triggers on pushes to `main` and on
 pull requests that touch the web app or the capture scripts, and on demand.
@@ -293,8 +292,13 @@ Non-fork PRs use the self-hosted `pc` runner; fork PRs use `ubuntu-latest`.
 The publish step (copy to `$HOME/portfolio-media/KSCTowerNetwork/latest/` on
 the `pc` runner) runs only on `main`-branch pushes — PRs render the image but
 do not publish it, so the portfolio is not affected by unreviewed changes.
-The portfolio's media puller reads the image from that folder on the PC.
-A failed run keeps its render log in
+The portfolio's media puller (`ci-media-pull.timer`, every 30 min) reads
+the image from that folder, imports it into the media library and rebuilds the
+portfolio checkout's `dist/`. It does **not** deploy to Cloudflare Pages;
+deployment requires explicit approval and a manual run with `--publish` (see
+the portfolio's AGENTS.md). A desktop notification is sent when `dist/`
+changes and the site is ready to deploy.
+A failed capture run keeps its render log in
 `$HOME/portfolio-media/KSCTowerNetwork/logs/`.
 
 To produce the same file locally (Linux, Docker and Node 24):
