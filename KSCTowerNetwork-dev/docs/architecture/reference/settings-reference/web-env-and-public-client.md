@@ -3,7 +3,7 @@
 | Var | Notes |
 |---|---|
 | `VITE_API_BASE` | Optional API origin. Empty = relative `/v1` (same-origin nginx layout). |
-| `VITE_LIVEKIT_WS_URL` | Optional client-side override. Backend-issued tokens already include the wsUrl in the response. |
+| `VITE_DEV_LOGIN_PRESETS` | JSON array powering the dev login dropdown. Gated on `import.meta.env.DEV`. |
 
 Vite only exposes vars prefixed `VITE_`.
 

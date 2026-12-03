@@ -3,7 +3,7 @@
 ```
 backend/src/
 ├── index.ts                 # HTTP server bootstrap, live UDP/WS, pilot-idle sweep
-├── pilotIdleSessionSweep.ts # Timer: soft-close sessions with stale telemetry (see SETTINGS_REFERENCE)
+├── pilotIdleSessionSweep.ts # Timer: soft-close sessions with stale telemetry (see docs/architecture/reference/settings-reference/backend-env.md § Telemetry)
 ├── config/
 │   └── env.ts               # Zod-validated process.env, prod guards
 ├── lib/

@@ -72,7 +72,7 @@ Default ports (change via server env / `settings.cfg`):
 - **LiveKit / WebRTC**: browsers and the voice bridge need outbound **UDP and TCP** to your LiveKit region (not the Express port).
 
 **Authenticated plugin traffic:** live telemetry and roster queries use HTTPS
-through **`POST /v1/telemetry`** and **`GET /v1/tower/active-aircraft`**. The
+through **`POST /v1/telemetry/:sessionId`** and **`GET /v1/tower/active-aircraft`**. The
 optional UDP path is for local development only; it accepts empty tokens and
 is not a production transport. See
 [PERFORMANCE_AND_HOT_PATHS.md](PERFORMANCE_AND_HOT_PATHS.md).

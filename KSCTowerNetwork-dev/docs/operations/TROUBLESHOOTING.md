@@ -45,9 +45,9 @@ works but disables credentialed requests. Restart backend.
 
 ### Login succeeds, then every request 401s
 
-`localStorage.getItem('ksc.session.v1')` is set but the token's signature
+`localStorage.getItem('ksc_tower_bearer')` is set but the token's signature
 doesn't validate. Likely the backend was restarted with a new
-`APP_JWT_SECRET`. Clear localStorage and re-login.
+`APP_JWT_SECRET`. Clear localStorage (`ksc_tower_bearer` and `ksc_tower_user`) and re-login.
 
 ### Map doesn't render in TowerDesk
 
@@ -189,14 +189,11 @@ On **Booth (spectators)**, the meter appears only after **Join booth voice**
 
 ### Sessions disappear on restart
 
-`DEV_IN_MEMORY=true` and `NODE_ENV=development`. By design. Set
-`DEV_IN_MEMORY=false` and provide a real DB.
-
-### Bans don't take effect
-
-`bans` table key collision: the same `userId` row gets overwritten by a
-mute-or-ban upsert if both kinds are written. See `AUDIT.md` "High
-Severity". Schema fix: composite PK `(user_id, kind)`.
+The backend uses in-memory persistence in two cases: `DEV_IN_MEMORY=true` is set,
+or the startup DB ping fails (the pool is marked skipped and `isDbAvailable()` returns
+false). Setting `DEV_IN_MEMORY=false` does not prevent the fallback when the DB is
+unreachable at startup. Fix: ensure MariaDB is running before starting the backend,
+and check `DB_*` / `MARIADB_*` env vars.
 
 ## Build scripts
 

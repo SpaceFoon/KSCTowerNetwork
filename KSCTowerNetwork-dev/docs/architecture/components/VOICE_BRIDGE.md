@@ -105,7 +105,7 @@ On non-Windows the watchdog is a no-op (returns true).
 | Variable | Default | Notes |
 |---|---|---|
 | `TOWER_API_BASE` | `http://127.0.0.1:48787/v1` | Backend `/v1` URL. `start-bridge.cmd` injects this from the plugin's settings. |
-| `SESSION_ID` | `dev-shared` | Room name suffix; `tower-{SESSION_ID}` is the LiveKit room. |
+| `SESSION_ID` | `ksc-radio-twr` | Room name suffix; `tower-{SESSION_ID}` is the LiveKit room. `start-bridge.cmd` overrides this to `dev-shared` for local dev. |
 | `BRIDGE_IDENTITY` | `ksp_bridge` | LiveKit identity. Must match an entry in backend's `LIVEKIT_BRIDGE_IDENTITIES`. |
 | `DEV_VOICE_IDENTITY_HEADER` | `x-ksc-voice-identity` | Header name for dev identity injection on the token endpoint. |
 | `PCM_HOST` / `PCM_PORT` | `127.0.0.1` / `47372` | Downlink listen socket. |
@@ -115,6 +115,10 @@ On non-Windows the watchdog is a no-op (returns true).
 | `KSP_PROCESS_NAME` | `KSP_x64.exe` | Override for non-default builds. |
 | `KSP_WATCH_INTERVAL_MS` | `5000` | Min 2000. |
 | `KSP_WATCH_MISSES_BEFORE_EXIT` | `3` | Min 1. |
+| `KSP_IDLE_GRACE_MS` | `15000` | How long after the last KSP TCP socket closes before leaving the LiveKit room. Min 1000. |
+| `SESSION_REJOIN_DELAY_MS` | `450` | Wait after leaving LiveKit before re-joining (prevents "Participant already exists" on session swap). Min 0. |
+| `LIVEKIT_TOKEN_FETCH_TIMEOUT_MS` | `8000` | Token-fetch request timeout. Min 1000. |
+| `CTL_MAX_BUFFER_BYTES` | `8192` | Maximum buffered bytes on the control (CTL) socket. Min 1024. |
 
 ## start-bridge.cmd
 

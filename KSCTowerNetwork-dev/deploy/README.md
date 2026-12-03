@@ -32,9 +32,11 @@ Choose `BEHIND_CLOUDFLARE=0` for direct HTTPS with Let's Encrypt, or
 `1` for the Cloudflare mode described below. The script configures the voice
 connection using your LiveKit settings; it does not install the voice service.
 
-Share your website URL with controllers and your hostname/port/TLS/API-path
-settings with pilots. Pilots download the standard Client ZIP and configure
-`PluginData/settings.cfg`. No server-specific client build is required.
+Share your website URL with controllers and your server address with pilots.
+Pilots download the standard Client ZIP and enter the server address in the
+in-game Tower login — no manual `PluginData/settings.cfg` edit is needed.
+`settings.cfg` remains available as optional initial defaults for advanced
+setups. No server-specific client build is required.
 
 For an existing host or the prebuilt Server ZIP, use the alternative
 [server-only instructions](../docs/operations/SERVER_HOSTING.md). Those instructions also

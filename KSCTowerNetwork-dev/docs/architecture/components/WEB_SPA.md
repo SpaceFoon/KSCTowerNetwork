@@ -64,8 +64,8 @@ in [settings-reference](../reference/settings-reference/backend-env.md#telemetry
 1. `LoginPage` posts to `/v1/auth/login` with `{ email, password,
    callsign? }` / `{ displayName? }` (same field).
 2. Response includes `{ token, user: { userId, role, capabilities, … } }`.
-3. `auth/session.ts` writes both into `localStorage` under
-   `ksc.session.v1`.
+3. `api/client.ts` stores the token in `localStorage` under `ksc_tower_bearer`;
+   `auth/session.ts` stores the user object under `ksc_tower_user`.
 4. Every subsequent fetch goes through `api/client.ts`'s `apiFetch()`, which
    attaches `Authorization: Bearer <token>` and parses JSON.
 5. On any 401 the wrapper clears the session and redirects to `/login`.

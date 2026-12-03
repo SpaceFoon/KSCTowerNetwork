@@ -8,8 +8,8 @@ flowchart LR
     KSP -- TCP 47372 PCM down --> Bridge
     KSP -- TCP 47373 MIC_ON/OFF --> Bridge
     KSP -- HTTP POST /v1/* --> Backend
-    KSP -- HTTP POST /v1/hullcam --> Backend
-    KSP -- HTTP POST /v1/telemetry --> Backend
+    KSP -- HTTP POST /v1/hullcam/:sid/:camId --> Backend
+    KSP -- HTTP POST /v1/telemetry/:sid --> Backend
   end
 
   subgraph cloud[Hosted infra]
