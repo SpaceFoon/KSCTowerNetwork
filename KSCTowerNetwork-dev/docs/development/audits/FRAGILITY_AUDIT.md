@@ -16,7 +16,7 @@ Pattern across the system: **long-lived singleton resources with one-shot health
 
 ## P0 — Fix immediately
 
-### 1. `VoiceDesk` stays glued to the old LiveKit room when `sessionId` changes
+### 1. `VoiceDesk` stays glued to the old LiveKit room when `sessionId` changes — **[FIXED]**
 **File:** `KSCTowerNetwork-dev/web/src/pages/VoiceDesk.tsx` (≈93–95, 163–172, 306–320, 567–578)
 **Symptom:** User tunes to room B (in another tab, via `useActiveRoom`, or storage event). UI shows new room but audio + participant list stay on room A until manual Disconnect or full page reload. This is the same shape as the bridge mixer bug: one long-lived client, no teardown on identity change.
 **Fix:**
@@ -27,22 +27,22 @@ Pattern across the system: **long-lived singleton resources with one-shot health
 **File:** `KSCTowerNetwork-dev/web/src/pages/BoothDesk.tsx` (`prevVoiceSessionRef` + `useEffect` on `sessionId` calls `disconnectVoice()` when the active session id changes while a booth voice session exists).
 **Residual risk:** Same as ops VoiceDesk if new race paths appear; re-verify after large refactors to `joinBoothVoice` / `disconnectVoice`.
 
-### 3. `MIC_ON` latches `kspTxSockets` on failure → bridge goes silent
+### 3. `MIC_ON` latches `kspTxSockets` on failure → bridge goes silent — **[FIXED]**
 **File:** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts` (≈554–562, with the half-duplex check at 263–265 — line numbers shift slightly after the keepalive patch)
 **Symptom:** `MIC_ON` adds the CTL socket to `kspTxSockets` *before* `sendPttToRoom(true)`. If `joinRoomIfNeeded()` left `roomJoined === false` or `sendPttToRoom` throws, the socket stays in the set. `pumpMixer` skips PCM while `kspTxSockets.size > 0`, so all downlink audio is suppressed until MIC_OFF or reconnect. Trivially reproducible right after a room switch.
 **Fix:** Add to `kspTxSockets` only after `sendPttToRoom(true)` succeeds; on throw, `kspTxSockets.delete(socket)` and write `ERR ...` back. Symmetrically delete on socket `close`/`error` regardless of MIC state.
 
-### 4. Bridge `pumpMixer` exits silently on any mixer error
+### 4. Bridge `pumpMixer` exits silently on any mixer error — **[FIXED]**
 **File:** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts` (≈260–280)
 **Symptom:** `for await (const frame of mixer)` is wrapped in try/catch that only logs. If the mixer iterator ever throws or returns done (despite the keepalive — defense in depth), the pump stops forever and KSP gets dead air.
 **Fix:** Wrap in a `while (!shuttingDown)` outer loop. On exit/throw: `mixer.aclose().catch(()=>{})`, recreate the mixer + keepalive, re-wire `streamRefs` (close stale ones), continue. Log loudly with a counter so an operator can see thrash.
 
-### 5. Bridge `fetchLiveKitToken` has no timeout → can deadlock `joinInProgress`
+### 5. Bridge `fetchLiveKitToken` has no timeout → can deadlock `joinInProgress` — **[FIXED]**
 **File:** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts` (≈129–135 + `joinRoomIfNeeded` 286–341, `reconnectRoom` 444+)
 **Symptom:** A hung HTTP response (backend stuck, network black hole) blocks `tryConnect` indefinitely. `joinInProgress` stays true; concurrent callers bail; bridge appears connected to KSP but never re-enters LiveKit. Operationally indistinguishable from a deadlock.
 **Fix:** Use `AbortSignal.timeout(8_000)` (or similar) on every `fetch`; treat timeout as a normal retryable error. Verify the `finally { joinInProgress = false }` executes on the abort path (it should, but add a test).
 
-### 6. Backend: `dbSkipped` is a one-way door for the entire process
+### 6. Backend: `dbSkipped` is a one-way door for the entire process — **[FIXED]**
 **Files:** `KSCTowerNetwork-dev/backend/src/lib/db.ts` (62–69, 100–128); `KSCTowerNetwork-dev/backend/src/httpApp.ts` (184–190)
 **Symptom:** First failed `pingDb()` at boot tears down the pool and sets `dbSkipped`. `getDbPool()` throws forever after. If MariaDB starts up afterwards, the API stays in pure in-memory mode until process restart. Compounds with `services/repository.ts` (≈463, 480–523, 636+) which keeps sessions in-memory only while DB is "skipped."
 **Fix:** Either
@@ -54,12 +54,12 @@ Pick (a) for dev parity, (b) for prod, gated by an env flag.
 
 ## P1 — Robustness
 
-### 7. Backend: `redisSkipped` is the same one-way door
+### 7. Backend: `redisSkipped` is the same one-way door — **[FIXED]**
 **File:** `KSCTowerNetwork-dev/backend/src/lib/redis.ts` (5–7, 33–63)
 **Symptom:** Once `pingRedis()` fails, `redisSkipped = true` and `getRedis()` throws for life. Rate limiter (`middleware/rateLimit.ts` 71–106) and plugin auth (`services/pluginAuth.ts` 23–27, 79+) silently fall back to in-memory and never re-attach when Redis returns. In multi-instance deployments, counters drift permanently.
 **Fix:** Same pattern as #6 — periodic `pingRedis` retry that flips `redisSkipped` back to `false` and reconnects the client. Rebuild `lazyLimiter` cached instance on transition.
 
-### 8. Backend: rate limiter pins store on first request, not connectivity changes
+### 8. Backend: rate limiter pins store on first request, not connectivity changes — **[FIXED]**
 **File:** `KSCTowerNetwork-dev/backend/src/middleware/rateLimit.ts` (17–43, 71–106)
 **Symptom:** First request after boot decides Redis-vs-memory store and that decision is sticky for the whole process. Even if Redis recovers (per #7), the limiter never rebuilds.
 **Fix:** Invalidate the cached `inner` limiter when Redis connectivity transitions. Or use a store wrapper that probes Redis per-request with a tight timeout.
@@ -69,22 +69,22 @@ Pick (a) for dev parity, (b) for prod, gated by an env flag.
 **Symptom:** `canPublish` / `canSubscribe` / `roomName` are read from the join token at `handleConnect` and cached in `caps`. If the user's role changes mid-session (spectator → pilot, controller claim, etc.), UI stays "listen only" until full disconnect/reconnect.
 **Fix:** Invalidate or refetch caps when the relevant inputs change (`activeRoom`, `myRole`, role-bearing `auth/me` query). On meaningful change, force a `disconnect()` + reconnect with a fresh token. Reuse `useLiveKitSessionCaps`.
 
-### 10. Bridge: `leaveRoom` doesn't clear `streamRefs` / `mixer.removeStream`
+### 10. Bridge: `leaveRoom` doesn't clear `streamRefs` / `mixer.removeStream` — **[FIXED]**
 **File:** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts` (`leaveRoom` ≈345–355, subscribe handler 200–257)
 **Symptom:** Relies on `RoomEvent.TrackUnsubscribed` firing during disconnect. If unsubscribes are reordered or missing, stale entries survive into the next session. Can collide with new sids or feed dead iterators into the mixer.
 **Fix:** In `leaveRoom` (and on `RoomEvent.Disconnected`), explicitly iterate `streamRefs`, call `mixer.removeStream(it)` and any reader cancel, then `streamRefs.clear()`. Defense in depth; cheap.
 
-### 11. Bridge: failed first join has no auto-retry path
+### 11. Bridge: failed first join has no auto-retry path — **[FIXED]**
 **File:** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts` (≈311–337)
 **Symptom:** If `joinRoomIfNeeded` throws something other than "Participant already exists," `roomJoined` stays false. `RoomEvent.Disconnected` won't fire (we never connected), so `reconnectRoom` is never scheduled. Operator sees "bridge up, KSP connected, but no room" until something else nudges (a new TCP session, MIC_ON, SESSION:).
 **Fix:** On non-"already exists" join failure with `hasKspConnections() && !shuttingDown`, schedule a backoff retry (reuse `reconnectRoom` with a slightly different entry, or extract a shared retry loop).
 
-### 12. Bridge: disconnect vs in-flight connect race
+### 12. Bridge: disconnect vs in-flight connect race — **[FIXED]**
 **File:** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts` (Disconnected handler ≈478–491, connect call sites 302–304)
 **Symptom:** `RoomEvent.Disconnected` flips `roomJoined = false` while a `room.connect(...)` may still be awaiting completion. The connect can resolve afterwards and the bridge ends up with flag/SDK state mismatch (next path may fire "Participant already exists").
 **Fix:** Connect-epoch / generation token. Increment on every disconnect; ignore connect resolution if the epoch changed. Or serialize all connect/disconnect through a single mutex (`async-mutex` is already in deps somewhere or trivial to write).
 
-### 13. Bridge: `switchSession` not serialized
+### 13. Bridge: `switchSession` not serialized — **[FIXED]**
 **File:** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts` (≈367–382)
 **Symptom:** Two SESSION lines arriving back-to-back run overlapping `leaveRoom`/`joinRoomIfNeeded`. Possible interleaving → wrong room, partial disconnect, "Participant already exists" race, or dropped tune.
 **Fix:** Single-flight queue keyed on session id. If a new SESSION arrives while one is in flight, store as "next desired" and let the current finish before applying.

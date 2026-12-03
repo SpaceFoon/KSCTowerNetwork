@@ -47,8 +47,8 @@ Router is in `App.tsx`. Routes:
 | `/tower/wall` | `TowerWallPage` → `TowerWall` (same component as desk embed) | controller+ |
 | `/tower/wall/row` | `TowerWallRowPopoutPage` — one popped-out wall row | controller+ |
 | `/admin` | `AdminDesk` | mod+ |
-| `/voice` | `VoiceDesk` | dev voice testbed (open in dev) |
-| `/chat` | `ChatDesk` | pilot+ |
+| `/voice` | redirects to `/tower` (legacy URL) | — |
+| `/chat` | redirects to `/tower` (legacy URL) | — |
 
 The lobby's **`GET /v1/lobby/rooms`** list omits soft-closed sessions. Besides
 the pilot/controller **Close** button, the backend may close a room after

@@ -69,10 +69,10 @@ warnings in `TowerAcarsGui` deserialization fields.
 ### Backend
 
 - **H-B1. Tower-queue race. — [FIXED]** Direct claims now go through `claimVacantTower` (`backend/src/services/repository.ts`), which checks and writes the seat in one step (cache check plus a conditional `UPDATE ... WHERE assigned_tower_user_id IS NULL`). Queue claims still remove the entry atomically in Redis (`ZREM`). Original note: `nextTowerExcluding` then `assignTower` is a read-then-write with no row lock. `backend/src/services/repository.ts:548-566`, `:645-672`, `backend/src/routes/api.ts:367-372`. Two sessions can be assigned the same controller. Fix: atomic Lua script in Redis, or `SELECT ... FOR UPDATE` in DB path.
-- **H-B2. Plugin exchange-code can vanish.** `services/pluginAuth.ts:19-27` doesn't check `SET ... NX` returning `null`; on collision the catch path doesn't run. Fix: handle `null` reply explicitly; retry with a fresh code.
-- **H-B3. `bans` table key collision.** Schema `PRIMARY KEY (user_id)` for both ban and mute upserts. `services/repository.ts:128-134`, `:401-434`, `:859-906`. Mute upsert overwrites ban row. Fix: composite PK `(user_id, kind)` and explicit kind column.
-- **H-B4. Inconsistent ban check on Redis-down path.** `services/repository.ts:559-565` uses `localBans.has(userId)` instead of `isUserBanned`. Mutes block tower assignment when Redis is down. Fix: call `isUserBanned`/`localBanIsActive` consistently.
-- **H-B5. Lobby roster leak.** `routes/api.ts:477-501` `GET /lobby/rooms` is `requireAuth` only - guests enumerate sessions and assigned controllers. Fix: gate behind `requireMod` or scrub user-identifying fields for non-mods.
+- **H-B2. Plugin exchange-code can vanish. — [FIXED]** `services/pluginAuth.ts` checks the `SET NX` reply and retries with a new code on collision (`pluginAuth.ts:43-60`). Legacy note: the original `SET ... NX` returning `null` was not checked.
+- **H-B3. `bans` table key collision. — [FIXED]** Composite `PRIMARY KEY (user_id, kind)` is set by `db.ts:218-245`; existing tables without it are migrated on startup.
+- **H-B4. Inconsistent ban check on Redis-down path. — [FIXED]** The Redis path calls `isUserBanned(userId)` (`repository.ts:1311`); the local fallback uses `getActiveLocalRecord(userId, "ban")` which routes through `localBanIsActive`.
+- **H-B5. Lobby roster leak. — [FIXED]** `GET /lobby/rooms` scrubs `pilotUserId` and `assignedTowerUserId` for non-mods; identifying fields are exposed only to mods and participants of the session (`routes/api.ts:2503-2510, 2533-2550`).
 - **H-B6. Reflective CORS with credentials. — [FIXED]** `backend/src/index.ts` no longer uses `cors({ origin: true, credentials: true })`. Origins now come from an explicit `CORS_ORIGINS` allowlist; in dev a loopback regex (`localhost`/`127.0.0.1`/`[::1]` on any port) is allowed. The startup code refuses to boot in production if the resolved config would allow `*` or the loopback fallback (`resolveCorsOrigins` + the `NODE_ENV === "production"` guard in `index.ts`). `credentials` is auto-disabled when `*` is allowed.
 
 ### Frontend
@@ -83,13 +83,13 @@ warnings in `TowerAcarsGui` deserialization fields.
 
 ### Plugin (C#)
 
-- **H-P1. Synchronous TCP on the main thread.** `PluginSrc/TowerRadioGui.cs:607-667`, `:183-195`, `PluginSrc/KSCTowerRpmMic.cs:14-44` call `TrySendLine` from the GUI / `OnApplicationQuit`. `PluginSrc/TowerVoiceBridgeControl.cs:27-60` has no connect timeout. Fix: short connect timeout + push send to background thread / queue.
+- **H-P1. Synchronous TCP on the main thread. — [FIXED]** All GUI and RPM call sites (`TowerRadioGui.cs:783,1445,3833`, `KSCTowerRpmMic.cs:36,88`) use `TowerVoiceBridgeControl.EnqueueSend`; `TrySendLine` has no call sites beyond its definition. `TowerVoiceBridgeControl` has timeout-backed sends. Do not regress to direct `TrySendLine` from UI handlers.
 - **H-P2. Unity API on a worker thread.** `PluginSrc/TowerVoicePlayback.cs:339-347` calls `Debug.LogWarning` from the TCP read thread. Fix: queue log lines to the main thread.
-- **H-P3. JWT in plaintext under `GameData`.** `PluginSrc/TowerModSettings.cs:358-385` writes `towerAuthToken` and email to `auth.cfg`. Fix (minimal): DPAPI on Windows; otherwise warn and require opt-in.
+- **H-P3. JWT in plaintext under `GameData`. — [PARTIALLY FIXED]** Current saves use `TowerSecureStore.Protect` (DPAPI on Windows) for email and token (`TowerModSettings.cs:1214-1235`). Legacy plaintext values written by old versions remain readable; non-Windows falls back to plaintext with a one-time warning.
 
 ### Voice bridge
 
-- **H-V1. No LiveKit reconnect or token refresh.** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts:156-201` does one `connect`, no `RoomEvent.Disconnected` handler. Fix: install handler, refetch token, exponential-backoff reconnect.
+- **H-V1. No LiveKit reconnect or token refresh. — [FIXED]** The bridge handles `RoomEvent.Disconnected`, retries token fetches, and schedules reconnection while KSP remains connected (`bridge.ts:629-644`). `reconnectRoom` runs with exponential backoff.
 
 ---
 

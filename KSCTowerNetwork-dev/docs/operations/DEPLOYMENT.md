@@ -95,8 +95,11 @@ GRANT ALL PRIVILEGES ON ksc_tower.* TO 'ksc_tower'@'%';
 FLUSH PRIVILEGES;
 ```
 
-(Restrict the GRANT to the specific tables if your security policy
-requires it. The migration runner only does CREATE TABLE IF NOT EXISTS.)
+(The migration runner also adds columns and indexes, alters the `bans`
+and `session_messages` table schemas, and updates legacy role values —
+grant at least `ALTER`, `CREATE INDEX`, `UPDATE`, and `INSERT` in
+addition to `SELECT`, `INSERT`, `UPDATE`, `DELETE` on the ksc_tower
+database. `GRANT ALL PRIVILEGES` is the simplest path.)
 
 ### Redis
 

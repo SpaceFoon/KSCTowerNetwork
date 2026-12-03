@@ -35,7 +35,7 @@ Base path: `/v1`. All bodies JSON unless noted. Bearer token via the
 
 | Method | Path | Gate | Notes |
 |---|---|---|---|
-| `POST` | `/queue/join` | `[auth]` | Optional `{ kind?: "tower" }`. Pilot joins the wait-for-controller queue. |
+| `POST` | `/queue/join` | `[cap:controller:assume]` | Optional `{ kind?: "tower" }`. Controller joins the tower-assignment queue. |
 | `POST` | `/queue/leave` | `[auth]` | Removes caller from the queue. |
 | `POST` | `/session/call` | `[cap:plugin:use]` | `{ kind:"tower", craftName? }` → joins the server-owned radio session and returns its controller: the one already seated, otherwise the next queued controller (never the caller). |
 | `GET` | `/session/:sessionId` | `[auth]` | Full `SessionRecord`. Returns 404 unless caller is participant, spectator, or admin, for every token type. |

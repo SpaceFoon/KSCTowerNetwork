@@ -87,9 +87,11 @@ export type Capability =
   | "chat:lobby"
   | "chat:session"
   | "chat:dm"
+  | "chat:booth"
   | "voice:speak"
   | "plugin:use"
   | "controller:assume"
+  | "booth:moderate"
   | "mod:mute"
   | "mod:ban_temp"
   | "mod:ban_perm"
@@ -111,9 +113,11 @@ a per-user override (currently not supported on purpose).
 | `chat:lobby`        | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `chat:session`      |   | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `chat:dm`           |   | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `chat:booth`        |   | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `voice:speak`       |   | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `plugin:use`        |   | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `controller:assume` |   |   | ✓ | ✓ | ✓ | ✓ |
+| `booth:moderate`    |   |   | ✓ | ✓ | ✓ | ✓ |
 | `mod:mute`          |   |   |   | ✓ | ✓ | ✓ |
 | `mod:ban_temp`      |   |   |   | ✓ | ✓ | ✓ |
 | `mod:ban_ip`        |   |   |   | ✓ | ✓ | ✓ |

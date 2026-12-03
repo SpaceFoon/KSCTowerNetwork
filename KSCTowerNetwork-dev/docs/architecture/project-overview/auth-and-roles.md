@@ -3,8 +3,8 @@
 | Role | Rank | Capabilities (cumulative) |
 |---|---|---|
 | `guest` | 0 | `chat:lobby` |
-| `pilot` | 1 | + `chat:session`, `chat:dm`, `voice:speak`, `plugin:use` |
-| `controller` | 2 | + `controller:assume` |
+| `pilot` | 1 | + `chat:session`, `chat:dm`, `chat:booth`, `voice:speak`, `plugin:use` |
+| `controller` | 2 | + `controller:assume`, `booth:moderate` |
 | `mod` | 3 | + `mod:mute`, `mod:ban_temp`, `mod:ban_ip` |
 | `supermod` | 4 | + `mod:ban_perm` |
 | `owner` | 5 | + `owner:grant_role` |

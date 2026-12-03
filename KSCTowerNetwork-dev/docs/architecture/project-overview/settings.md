@@ -10,7 +10,7 @@
 | `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` / `LIVEKIT_WS_URL` | From LiveKit Cloud project. |
 | `LIVEKIT_BRIDGE_IDENTITIES` | CSV of identities treated as the KSP voice-bridge (default `ksp_bridge`). |
 | `MARIADB_*` / `REDIS_URL` | Persistence. |
-| `CORS_ORIGINS` | CSV allowlist. Empty in prod = no cross-origin browsers (loopback only). |
+| `CORS_ORIGINS` | CSV allowlist. **Required in prod**: empty value causes startup to refuse with an error (loopback fallback is dev-only). |
 | `WEB_LOGIN_USERS_JSON` | JSON array `[{userId,email,password,role}]` for the email/password login. |
 | `OWNER_USER_ID` | Hard-pinned owner. |
 | `CLERK_SECRET_KEY` / `CLERK_JWT_KEY` | Optional Clerk verification path. |

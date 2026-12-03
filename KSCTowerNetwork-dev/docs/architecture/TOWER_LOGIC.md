@@ -22,7 +22,7 @@ never fail the HTTP/UDP response).
 
 ```mermaid
 flowchart TD
-  A[Plugin POST /v1/session/:id/telemetry\nor UDP live worker] --> B[repository.setTelemetry]
+  A[Plugin POST /v1/telemetry/:sessionId\nor UDP live worker] --> B[repository.setTelemetry]
   B --> C[Merge callsign\nPersist telemetry_json]
   C --> D[updateRadioStateForTelemetry\n→ session.radioState]
   B --> E[runTowerTelemetryHooks\nafterTelemetry.ts]

@@ -7,7 +7,7 @@
 - Routes (see `src/App.tsx`):
   - `/login` — email/password (dropdown of presets in dev).
   - `/lobby` — list of rooms / DM peers / public chat. Default landing page.
-  - `/room/:roomId` — text chat + voice (LiveKit) for one session.
+  - `/room/:roomId` — redirects to `/tower` (legacy URL; no room page exists).
   - `/dm` — direct-message threads.
   - `/tower` — controller workstation (queue, strips, map, hull cams, voice).
     Requires `controller:assume` capability.
