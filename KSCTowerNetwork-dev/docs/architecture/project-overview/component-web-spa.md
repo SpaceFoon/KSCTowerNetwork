@@ -1,6 +1,6 @@
 # Web SPA (`KSCTowerNetwork-dev/web/`)
 
-- Vite + React 18 + TypeScript, `react-router-dom` v6.
+- Vite + React 18 + TypeScript, `react-router-dom` v7.
 - Talks to backend via relative `/v1/...` (proxied by Vite in dev, same-origin
   in single-origin prod, or `VITE_API_BASE` for split-origin prod).
 - LiveKit client (`livekit-client` + `@livekit/krisp-noise-filter`) for voice.
