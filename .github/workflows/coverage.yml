@@ -12,7 +12,9 @@ permissions:
 jobs:
   coverage:
     name: ${{ matrix.package }} coverage
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","Linux"]') }}
+    # Public repo: fork pull requests are skipped so they never run on our machines.
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    runs-on: [self-hosted, Linux]
     strategy:
       fail-fast: false
       matrix:
@@ -81,7 +83,7 @@ jobs:
     name: Upload coverage to Codecov
     needs: coverage
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","Linux"]') }}
+    runs-on: [self-hosted, Linux]
     permissions:
       contents: read
       id-token: write
