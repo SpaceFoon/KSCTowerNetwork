@@ -36,6 +36,13 @@ jobs:
           cache-dependency-path: ${{ matrix.directory }}/package-lock.json
       - run: npm ci
       - run: npm run test:coverage
+        env:
+          # The Master runner host has a live Redis on 127.0.0.1:6379. The rate limiter keeps
+          # its counters there, shared by every job on that host for 60 s, so a second run
+          # inside that minute hits the 6/min heavy-publish limit in the craft-thumbnail test
+          # and gets 429. A closed port makes each job count in its own process, as runners
+          # without Redis already do. Only the backend suite reads REDIS_URL.
+          REDIS_URL: redis://127.0.0.1:1
       - name: Normalize coverage paths
         env:
           COVERAGE_PREFIX: ${{ matrix.directory }}

@@ -133,7 +133,7 @@ Today:
 
 **Goal:** Run the existing backend, web, and voice-bridge tests on every pull request and publish measured JavaScript/TypeScript coverage.
 
-**Implementation:** The root [coverage workflow](../../../.github/workflows/coverage.yml) runs each package's `npm ci` and `npm run test:coverage`. Backend and bridge use `c8` with the Node test runner; the web app uses Vitest's V8 provider. Each report is retained as a workflow artifact. On pushes to `main`, the workflow attempts a combined `js-ts` upload to Codecov through GitHub OIDC. The upload is non-blocking until Codecov recognizes the repository; no Codecov secret is stored in the repository.
+**Implementation:** The root [coverage workflow](../../../.github/workflows/coverage.yml) runs each package's `npm ci` and `npm run test:coverage`. Backend and bridge use `c8` with the Node test runner; the web app uses Vitest's V8 provider. Each report is retained as a workflow artifact. The test step sets `REDIS_URL` to a closed port so backend rate-limit counters stay inside each job; a live Redis on a shared self-hosted runner (the Master host has one) would share them across jobs and make the craft-thumbnail test flake with 429. On pushes to `main`, the workflow attempts a combined `js-ts` upload to Codecov through GitHub OIDC. The upload is non-blocking until Codecov recognizes the repository; no Codecov secret is stored in the repository.
 
 **Coverage scope:** Backend, web, and voice-bridge TypeScript source only. The C# plugin and its small custom test harness are not instrumented. No coverage threshold is enforced yet.
 
