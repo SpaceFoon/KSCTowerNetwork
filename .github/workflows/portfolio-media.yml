@@ -19,17 +19,6 @@ on:
       - KSCTowerNetwork-dev/scripts/dev-ports.mjs
       - KSCTowerNetwork-dev/scripts/portfolio-media/**
       - .github/workflows/portfolio-media.yml
-  pull_request:
-    paths:
-      - KSCTowerNetwork-dev/web/src/**
-      - KSCTowerNetwork-dev/web/public/**
-      - KSCTowerNetwork-dev/web/flightwall-preview.html
-      - KSCTowerNetwork-dev/web/vite.config.ts
-      - KSCTowerNetwork-dev/web/package.json
-      - KSCTowerNetwork-dev/web/package-lock.json
-      - KSCTowerNetwork-dev/scripts/dev-ports.mjs
-      - KSCTowerNetwork-dev/scripts/portfolio-media/**
-      - .github/workflows/portfolio-media.yml
   workflow_dispatch:
 
 permissions:
@@ -39,8 +28,6 @@ concurrency: portfolio-media
 
 jobs:
   capture:
-    # Public repo: fork pull requests are skipped so they never run on our machines.
-    if: ${{ !github.event.pull_request.head.repo.fork }}
     runs-on: [self-hosted, Linux, pc]
     timeout-minutes: 30
     steps:

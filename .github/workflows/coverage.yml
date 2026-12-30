@@ -3,7 +3,6 @@ name: Coverage
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,8 +11,6 @@ permissions:
 jobs:
   coverage:
     name: ${{ matrix.package }} coverage
-    # Public repo: fork pull requests are skipped so they never run on our machines.
-    if: ${{ !github.event.pull_request.head.repo.fork }}
     runs-on: [self-hosted, Linux]
     strategy:
       fail-fast: false
