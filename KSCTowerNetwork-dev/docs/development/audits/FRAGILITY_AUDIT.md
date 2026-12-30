@@ -89,7 +89,7 @@ Pick (a) for dev parity, (b) for prod, gated by an env flag.
 **Symptom:** Two SESSION lines arriving back-to-back run overlapping `leaveRoom`/`joinRoomIfNeeded`. Possible interleaving → wrong room, partial disconnect, "Participant already exists" race, or dropped tune.
 **Fix:** Single-flight queue keyed on session id. If a new SESSION arrives while one is in flight, store as "next desired" and let the current finish before applying.
 
-### 14. Older `KSCTowerNetwork-voice-bridge/src/bridge.ts` still has the original mixer bug + no reconnect
+### 14. Older `KSCTowerNetwork-voice-bridge/src/bridge.ts` still has the original mixer bug + no reconnect  — **FIXED** (legacy copy deleted; `voice-bridge/` is the only bridge)
 **File:** `KSCTowerNetwork-voice-bridge/src/bridge.ts` (217 — `mixer.addStream` with no keepalive; 244 — single connect with no `RoomEvent.Disconnected` recovery)
 **Symptom:** Same room-change footgun the active bridge had, plus no network blip recovery.
 **Fix:** Either delete this file if unused, or port the keepalive + reconnect logic from the active bridge. Confirm via grep that `voice-bridge/voice-bridge` is the only build path used by `build-bridge-runtime.ps1` and `build-plugin.ps1`; if so, delete the dead variant.

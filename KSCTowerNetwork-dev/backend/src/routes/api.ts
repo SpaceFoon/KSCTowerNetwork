@@ -205,6 +205,7 @@ import {
   KSC_TOWER_SESSION_PREFIX,
   getFrame as getHullCamFrame,
   isKscTowerSessionId,
+  claimKscTowerPublisher,
   listActiveSessionIds as listActiveHullCamSessionIds,
   listCameras as listHullCamCameras,
   putFrame as putHullCamFrame
@@ -3349,11 +3350,14 @@ apiRouter.post(
     // It deliberately has no `sessions` row: the publisher is a signed-in pilot
     // streaming their KSP camera from the runway/KSC, and we don't want that
     // to enter the lobby/queue/scoring graph. Authorization here is just
-    // "you're signed in" — anyone can publish, anyone authed can view, and the
-    // session id is opaque so collisions just overwrite each others' frames
-    // (the plugin namespaces by the user's id suffix to avoid that).
+    // "you're signed in" plus a first-publisher claim (see claimKscTowerPublisher);
+    // anyone authed can view.
     if (isKscTowerSessionId(sessionId)) {
-      // fall through to the JPEG-validation + putHullCamFrame block below
+      // Claim-on-first-publish: another user cannot overwrite a fresh stream.
+      if (!claimKscTowerPublisher(sessionId, req.auth!.userId)) {
+        res.status(403).json({ error: "Another user is publishing this tower view stream" });
+        return;
+      }
     } else {
       const existing = await getSessionWithDevSharedBootstrap(sessionId, req.auth!.userId);
       if (!existing) {

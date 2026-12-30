@@ -19,8 +19,8 @@ Schema: `backend/src/config/env.ts` (Zod). Production guards reject development 
 |---|---|---|
 | `MARIADB_HOST` | `127.0.0.1` | |
 | `MARIADB_PORT` | `3306` | |
-| `MARIADB_USER` | `root` | |
-| `MARIADB_PASSWORD` | empty | |
+| `MARIADB_USER` | `root` | Dev default; use a dedicated user in production. |
+| `MARIADB_PASSWORD` | empty | Production refuses to start with an empty password. |
 | `MARIADB_DATABASE` | `ksc_tower` | |
 | `REDIS_URL` | `redis://127.0.0.1:6379` | |
 

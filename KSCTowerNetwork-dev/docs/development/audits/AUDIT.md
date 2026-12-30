@@ -100,7 +100,7 @@ warnings in `TowerAcarsGui` deserialization fields.
 - **M-B1. [FIXED: `{ algorithms: ["HS256"] }` at `auth.ts:118,220,310`]** `jwt.verify` without `algorithms: ['HS256']`. `backend/src/middleware/auth.ts:87-118`.
 - **M-B2.** `e.message` echoed to client in `/ban`/`/mute`/`/role` catches. `backend/src/routes/api.ts:736-813`.
 - **M-B3.** Process-local `Map`/`Set` everywhere - split brain on multi-process. `backend/src/services/repository.ts` (multiple).
-- **M-B4.** `MARIADB_PASSWORD=""`, `MARIADB_USER=root` defaults. `backend/src/config/env.ts:53-56`.
+- **M-B4. [FIXED for empty password: production refuses an empty `MARIADB_PASSWORD`; `root` stays the dev default]** `MARIADB_PASSWORD=""`, `MARIADB_USER=root` defaults. `backend/src/config/env.ts:53-56`.
 - **M-B5. [FIXED: `startRedisRecovery` in `redis.ts`, started by `httpApp.ts`]** `redisSkipped` never recovers. `backend/src/lib/redis.ts:9-31`.
 - **M-B6.** Guest creation logs IP + display name (PII). `backend/src/services/guestAuth.ts` via `logAction`.
 

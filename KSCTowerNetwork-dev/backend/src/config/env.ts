@@ -370,6 +370,10 @@ if (env.NODE_ENV === "production" && env.DEV_DEFAULT_WEB_USER) {
   throw new Error("DEV_DEFAULT_WEB_USER must not be set in production");
 }
 
+if (env.NODE_ENV === "production" && env.MARIADB_PASSWORD === "") {
+  throw new Error("MARIADB_PASSWORD must be set in production (empty password refused)");
+}
+
 if (env.NODE_ENV === "production" && env.DEV_IN_MEMORY) {
   throw new Error("DEV_IN_MEMORY must not be set in production");
 }

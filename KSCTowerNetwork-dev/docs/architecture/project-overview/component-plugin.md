@@ -30,3 +30,38 @@ under `KSP_x64_Data/Managed`.
 | `TowerAcarsGui.cs` | In-game ACARS chat panel (~71 KB): polls session + DM messages; sends drafts. Mirrors web `TowerDesk`/`DmDesk`. |
 | `TowerAcarsKosBridge.cs` | File-mailbox between backend ACARS and the kOS Archive (`Ships/Script/`). Auto-deploys `acars.ks` and `acars_lib.ks` from `GameData/KSCTowerNetwork/Scripts/`. |
 | `KSCTowerRpmMic.cs` | RasterPropMonitor `JSIActionGroupSwitch` plugin: an IVA cockpit button that sends `MIC_ON`/`MIC_OFF` to the bridge. |
+| `KSCTowerCommRadioPttBridge.cs` | Translates ASET COMM radio prop PTT events into bridge MIC_ON / MIC_OFF sends. |
+| `KSCTowerCommRadioPtt.cs` | IVA-side hook for the ASET COMM Radio prop; polls its per-pod PTT persistent. |
+| `TowerAcarsActiveRoomSync.cs` | Aligns ACARS with `GET /v1/me/active-room` once per game launch. |
+| `TowerAcarsContracts.cs` | ACARS line (session / lobby / DM) contract types for JSON deserialization. |
+| `TowerBasemapBaker.cs` | Extracts the home body's color and biome textures as PNG layers and POSTs them to `/v1/world-maps/{sessionId}`. |
+| `TowerChattererDuck.cs` | Mutes Chatterer and ASET COMM simulated ATC clips while PTT is open, or for the whole Flight scene (`blockChattererInFlight`). |
+| `TowerChecklistDefaults.cs` | Hardcoded fallback checklists used before the first backend checklist response. |
+| `TowerChecklistGui.cs` | In-game checklist panel mirroring the web ChecklistModal and the `/v1/session/{id}/checklist` routes. |
+| `TowerClearanceState.cs` | Tower clearance strip mirrored from the telemetry reply (`clearances`). |
+| `TowerClickBlock.cs` | Soft-bind wrapper around ClickThroughBlocker for our IMGUI windows. |
+| `TowerCommRadioFreqSync.cs` | Bidirectional sync between the IVA ASET COMM radio dial and the tower channel. |
+| `TowerCommRadioIvaPure.cs` | Pure (no Unity) helpers for IVA COMM radio integration; covered by `plugin-tests`. |
+| `TowerCommRadioPersistents.cs` | Shared RPM/MAS per-part persistent access for ASET COMM radio hooks. |
+| `TowerCommRadioRxSync.cs` | Drives ASET COMM radio persistents from live tower downlink (RX annunciator). |
+| `TowerCraftMode.cs` | Craft category (rocket / plane / rover) used to pick checklists. |
+| `TowerCraftThumbnailPaths.cs` | Path helpers for craft thumbnail files; covered by `plugin-tests`. |
+| `TowerDragonRadarGui.cs` | In-game Dragon Radar window (shared room game state and blips). |
+| `TowerGhostFleet.cs` | Roster of stock-craft silhouettes a player can pick to represent themselves in tower views. |
+| `TowerImguiClickSink.cs` | Extra IMGUI mouse consumption on top of ClickThroughBlocker. |
+| `TowerJumpToWindow.cs` | "Park at KSC tower" camera vantage for viewing the ghost fleet and KSC-TOWER hullcam streams. |
+| `TowerKosScreenAutoCapture.cs` | Opt-out kOS screen mirror: forwards changed terminal lines to the web tower. |
+| `TowerNotesGui.cs` | Local pilot scratch-pad persisted to `PluginData/notes.txt`. |
+| `TowerPttBus.cs` | Single broadcast point every PTT source publishes to. |
+| `TowerRadioState.cs` | Shared radio panel state. |
+| `TowerSfx.cs` | UI sound-effect service for the radio panel. |
+| `TowerSkin.cs` | Shared dark-amber IMGUI skin for ACARS and Checklist windows. |
+| `TowerTakeoffClearanceState.cs` | Takeoff-clearance window driven by `takeoffClearanceAtMs` + `serverNowMs` in telemetry replies. |
+| `TowerTrafficRadarGui.cs` | In-game PPI traffic scope for other room pilots within range. |
+| `TowerUdpClient.cs` | UDP request client polled from a coroutine. |
+| `TowerVesselCallsignGui.cs` | First-time per-vessel callsign prompt. |
+| `TowerVesselCallsignStore.cs` | Per-vessel pilot callsign store (account-level fallback). |
+| `TowerVesselCallsignWatcher.cs` | Opens the callsign prompt when the beacon is on and the active vessel has none. |
+| `TowerVesselManifestPublisher.cs` | Uploads a parts-tree manifest for the web VesselSchematicPanel. |
+| `TowerVoiceListenUiLogic.cs` | Pure rules for helmet listen / BRIDGE annunciators; shared with `plugin-tests`. |
+| `TowerSessionAutoCall.cs` | Pilot-side auto-call that joins the tower frequency session once a token exists. |
