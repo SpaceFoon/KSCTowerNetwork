@@ -234,3 +234,27 @@ export function isKscTowerSessionId(sessionId: string): boolean {
 export const KSC_TOWER_SESSION_PREFIX = "KSC-TOWER-";
 
 export const HULLCAM_STALE_MS = STALE_MS;
+
+/**
+ * KSC-TOWER-* streams have no `sessions` row, so ownership is claim-on-first-publish:
+ * the first user to publish keeps the id while their claim is fresh (refreshed on every
+ * accepted frame, expires after `STALE_MS` of silence). Another user publishing to the
+ * same id in that window is refused, so a signed-in user cannot overwrite someone
+ * else's tower view stream.
+ */
+const kscTowerClaims = new Map<string, { userId: string; atMs: number }>();
+const MAX_KSC_TOWER_CLAIMS = 2000;
+
+export function claimKscTowerPublisher(sessionId: string, userId: string): boolean {
+  const now = Date.now();
+  const cur = kscTowerClaims.get(sessionId);
+  if (cur && cur.userId !== userId && now - cur.atMs <= STALE_MS) return false;
+  if (!cur && kscTowerClaims.size >= MAX_KSC_TOWER_CLAIMS) {
+    for (const [k, v] of kscTowerClaims) {
+      if (now - v.atMs > STALE_MS) kscTowerClaims.delete(k);
+    }
+    if (kscTowerClaims.size >= MAX_KSC_TOWER_CLAIMS) return false;
+  }
+  kscTowerClaims.set(sessionId, { userId, atMs: now });
+  return true;
+}

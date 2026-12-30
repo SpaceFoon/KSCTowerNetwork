@@ -40,7 +40,7 @@ Skim **AUDIT.md** before changing auth, persistence, or the voice bridge.
    With no email, the `KSC-TOWER-*` id uses the machine name; two accounts on one PC could theoretically collide in that namespace (edge case).
 
 8. **Fragile JSON parsing in the plugin**  
-   `TowerLoginGui` still extracts `"token"` / `"code"` with regex. Fine until the API shape changes.
+   `TowerLoginGui` still extracts `"token"` / `"code"` with regex. **Closed, not changed**: the plugin builds on KSP Mono with csc.exe on Windows and cannot be compiled or tested in CI here; the backend returns flat string fields and the regexes are anchored to quoted keys, so a rewrite is risk without a verified gain.
 
 9. **`ResolveUnderKspRoot` allows absolute paths** — **FIXED**  
    Rooted paths are resolved and refused if outside the KSP root.
