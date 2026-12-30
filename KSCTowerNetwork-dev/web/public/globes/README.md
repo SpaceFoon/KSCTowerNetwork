@@ -1,5 +1,7 @@
 # Globe terrain
 
+> The images named below are local imports and are **not in Git** (`web/public/globes/*` is gitignored; a checkout has only the JSON manifests, licenses and this README). They are optional; see [`docs/NOTICE.md`](../../../docs/NOTICE.md).
+
 `kerbin-stock.png` is the unchanged 8192×4096 KSP color texture from this player's
 `GameData/KSCTowerNetwork/PluginData/maps/Kerbin_600000_v4__alt.png` cache.
 The plugin extracted it from Kerbin's scaled-space material. See

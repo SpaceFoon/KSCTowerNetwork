@@ -12,7 +12,7 @@ Configuration locations are listed below. Each row identifies where settings are
 | `GameData/KSCTowerNetwork/PluginData/auth.cfg` | KSP plugin | Plugin (do not hand-edit). |
 | `/etc/ksctower.env` | Ubuntu installer/systemd | Installer writes it from CONFIG; operator manages runtime settings. |
 
-- [backend-env.md](backend-env.md): Every backend environment variable, grouped
+- [backend-env.md](backend-env.md): Backend environment variables, grouped
 - [web-env-and-public-client.md](web-env-and-public-client.md): VITE_ vars and how pilots point the client at a server
 - [plugin-settings-cfg.md](plugin-settings-cfg.md): Every settings.cfg key for the KSP plugin
 - [plugin-auth-cfg.md](plugin-auth-cfg.md): auth.cfg keys written by the plugin

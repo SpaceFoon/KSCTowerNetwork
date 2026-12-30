@@ -13,10 +13,8 @@ not a Kerbol-orbiting dwarf planet.
 
 ## How to replace placeholders with real bakes
 
-Run `TowerBasemapBaker` against a clean install with Kopernicus + OuterPlanetsMod (no other
-planet packs). Loop over `FlightGlobals.Bodies` from the dev-only admin button, intercept the
-POSTs locally, decode each `svgBase64`, and save into this directory as `{bodyName}.svg`.
-Drop the placeholder.
+The baker now extracts the home body's PNG layers (`bytesBase64`) only; there is no
+bulk-bake admin button or per-body SVG output, so non-home plates cannot be regenerated yet.
 
 Kerbin itself is the home body in OPM and uses the existing main map asset, so no `Kerbin.svg`
 is shipped here.

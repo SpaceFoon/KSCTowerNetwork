@@ -8,7 +8,7 @@
 
 ## Doc map (read in this order)
 
-1. **[`AGENTS.md`](agent-guide.md)** (this file) — rules + 60-second orientation.
+1. **`agent-guide.md`** (this file) — rules + 60-second orientation.
 2. **[`project-overview`](../architecture/project-overview/README.md)** — full file inventory and architecture.
 3. **[`README.md`](../README.md)** — per-subsystem deep-dives index:
    - [`ARCHITECTURE.md`](../architecture/ARCHITECTURE.md) — diagrams, data flows, ports / firewall / UDP+WS.
@@ -53,7 +53,7 @@ Three trees on one disk under `Kerbal Space Program/`:
 | KSP plugin | C# (Unity) | In-game UI, telemetry POSTs, hull-cam relay, ACARS panel, voice playback (TCP PCM in), mic PTT (TCP control out), auto-spawn of the local bridge. |
 | Voice bridge | Node + `@livekit/rtc-node` | Joins LiveKit room as identity `ksp_bridge`. Mixes remote audio → broadcasts s16le PCM on `127.0.0.1:47372`. Receives `MIC_ON/OFF` on `127.0.0.1:47373` and forwards as a LiveKit data-channel JSON packet that the web tab listens for. |
 | Backend | Express + TypeScript | All HTTP at `/v1/*`. Auth (JWT + optional Clerk), session/queue lifecycle, telemetry ingest, hull-cam store, scoring, moderation, LiveKit token mint. MariaDB+Redis with in-memory fallback. |
-| Web SPA | React + Vite + LiveKit JS | `/login`, `/lobby`, `/room/:id`, `/dm`, `/tower`, `/admin`. Outbound mic runs through the **Kerbalizer** DSP chain (AudioWorklet, biquad fallback). |
+| Web SPA | React + Vite + LiveKit JS | `/login`, `/lobby`, `/dm`, `/tower`, `/tower/wall`, `/charts`, `/settings`, `/admin`, `/owner` (`/room/:id` redirects to `/tower`). Outbound mic runs through the **Kerbalizer** DSP chain (AudioWorklet, biquad fallback). |
 
 LiveKit **ops** room name is `tower-{sessionId}` (tower mix + bridge + eligible
 web clients). Spectator **booth** commentary uses `tower-{sessionId}-booth`
@@ -92,7 +92,7 @@ web clients). Spectator **booth** commentary uses `tower-{sessionId}-booth`
    Use `TowerMainThreadDispatcher.Run(action)` to bounce results back to the
    main thread for `ScreenMessages`/`Debug.Log`.
 4. **Never widen CORS to `origin: true` with credentials.** Use the explicit
-   allowlist in `backend/src/index.ts`.
+   allowlist in `backend/src/httpApp.ts`.
 5. **Comments**: only explain non-obvious intent, trade-offs, or constraints.
    Never narrate what the code does.
 6. **Voice bridge identity** is `ksp_bridge` (or whatever

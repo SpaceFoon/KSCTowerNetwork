@@ -21,7 +21,7 @@
    Optional UDP is only for local development with an empty token and the
    loopback backend listener enabled.
 3. Backend response includes `nextTelemetrySeconds` and (optionally)
-   `assignedSquawk`/`assignedCallsign`/`countdown`, plus tower echo fields
+   `countdown`, `takeoffClearanceAtMs`, `radio`, `stagingMoveRequest`, plus tower echo fields
    when present: `clearances`, `recentViolations`, `phaseTimeline`,
    `approachSequence`, `lastLandingQuality` (same shape as HTTP and local UDP;
    `TowerTelemetryPublisher.ParseClearances` feeds `TowerClearanceState` for

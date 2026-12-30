@@ -49,7 +49,7 @@ Express + TypeScript backend scaffold for the KSC Tower Network project.
 
 ## Notes
 
-- Role scope is `tower` only for v1.
+- Roles are `guest` < `pilot` < `controller` < `mod` < `supermod` < `owner`, each with derived capabilities (see `docs/architecture/reference/AUTH_AND_ROLES.md`).
 - **Rooms model:** A **session** is the unit for both tower ops and chat. LiveKit uses `tower-{sessionId}`. **Pilots and plugins do not choose a room:** they call `POST /v1/session/call` and use the returned `sessionId` for chat, telemetry, and voice. Admins use `/admin/rooms/*` to see what is live.
 - **Web login model (email/password):** `POST /v1/auth/login` issues a backend JWT with `token_type=tower_web`, handled as a browser user (`tokenType=clerk`) for room/listen permissions. Configure users via `WEB_LOGIN_USERS_JSON`; if it is unset, the dev account `tower@ksc.local` / `tower12345` works only with `DEV_DEFAULT_WEB_USER=1` outside production.
 
@@ -58,7 +58,7 @@ Express + TypeScript backend scaffold for the KSC Tower Network project.
 - Configure `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, and `LIVEKIT_WS_URL` (wss URL from LiveKit Cloud or self-hosted).
 - `POST /v1/session/:sessionId/livekit-token` returns `{ token, wsUrl, roomName, canPublish, canSubscribe, flavor }`. **Ops** (`flavor` default / `ops`): pilot and assigned tower may publish; subscribe from the web is limited to the assigned tower, moderators, and the KSP voice-bridge identity (e.g. `ksp_bridge`); everyone else gets `403` `voice_room_subscribe_denied`. **Lobby listen** (`{ "flavor": "lobby_ops" }`): subscribe-only to the same ops room for pilot-tier lobby users without session roster membership.
 - **Dev two-browser testing:** with `DEV_OPEN_AUTH=true`, set `DEV_VOICE_IDENTITY_HEADER` (see `.env.example`). The web Voice desk can send that header so tab A uses e.g. `pilot1` and tab B uses `tower1`, then create/assign a session so those ids match `pilotUserId` / `assignedTowerUserId` (via DB or session APIs) for realistic publish rules.
-- Tower queue endpoints require Clerk-authenticated users with `tower` role.
+- Tower queue endpoints require the `controller:assume` capability (controller or higher); app-issued JWTs are accepted.
 - Session control authorization:
   - telemetry: pilot only
   - next-tower/block: pilot, assigned tower, or admin

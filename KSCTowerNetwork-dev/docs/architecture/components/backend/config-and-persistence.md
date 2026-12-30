@@ -15,7 +15,7 @@ point in the project. Don't remove them.
 
 # Persistence
 
-`services/store.ts` picks one of three backends at boot:
+`repository.ts` uses MariaDB/Redis when reachable (`lib/db.ts` `pingDb`/`markDbUnavailable`, `lib/redis.ts`) and otherwise falls back to in-memory. Modes:
 
 | Mode | Selector | Use |
 |---|---|---|
@@ -23,22 +23,23 @@ point in the project. Don't remove them.
 | **MariaDB only** | DB reachable, no Redis. | Smaller deployments. Repository falls back to in-process for queues. |
 | **In-memory** | `DEV_IN_MEMORY=true`, or DB unreachable in dev. | Local dev. State lost on restart. |
 
-Schema lives in `lib/db.ts` `runMigrations()` — additive only, never drops.
+Schema lives in `lib/db.ts` `initDbSchema()` — additive only, never drops.
 Idempotent: safe to re-run on every boot.
 
 # `services/repository.ts`
 
-The single largest file in the backend (~66 KB). All persistence reads/writes
+The second-largest backend file (~200 KB; `routes/api.ts` is larger). All persistence reads/writes
 go through it. **Don't add new persistence code anywhere else** — keep the
 "backend swappable" property by funneling everything here.
 
 Domain entities:
 
 - `SessionRecord` — one ATC call/session. Fields include `id`, `pilotUserId`,
-  `controllerUserId`, `craftName`, `squawk`, `callsign`, `status`, etc.
-- `UserAccess` — `{ role, capabilities, isMuted, muteExpiresAt? }`.
-- `MessageRecord` — discriminated by scope: `lobby`, `session`, `dm`.
-- `BanRecord` — `{ userId, kind: 'ban'|'mute'|'ip', expiresAt?, reason? }`.
+  `assignedTowerUserId`, `squawk`, `callsign`, `status`, `telemetry`, etc.
+  (craft name lives in telemetry).
+- `UserAccess` — `{ userId, role, isBanned, isMuted, capabilities }`.
+- Messages are scoped `lobby`, `session` or `dm` (no exported `MessageRecord` type).
+- Bans are internal records (`LocalBanRecord`, listed via `BanListEntry`); no exported `BanRecord`.
 
 Key invariants enforced here:
 

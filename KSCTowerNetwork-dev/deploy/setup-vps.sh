@@ -105,7 +105,7 @@ WEB_DIR_REL="KSCTowerNetwork-dev/web"
 BACKEND_PORT=48787
 
 # --- Database / cache ---------------------------------------------------------
-INSTALL_MARIADB=1                         # 1 = install + use, 0 = skip (in-memory)
+INSTALL_MARIADB=1                         # must stay 1: the installer and production require MariaDB
 INSTALL_REDIS=1                           # 1 = install + use, 0 = skip
 DB_NAME="ksc_tower"
 DB_USER="ksc_tower"

@@ -237,7 +237,7 @@ Out of scope for v1: weather, twilight calculation, eclipses, multi-star systems
 
 This note is descriptive, not a build plan. Adoption order is:
 
-1. **Derive `worldId`.** Add `deriveWorldId()` to `worldInventory.ts`; expose via existing inventory record. Single change, unblocks everything.
+1. **Derive `worldId`.** Done: `deriveWorldId()` in `worldInventory.ts` (v1 covers stock/RSS/JNSQ/OPM) and `worldId` on the inventory record.
 2. **Stamp telemetry.** Existing `bodyName` + new server-side `worldId` join. No new ingest path.
 3. **Migrate `runways.json` → `runways/{worldId}.json`.** Land before [RUNWAY_LOCKS_PLAN.md](../plans/positions/RUNWAY_LOCKS_PLAN.md) Phase 1 ships, because every other airport-scoped plan keys off this.
 4. **Migrate `frequencies.json` → per-world.** Same time as runways.
@@ -275,7 +275,7 @@ Each subsequent plan opens with a one-paragraph "World scoping" section pointing
 
 **Backend (edits)**
 
-- [backend/src/services/worldInventory.ts](../../backend/src/services/worldInventory.ts) - `deriveWorldId()`; expose `worldId` on the record.
+- [backend/src/services/worldInventory.ts](../../backend/src/services/worldInventory.ts) - `deriveWorldId()` and `worldId` on the record (done).
 - [backend/src/services/repository.ts](../../backend/src/services/repository.ts) - join `worldId` + `airportId` into telemetry / tower-aircraft / strip serializers.
 - [backend/src/routes/api.ts](../../backend/src/routes/api.ts) - airport / world selectors on every plan-scoped endpoint.
 - Each per-airport storage path (runways, frequencies, positions, NOTAMs, ATIS, runway locks) gets the `(worldId, airportId)` key prefix.

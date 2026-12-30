@@ -17,7 +17,6 @@ backend/src/
 │   └── api.ts               # All /v1/* endpoints (one big router on purpose)
 ├── services/
 │   ├── repository.ts        # The core: sessions, users, roles, msgs, bans
-│   ├── store.ts             # Persistence backend selector (mariadb | redis | memory)
 │   ├── webAuth.ts           # WEB_LOGIN_USERS_JSON parsing + tower_web JWT mint
 │   ├── pluginAuth.ts        # plugin_session JWT exchange flow
 │   ├── guestAuth.ts         # guest JWT mint + IP fingerprint
@@ -49,27 +48,27 @@ from `KSCTowerNetwork-dev/`.
 
 # Bootstrap
 
-`index.ts` does, in order:
+`index.ts` calls `buildHttpApp()` in `httpApp.ts`, which does, in order:
 
-1. Loads `.env` and (in non-prod) `.env.development` via `dotenv`, except in test mode or Node test-runner children. `npm test` preloads `backend/test/setup.cjs` for isolated in-memory fixtures and clears LiveKit credentials before imports.
+1. (`config/env.ts`, at import) Loads `.env` and (in non-prod) `.env.development` via `dotenv`, except in test mode or Node test-runner children. `npm test` preloads `backend/test/setup.cjs` for isolated in-memory fixtures and clears LiveKit credentials before imports.
 2. Configures `pino-http` with the silence list from `httpRequestLogSilence.ts`
    so high-frequency polls (telemetry, hullcam) don't drown the log.
 3. Helmet + CORS. CORS is **explicit allowlist**:
    - `CORS_ORIGINS=https://tower.example.com,https://other.example.com`.
-   - Empty `CORS_ORIGINS` in dev defaults to common Vite localhost origins.
-   - Empty in prod = no cross-origin browser requests allowed.
-   - The `*` wildcard works but disables credentialed CORS automatically.
-4. Body parsers (per-route, see `index.ts`):
+   - Empty `CORS_ORIGINS` in dev allows any `http(s)` `localhost` / `127.0.0.1` / `[::1]` origin on any port.
+   - In production `CORS_ORIGINS` is required; empty or `*` refuses to start.
+   - The `*` wildcard (dev only) disables credentialed CORS automatically.
+4. Body parsers (per-route, see `httpApp.ts`):
    - Global JSON parser: `1 mb` limit. Tight on purpose so chat / auth /
      telemetry can't be flooded with megabyte payloads.
    - Heavy JSON routes (`/v1/world-inventory/*` ≤ 4 MB,
-     `/v1/world-maps/*` ≤ 8 MB) skip the global parser and mount their own
-     bigger ones — keep the `HEAVY_JSON_ROUTE_PREFIXES` list in `index.ts`
+     `/v1/world-maps/*` ≤ 72 MB) skip the global parser and mount their own
+     bigger ones — keep the `HEAVY_JSON_ROUTE_PREFIXES` list in `httpApp.ts`
      in sync if you add another such route.
    - HullCam (`POST /v1/hullcam/*`) uses `express.raw({ type: "image/jpeg",
      limit: 192 KB })` — see [HullCam pipeline](hullcam-transport-and-limits.md#hullcam-pipeline) below.
 5. Mounts `apiRouter` at `/v1`.
-6. `await runMigrations()` (no-op when `DEV_IN_MEMORY` is on).
+6. `await initDbSchema()` when MariaDB is reachable.
 7. `app.listen(env.PORT)` — the same Node process also runs optional
    local-development **UDP** ingest (`live/udpWorker.ts`, disabled by default),
    **WebSocket** live push (`live/wsTransport.ts`), and

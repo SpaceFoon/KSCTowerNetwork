@@ -12,7 +12,7 @@ under `KSP_x64_Data/Managed`.
 | `TowerLoginGui.cs` | Server address and email/password popup; exchanges the login JWT for a plugin session and saves the server/login preferences. |
 | `TowerServerAddress.cs` | HTTP(S) address validation, HTTPS default for bare hosts/IPs, root API `/v1`, and same-site web URL derivation; pure .NET logic. |
 | `TowerToolbar.cs` | KSP `ApplicationLauncher` button → shows `TowerRadioGui`. Gates on login. |
-| `TowerRadioGui.cs` | The "tower radio" IMGUI panel (~37 KB): power, channel dial, RX/TX VU meters, hold-to-talk bar, settings popover. Owns PTT keyboard handling. |
+| `TowerRadioGui.cs` | The "tower radio" IMGUI panel (~200 KB): power, channel dial, RX/TX VU meters, hold-to-talk bar, settings popover. Owns PTT keyboard handling. |
 | `TowerMicMeter.cs` | Sample local mic level so the radio can show a TX VU meter without occupying the mic for capture. |
 | `TowerVoicePlayback.cs` | TCP client that pulls PCM s16le mono from the bridge (port 47372) and plays it as a streaming `AudioClip` in KSP. |
 | `TowerVoiceBridgeControl.cs` | Background TCP queue that sends `MIC_ON` / `MIC_OFF` / `PING` to the bridge control port (47373). Never blocks the main thread. |
@@ -27,6 +27,6 @@ under `KSP_x64_Data/Managed`.
 | `TowerCountdownState.cs` | In-memory snapshot of the synced launch countdown. Server epoch translated to local `Time.realtimeSinceStartup`. |
 | `TowerCountdownHud.cs` | IMGUI countdown overlay during flight. |
 | `TowerWorldInventory.cs` | One-shot scan at SpaceCenter entry: reports planet pack, navaids, launch sites, KK/MAS presence to the backend so the web map adjusts. |
-| `TowerAcarsGui.cs` | In-game ACARS chat panel (~39 KB): polls session + DM messages; sends drafts. Mirrors web `TowerDesk`/`DmDesk`. |
+| `TowerAcarsGui.cs` | In-game ACARS chat panel (~71 KB): polls session + DM messages; sends drafts. Mirrors web `TowerDesk`/`DmDesk`. |
 | `TowerAcarsKosBridge.cs` | File-mailbox between backend ACARS and the kOS Archive (`Ships/Script/`). Auto-deploys `acars.ks` and `acars_lib.ks` from `GameData/KSCTowerNetwork/Scripts/`. |
 | `KSCTowerRpmMic.cs` | RasterPropMonitor `JSIActionGroupSwitch` plugin: an IVA cockpit button that sends `MIC_ON`/`MIC_OFF` to the bridge. |

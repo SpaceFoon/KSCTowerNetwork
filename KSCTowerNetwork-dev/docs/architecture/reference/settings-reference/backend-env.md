@@ -9,9 +9,9 @@ Schema: `backend/src/config/env.ts` (Zod). Production guards reject development 
 | `NODE_ENV` | `development` | Standard. `production` enables strict guards. |
 | `PORT` | `48787` | Backend HTTP port. |
 | `APP_JWT_SECRET` | dev fallback | **Must override in prod.** Min 16 chars. |
-| `APP_JWT_EXPIRES_IN_SECONDS` | `604800` (7 d) | TTL for `tower_web` and `guest` JWTs. `plugin_session` is exempt. |
+| `APP_JWT_EXPIRES_IN_SECONDS` | `604800` (7 d) | TTL for `tower_web` and `plugin_session` JWTs (guest: fixed 12 h). |
 | `OWNER_USER_ID` | unset | Pins exactly one user as owner. Cannot be banned/demoted. |
-| `CORS_ORIGINS` | dev: localhost; prod: empty | Comma-separated allowlist. `*` disables credentials. |
+| `CORS_ORIGINS` | dev: any loopback origin; prod: required | Comma-separated allowlist. Production refuses to start if empty or `*`. `*` (dev) disables credentials. |
 
 ## Persistence
 
@@ -67,7 +67,7 @@ default and accepts only empty-token packets for local development with
 The dev UDP path is limited to 15 telemetry packets per second per user and
 256 queued telemetry side-effect jobs; excess work is dropped.
 
-## ATIS (Phase 1: text + API; TTS/audio later)
+## ATIS (text, API and WAV rendering)
 
 | Var | Default | Notes |
 |---|---|---|
@@ -105,3 +105,27 @@ The dev UDP path is limited to 15 telemetry packets per second per user and
 | `DEV_USER_ROLE` | `owner` | Role for the dev principal. Legacy names (`tower`/`supervisor`/`admin`) are auto-translated. |
 | `DEV_VOICE_IDENTITY_HEADER` | unset | Header name (e.g. `x-ksc-voice-identity`) that overrides `DEV_USER_ID` per request. **Throws in prod.** |
 | `DEV_IN_MEMORY` | `false` | Force in-memory persistence even if DB is reachable. **Throws in prod.** |
+
+## Additional variables
+
+| Var | Default | Notes |
+|---|---|---|
+| `TRUST_PROXY` | `loopback, linklocal, uniquelocal` | Express trust-proxy setting. |
+| `DEV_OPEN_AUTH_BRIDGE_TO_PLUGIN` | `true` | With `DEV_OPEN_AUTH`, map web requests to the userId the plugin last authenticated as from the same IP. |
+| `DEV_OPEN_AUTH_BRIDGE_TTL_SECONDS` | `1800` | How long that bridge target lasts. |
+| `REGISTRATION_MODE` | `closed` | `closed`, `open`, `invite_only` or `open_or_invite`. |
+| `REGISTRATION_DEFAULT_ROLE` | `pilot` | Role for self-registered accounts. |
+| `REGISTERED_USERS_PATH` | `./data/registered-users.json` | Registered-user store (argon2id hashes). |
+| `INVITE_CODES_PATH` | `./data/invite-codes.json` | Invite-code store. |
+| `PROJECT_DISPLAY_NAME` | `KSC Tower Network` | Landing-page name. |
+| `PROJECT_TAGLINE` | built-in text | Landing-page tagline. |
+| `PLUGIN_DOWNLOAD_URL` | unset | Plugin download link on the landing page. |
+| `PLUGIN_CKAN_IDENTIFIER` | unset | CKAN identifier for the install snippet. |
+| `PROJECT_REPO_URL` | unset | Footer repository link. |
+| `PROJECT_DISCORD_URL` | unset | Footer community link. |
+| `ATIS_LIVE_WEATHER` | on (off under tests) | Fetch live Open-Meteo weather. |
+| `ATIS_REFERENCE_LAT` / `ATIS_REFERENCE_LON` | `28.5729` / `-80.649` | Observation point for letter-advance hysteresis. |
+| `ATIS_FALLBACK_LAT` / `ATIS_FALLBACK_LON` | `28.5729` / `-80.649` | Fallback weather point. |
+| `ATIS_TOWER_WEATHER_LAT` / `ATIS_TOWER_WEATHER_LON` / `ATIS_TOWER_WEATHER_LABEL` | `38.9072` / `-77.0369` / `Washington, DC (tower reference)` | Weather point for controller+ tower web. |
+| `ATIS_LIVE_CACHE_SECONDS` | `600` | Live weather cache TTL. |
+| `ATIS_LIVE_CACHE_MAX_IPS` | `500` | Max cached client IPs. |

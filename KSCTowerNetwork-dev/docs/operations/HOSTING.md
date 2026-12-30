@@ -27,9 +27,9 @@ uses backend/.env.production unless you supply a different private env file.
 ## Connect players
 
 Controllers open your HTTPS website and sign in. Pilots install the standard
-Windows x64 Client ZIP from [GitHub releases](https://github.com/SpaceFoon/KSCTowerNetwork/releases) and set your hostname,
-port, TLS and API path in GameData/KSCTowerNetwork/PluginData/settings.cfg.
-They then sign in/pair and verify telemetry and voice. Preserve their settings.cfg
+Windows x64 Client ZIP from [GitHub releases](https://github.com/SpaceFoon/KSCTowerNetwork/releases) and click the Tower
+toolbar button, enter your server address in Tower login (saved in auth.cfg) and
+sign in. They then verify telemetry and voice. Preserve their settings.cfg
 and auth.cfg on upgrades. No server-specific client build is needed.
 
 Maintainer release builds are documented separately in [RELEASING.md](RELEASING.md).

@@ -1,6 +1,6 @@
 # Plan & design docs
 
-These are companion documents in this folder. Read the relevant one before
+These are companion documents elsewhere in `docs/`. Read the relevant one before
 implementing a feature; they contain the actual design intent and slot the
 work into the existing code precisely.
 

@@ -13,7 +13,7 @@
 
 # Routes
 
-`routes/api.ts` is intentionally one file (~58 KB). Reasons:
+`routes/api.ts` is intentionally one file (~230 KB). Reasons:
 
 - Easier to scan the full surface in one pass.
 - Easier to enforce that every route has `requireAuth` (or an explicit
@@ -35,7 +35,7 @@ When you add a route:
 - Pino + pino-http. JSON in prod, pretty in dev.
 - `httpRequestLogSilence.ts` mutes:
   - `POST /v1/telemetry/*`
-  - `POST /v1/hullcam/*/snapshot.jpg`
+  - `POST /v1/hullcam/*/*` (frame upload)
   - `GET /v1/hullcam/*/snapshot.jpg`
   - `GET /v1/session/*/messages` and similar polling reads.
   Otherwise these would be most of the log volume.
@@ -43,28 +43,19 @@ When you add a route:
 
 # Adding a migration
 
-`lib/db.ts` has a single `runMigrations()` function with sequential numbered
-migrations:
-
-```ts
-async function runMigrations() {
-  await migrate(1, "create users table",      "CREATE TABLE IF NOT EXISTS …");
-  await migrate(2, "create sessions table",   "…");
-  // …
-}
-```
-
-Append-only. Never reuse a number. Never alter a previously applied SQL —
-write a new migration that does the alter.
+`lib/db.ts` has no numbered migrations. `initDbSchema()` runs idempotent
+steps on every boot: `CREATE TABLE IF NOT EXISTS`, plus the helpers
+`addColumnIfMissing()` and `addIndexIfMissing()`. Add schema changes there as
+additional idempotent steps; never drop or rewrite existing tables.
 
 # Telemetry-driven adaptive intervals
 
 `POST /v1/telemetry/{sessionId}` returns a `nextTelemetrySeconds`. The
-plugin obeys it. Backend logic (in `routes/api.ts`):
+plugin obeys it. Backend logic (in `tower/telemetryReplyPayload.ts`):
 
 - Default: `TELEMETRY_DEFAULT_SECONDS` (5).
-- Within `TELEMETRY_CLOSE_AGL_M` (15 km AGL) or moving fast on the runway:
-  `TELEMETRY_CLOSE_SECONDS` (1).
+- Below `TELEMETRY_CLOSE_AGL_M` radar altitude, or during an active
+  countdown: `TELEMETRY_CLOSE_SECONDS` (1; the countdown case is at least 1 s).
 
 Tweak via env when running on slow links.
 

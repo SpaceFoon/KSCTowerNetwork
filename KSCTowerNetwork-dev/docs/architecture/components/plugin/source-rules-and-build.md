@@ -81,14 +81,12 @@ Nothing else may live at the mod root — `build-plugin.ps1` enforces that.
 
 ## How `TowerModSettings` works
 
-- Singleton `KSPAddon`. `Awake` reads `settings.cfg`, falling back to
-  defaults from `settings.example.cfg`'s shape.
-- Properties expose every setting (`TowerApiBaseUrl` is constructed from
-  `towerApiHost`/`Port`/`Path`/`Tls`).
-- The `IsBridgeAutoStart` getter and `StartBridgeIfConfigured()` method are
-  what `TowerVoiceBridgeLauncher` uses on startup.
-- `OnDestroy` (KSP shutdown) sends a SIGTERM-equivalent to the bridge
-  subprocess and waits up to ~1 s before continuing.
+- Static class (not a `KSPAddon`). `EnsureLoaded()` reads `settings.cfg` and
+  `auth.cfg`, falling back to defaults from `settings.example.cfg`'s shape.
+- Properties expose every setting (`ApiBaseUrl` comes from `towerApiBaseUrl`
+  or `towerApiHost`/`Port`/`Path`/`Tls`, built by `ResolveTowerApiBaseUrl`).
+- `TowerVoiceBridgeLauncher` calls `TrySpawnVoiceBridgeProcess()` on startup;
+  `EnsureVoiceBridgeKilledOnQuit()` reaps the bridge subprocess on exit.
 
 ## Building
 
@@ -100,12 +98,11 @@ From `KSCTowerNetwork-dev/`:
 
 The script:
 
-1. Verifies KSP isn't running (warns if it is).
-2. Verifies `GameData/KSCTowerNetwork/` only contains allowed subfolders.
-3. Invokes `csc.exe` (or `dotnet build`) against the KSP managed assemblies
-   in `<KSP>/KSP_x64_Data/Managed/`.
-4. Drops the resulting `KSCTowerNetwork.Client.dll` into `Plugins/`.
-5. Copies any updated patches/scripts.
+1. Runs the `GameData/KSCTowerNetwork/` hygiene check (allowed entries only).
+2. Invokes `csc.exe` against the KSP managed assemblies in
+   `<KSP>/KSP_x64_Data/Managed/` (or `-KspManagedPath`), output to `obj/`.
+3. Copies `KSCTowerNetwork.Client.dll` into `Plugins/` (fails if KSP holds it).
+4. Runs the hygiene check again.
 
 If you see `MetadataException` on launch, the DLL was built against a
 different KSP version's `Assembly-CSharp.dll`. Rebuild with the correct

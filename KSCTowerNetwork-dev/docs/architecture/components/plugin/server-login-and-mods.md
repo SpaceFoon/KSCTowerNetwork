@@ -24,17 +24,16 @@ Live KSP acceptance is still needed for the window and server switch flow.
 
 `TowerLoginGui` walks the user through:
 
-1. Open a browser to the configured backend's web URL.
-2. Log in to the web UI as the role-bearing account.
-3. Click "Pair plugin" → web mints a one-time exchange code (8+ chars).
-4. Type that code into the in-game GUI.
-5. Plugin POSTs `/v1/auth/plugin/exchange { code }` → backend returns a
-   long-lived `plugin_session` JWT.
-6. Plugin stores it via `TowerSecureStore`.
+1. Enter server address, email and password.
+2. Plugin POSTs `/v1/auth/login`.
+3. Plugin swaps the `tower_web` JWT for a `plugin_session` JWT via
+   `/v1/auth/plugin/exchange-code` + `/v1/auth/plugin/exchange` (falls back to
+   the web JWT on failure). No pairing code is typed. The `plugin_session`
+   expires after `APP_JWT_EXPIRES_IN_SECONDS` (default 7 days).
+4. Plugin stores it via `TowerSecureStore`.
 
-Subsequent KSP launches reuse the stored JWT — no login UI on second run.
-`/v1/auth/me` is called on connect to sanity-check the token; if 401, the
-plugin clears the cache and reopens the login GUI.
+Subsequent KSP launches reuse the stored JWT — no login UI on second run
+until it expires or the backend rejects it (401).
 
 ## KSP mod dependencies
 

@@ -26,11 +26,12 @@ Everything is optional except `ModuleManager`. The mod *runs* without any of the
 ### ModuleManager
 **Status:** hard `depends`. The mod **will not function** without it.
 
-KSCTowerNetwork ships two MM patches under `GameData/KSCTowerNetwork/Patches/`:
+KSCTowerNetwork ships three MM patches under `GameData/KSCTowerNetwork/Patches/`:
 - `MM_HookCommRadio.cfg` — adds our PTT + frequency-sync modules to the existing ASET / MAS COMM radio props.
 - `MM_AddTowerMicProp_DE_mk1Cockpit.cfg` — auto-places the PTT button into the DE Mk1 cockpit IVA next to the Chatterer PTT.
+- `MM_AsetCommRadioTowerRxAnnunciator.cfg` — adds an in-cockpit "◄ LIVE" annunciator on the MAS ASET COMM radio when real tower downlink is present (`KSCTOWER_COMM_RX`).
 
-Both files use pure ModuleManager syntax (`@PROP`, `:NEEDS`, `:AFTER`, `:FINAL`). Without ModuleManager.dll loaded, they're inert text files.
+All files use pure ModuleManager syntax (`@PROP`, `:NEEDS`, `:AFTER`, `:FINAL`). Without ModuleManager.dll loaded, they're inert text files.
 
 ---
 

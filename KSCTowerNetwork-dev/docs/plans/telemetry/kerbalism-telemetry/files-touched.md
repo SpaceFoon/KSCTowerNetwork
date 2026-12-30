@@ -14,7 +14,7 @@
 
 **Backend (edits)**
 
-- [backend/src/services/store.ts](../../../../backend/src/services/store.ts) — Phase 2 add `fuelSecondsRemaining` / `ecSecondsRemaining`. Phase 3 add `kerbalismAvailable` + `kerbalism` namespace. **Phase 4 (shipped)** add nested `kerbalism.lifeSupport` (Record<string, TelemetryLifeSupportResource>) + `kerbalism.crew[]` (per-kerbal dose) + `kerbalism.storm` + top-level `crewStats[]`.
+- [backend/src/services/repository.ts](../../../../backend/src/services/repository.ts) — Phase 2 add `fuelSecondsRemaining` / `ecSecondsRemaining`. Phase 3 add `kerbalismAvailable` + `kerbalism` namespace. **Phase 4 (shipped)** add nested `kerbalism.lifeSupport` (Record<string, TelemetryLifeSupportResource>) + `kerbalism.crew[]` (per-kerbal dose) + `kerbalism.storm` + top-level `crewStats[]`.
 - [backend/src/services/repository.ts](../../../../backend/src/services/repository.ts) — Mirror the type changes.
 - [backend/src/routes/api.ts](../../../../backend/src/routes/api.ts) — Mirror the zod changes; mount the kerbalism-failure route. **Phase 4 (shipped)** extend `telemetrySchema` with the `kerbalism` block + `crewStats[]`.
 

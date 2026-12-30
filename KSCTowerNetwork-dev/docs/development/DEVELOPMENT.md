@@ -29,7 +29,7 @@ npm run install
 
 That one command installs dependencies for the root workspace, backend, web, and
 voice bridge; copies `.env.example` → `.env.development` when those files are
-missing or outdated; on Windows it downloads the pinned **Node v24.22.1 win-x64** into
+missing (existing files are left alone); on Windows it downloads the pinned **Node v24.22.1 win-x64** into
 `GameData/KSCTowerNetwork/PluginData/bridge-runtime/node/node.exe` (not in Git —
 GitHub size limits / AV).
 
@@ -51,12 +51,12 @@ npm run dev
 ```
 NODE_ENV=development
 DEV_OPEN_AUTH=true
-DEV_USER_ID=admin@ksc.local
-DEV_USER_ROLE=owner
-DEV_DEFAULT_WEB_USER=true
+DEV_USER_ID=dev_local
+DEV_USER_ROLE=tower
+DEV_DEFAULT_WEB_USER=1
 DEV_VOICE_IDENTITY_HEADER=x-ksc-voice-identity
-OWNER_USER_ID=admin@ksc.local
-APP_JWT_SECRET=dev-only-change-me-please-please-please
+OWNER_USER_ID=admin_local
+APP_JWT_SECRET=change-me-to-a-long-random-secret
 LIVEKIT_API_KEY=...
 LIVEKIT_API_SECRET=...
 LIVEKIT_WS_URL=wss://your-project.livekit.cloud
@@ -84,8 +84,9 @@ npm run dev:bridge
 
 ## Default dev logins
 
-From `backend/.env.development` `WEB_LOGIN_USERS_JSON` (or the
-`DEV_DEFAULT_WEB_USER` fallback):
+From `backend/.env.development` `WEB_LOGIN_USERS_JSON` (copied from
+`.env.example`). The `DEV_DEFAULT_WEB_USER` fallback login is a single
+`tower@ksc.local` / `tower12345` account instead:
 
 | Email | Password | Role |
 |---|---|---|
@@ -121,7 +122,7 @@ cd KSCTowerNetwork-dev
 
 The script:
 
-1. Refuses to run if KSP is open.
+1. If KSP is open, the compile succeeds but the copy into `Plugins\` fails (`Quit KSP`).
 2. Validates `GameData/KSCTowerNetwork/` only contains
    `Plugins/`/`Patches/`/`Props/`/`PluginData/`/`Localization/`/`Scripts/`.
 3. Compiles `PluginSrc/*.cs` against `<KSP>/KSP_x64_Data/Managed/*.dll`.
@@ -289,7 +290,7 @@ LiveKit, real server or real callsigns.
 `.github/workflows/portfolio-media.yml` triggers on pushes to `main`, on
 `workflow_dispatch` (which also publishes when triggered on `main`), and on
 pull requests that touch the web app or the capture scripts.
-Non-fork PRs use the self-hosted `pc` runner; fork PRs use `ubuntu-latest`.
+Non-fork PRs use the self-hosted `pc` runner; fork PRs are skipped.
 The publish step (copy to `$HOME/portfolio-media/KSCTowerNetwork/latest/` on
 the `pc` runner) runs when `github.ref == 'refs/heads/main'` — that covers
 both `push` and `workflow_dispatch` on main — so PRs render the image but

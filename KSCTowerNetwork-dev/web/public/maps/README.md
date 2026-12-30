@@ -29,7 +29,7 @@ Adding a new world is just an entry in `byBody`:
 }
 ```
 
-The TowerDesk toolbar exposes a **Map: \[Auto · live · Kerbin · Earth · …\]** dropdown that auto-grows from the `byBody` keys at runtime. `Auto` follows the live `worldInventory.home.name`; any other choice manually pins the basemap to that body and only affects the basemap fetch (live navaids, launch sites and the on-home telemetry gate keep tracking the real KSP body). The choice is persisted in `localStorage` under `ksct.tower.mapBody` so reloads keep whatever the operator was looking at.
+The TowerDesk toolbar exposes a **Map: \[Auto · live · Kerbin · Earth · …\]** dropdown that auto-grows from the `byBody` keys at runtime. `Auto` follows the live `worldInventory.home.name`; any other choice manually pins the basemap to that body and only affects the basemap fetch (live navaids, launch sites and the on-home telemetry gate keep tracking the real KSP body). The choice is persisted in `localStorage` under `ksct.kerbinmap.<persistKey>.mapBody` (e.g. `ksct.kerbinmap.tower-desk.mapBody`) so reloads keep whatever the operator was looking at.
 
 ### Per-layer (Alt / Biome / Slope) overrides
 
@@ -93,7 +93,7 @@ Copies/processes the SVG and points `basemap.json` at it.
 
 ## Geo alignment
 
-Overlays (graticule, navaids, vessel) use `KERBIN_GEO_TRIM_FRAC` and `KERBIN_GEO_SHIFT_X_VB` in `TowerDesk.tsx`. Both are **0** for the bundled schematic (true equirect, fills the viewBox). If you swap in custom art with a printed border, set small fractional insets so all overlays trim together. If the art's coastlines disagree with MAS lat/lon, calibrate `KERBIN_GEO_SHIFT_X_VB` modestly — large shifts can't fix a chart-vs-game projection mismatch everywhere.
+Overlays (graticule, navaids, vessel) use `KERBIN_GEO_TRIM_FRAC` and `KERBIN_GEO_SHIFT_X_VB` in `components/KerbinTowerMap.tsx`. Both are **0** for the bundled schematic (true equirect, fills the viewBox). If you swap in custom art with a printed border, set small fractional insets so all overlays trim together. If the art's coastlines disagree with MAS lat/lon, calibrate `KERBIN_GEO_SHIFT_X_VB` modestly — large shifts can't fix a chart-vs-game projection mismatch everywhere.
 
 ## Live world inventory (RSS, JNSQ, GPP, KK, …)
 

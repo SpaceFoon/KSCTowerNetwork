@@ -50,7 +50,7 @@ Voice:
 POST /v1/session/:sid/livekit-token   → { token, wsUrl, roomName, canPublish, canSubscribe }
 ```
 
-ATIS (KSC D-ATIS text; Phase 1 — no TTS / audio URL yet):
+ATIS (KSC D-ATIS text plus rendered WAV via `GET /v1/atis/current.wav` and `POST /v1/atis/preview-audio`):
 ```
 GET  /v1/atis/current                 authed: broadcast text + NATO letter + hashes
 POST /v1/atis/admin/force-advance     mod+: bump letter manually

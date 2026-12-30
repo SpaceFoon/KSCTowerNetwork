@@ -12,5 +12,5 @@ and should re-bake.
 ## How to replace placeholders with real bakes
 
 Run `TowerBasemapBaker` against a clean JNSQ install (Kopernicus + JNSQ + dependencies only),
-loop over `FlightGlobals.Bodies` from a dev-only admin button, intercept the POSTs locally,
-and save each `svgBase64` decoded into this directory as `{bodyName}.svg`. Drop the placeholder.
+The baker now extracts the home body's PNG layers (`bytesBase64`) only; there is no
+bulk-bake admin button or per-body SVG output, so non-home plates cannot be regenerated yet.

@@ -166,7 +166,7 @@ Edit the `WEB_LOGIN_USERS_JSON` in the script's CONFIG block. Format:
 ]
 ```
 
-Roles: `owner` | `controller` | `pilot`. Set `OWNER_USER_ID` to whichever userId is the owner.
+Roles: `guest` | `pilot` | `controller` | `mod` | `supermod` | `owner`. Set `OWNER_USER_ID` to whichever userId is the owner.
 
 These are seeded as plaintext on first boot and the backend logs a WARN until you migrate them to argon2 hashes. See "Hardening: migrate passwords" below.
 
@@ -453,7 +453,7 @@ The backend's `verifyToken` middleware already supports Clerk session tokens. No
 What this setup does NOT defend against:
 
 - **A malicious owner/admin account.** Anyone with the owner credentials can do anything. Pick a strong password and migrate it to argon2.
-- **Bugs in the application code.** The `SECURITY_HARDENING.md` audit covers what the code does about this.
+- **Bugs in the application code.** The [`docs/development/audits/AUDIT.md`](../docs/development/audits/AUDIT.md) audit covers what the code does about this.
 - **You losing the SSH key** with no recovery. Most VPS providers give you a serial console fallback — know how to use it.
 - **Cloudflare itself getting compromised.** If that happens we have bigger problems.
 
@@ -536,8 +536,8 @@ So ~$6/mo plus voice usage. A 4-hour session with 4 people talking is 16 person-
 | `deploy/setup-vps.sh` | The actual provisioning script |
 | `deploy/README.md` | This document |
 | `docs/operations/HOSTING.md` | Short hosting entry point linking this installer and manual alternatives |
-| `PRODUCTION_DEPLOYMENT_PLAN.md` | Original planning doc; superseded by this guide for VPS deployment |
-| `SECURITY_HARDENING.md` | Application-level security audit |
+| `docs/plans/PRODUCTION_DEPLOYMENT_PLAN.md` | Original planning doc; superseded by this guide for VPS deployment |
+| `docs/development/audits/AUDIT.md` | Application-level security audit |
 | `KSCTowerNetwork-dev/backend/.env.development` | Local dev env (do NOT copy to production) |
 | `GameData/KSCTowerNetwork/PluginData/settings.example.cfg` | Per-install pilot settings template |
 | `KSCTowerNetwork-dev/build-plugin.ps1` | Builds the KSP plugin DLL on Windows |

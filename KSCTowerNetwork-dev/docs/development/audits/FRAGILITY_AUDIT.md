@@ -94,7 +94,7 @@ Pick (a) for dev parity, (b) for prod, gated by an env flag.
 **Symptom:** Same room-change footgun the active bridge had, plus no network blip recovery.
 **Fix:** Either delete this file if unused, or port the keepalive + reconnect logic from the active bridge. Confirm via grep that `voice-bridge/voice-bridge` is the only build path used by `build-bridge-runtime.ps1` and `build-plugin.ps1`; if so, delete the dead variant.
 
-### 15. Backend: `unhandledRejection` only logs
+### 15. Backend: `unhandledRejection` only logs — **FIXED** (`index.ts` exits 1 in production after logging)
 **File:** `KSCTowerNetwork-dev/backend/src/index.ts` (26–28)
 **Symptom:** `uncaughtException` exits but `unhandledRejection` only logs. A rejected promise can leave half-mutated in-memory state while the server keeps serving — exactly the "feels stuck until restart" symptom.
 **Fix:** Mirror `uncaughtException` policy in production (`process.exit(1)`); keep verbose logging in dev. Gate by `NODE_ENV`.
@@ -103,11 +103,11 @@ Pick (a) for dev parity, (b) for prod, gated by an env flag.
 
 ## P2 — Hygiene
 
-### 16. Bridge: `broadcastPcm` has no per-socket error handling or backpressure
+### 16. Bridge: `broadcastPcm` has no per-socket error handling or backpressure — **FIXED** (try/catch, destroy, delete; `bridge.ts:171-184`)
 **File:** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts` (`broadcastPcm` 163–167)
 **Fix:** Wrap each `s.write(buf)` in try/catch; on throw, `s.destroy()` and `pcmSockets.delete(s)`. Optional `'drain'` handling for slow consumers.
 
-### 17. Bridge: TCP servers have no persistent `'error'` handler
+### 17. Bridge: TCP servers have no persistent `'error'` handler — **FIXED** (`pcmServer.on("error")`, `ctlServer.on("error")`)
 **File:** `KSCTowerNetwork-voice-bridge/voice-bridge/src/bridge.ts` (≈507–510, 594–597)
 **Symptom:** `pcmServer.on('error', reject)` is wired only to the initial `listen()` promise. Late `'error'` events become unhandled.
 **Fix:** Add a long-lived `server.on('error', ...)` after `listen` resolves.
@@ -121,9 +121,9 @@ Pick (a) for dev parity, (b) for prod, gated by an env flag.
 **Symptom:** Two commands on one socket can apply out of order (e.g. `SESSION:foo` followed immediately by `MIC_ON` could MIC_ON the old room).
 **Fix:** Per-socket serial queue.
 
-### 20. Web: `useAuthMe` 30s `staleTime` can show stale role
+### 20. Web: `useAuthMe` 10s `staleTime` can show stale role
 **File:** `KSCTowerNetwork-dev/web/src/auth/useAuthMe.ts` (44–50)
-**Symptom:** After role promotion in another tab, current tab can show old role for up to 30 s if it's not focused.
+**Symptom:** After role promotion in another tab, current tab can show old role for up to 10 s if it's not focused.
 **Fix:** Reduce `staleTime` for auth or add explicit `queryClient.invalidateQueries(queryKeys.auth.me)` calls at known role-change boundaries (admin grant, claim tower, etc.).
 
 ### 21. Web: Checklist SSE + 6s fallback poller can run concurrently after recovery

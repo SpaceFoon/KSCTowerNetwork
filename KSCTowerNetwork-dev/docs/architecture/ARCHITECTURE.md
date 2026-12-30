@@ -205,16 +205,19 @@ full set of limits, sizes, and tunables.
 
 ### Auth: token mint + verify
 
-- Plugin gets a permanent `plugin_session` JWT via the **exchange code**
-  flow: web user mints a 1-time code, types it into the in-game login GUI,
-  plugin POSTs `/v1/auth/plugin/exchange`.
+- Plugin signs in with email/password (`POST /v1/auth/login`), then swaps
+  that `tower_web` JWT for an expiring `plugin_session` JWT
+  (`APP_JWT_EXPIRES_IN_SECONDS`) via `/v1/auth/plugin/exchange-code` +
+  `/v1/auth/plugin/exchange`. No code is typed by the user.
 - Web users get a `tower_web` JWT from `POST /v1/auth/login` (or Clerk
   session token).
 - Browser-only "spectator" sessions get a `guest` JWT from
   `POST /v1/auth/guest`, IP-bannable with finer-grained limits.
-- The voice bridge **does not use JWTs**. It uses
-  `x-ksc-voice-identity: ksp_bridge` against a dev-only header (in dev) or a
-  short-lived LiveKit room token minted by the backend (`POST /v1/session/:id/livekit-token`).
+- The voice bridge authenticates to `POST /v1/session/:id/livekit-token` with
+  a hashed, expiring bridge grant (`KSC_VOICE_BRIDGE_TOKEN`,
+  `LIVEKIT_BRIDGE_GRANTS_JSON`); the `x-ksc-voice-identity` header is a
+  dev-only fallback refused in production. The backend returns a short-lived
+  LiveKit room token.
 
 ## Process lifecycles
 
@@ -222,7 +225,7 @@ full set of limits, sizes, and tunables.
 |---|---|---|
 | Backend | `npm run dev:backend`, systemd, Railway, etc. | `SIGINT`/`SIGTERM`. Long-lived. |
 | Web SPA | Browser navigates to it. | Tab close. |
-| KSP plugin | KSP loads `Plugins/KSCTowerNetwork.dll` on game start. | KSP exit. |
+| KSP plugin | KSP loads `Plugins/KSCTowerNetwork.Client.dll` on game start. | KSP exit. |
 | Voice bridge | `TowerVoiceBridgeLauncher.cs` spawns `start-bridge.cmd` when KSP starts (if `autoStartVoiceBridge=True`). Manually via `npm run dev:bridge`. | KSP `OnApplicationQuit` sends a kill signal; bridge's own watchdog also exits when `KSP_x64.exe` disappears for 3 polls. |
 
 ## Why the audio path is asymmetric
