@@ -14,7 +14,7 @@
 
 ## Reality check (KSP constraints)
 
-The backend already sees **live vessel resources** on telemetry ([`backend/src/services/store.ts`](../../../backend/src/services/store.ts) — `TelemetrySample.resources`; validated in [`backend/src/routes/api.ts`](../../../backend/src/routes/api.ts) telemetry schema), but **cannot move fuel between saves**. v1 should treat the server as **contract + location proof + payment ledger**, while **in-game transfer** remains the players’ responsibility (docking, fuel lines, etc.). Optional later: stricter plugin “handshake” when both report compatible resource deltas.
+The backend already sees **live vessel resources** on telemetry ([`backend/src/services/repository.ts`](../../../backend/src/services/repository.ts) — `TelemetrySample.resources`; validated in [`backend/src/routes/api.ts`](../../../backend/src/routes/api.ts) telemetry schema), but **cannot move fuel between saves**. v1 should treat the server as **contract + location proof + payment ledger**, while **in-game transfer** remains the players’ responsibility (docking, fuel lines, etc.). Optional later: stricter plugin “handshake” when both report compatible resource deltas.
 
 ## Proximity and coordinates
 

@@ -17,7 +17,7 @@ dimensions in the metadata aligned with that asset when replacing it.
 web/src/
 ├── main.tsx                  # ReactDOM.createRoot, mounts <App/>
 ├── App.tsx                   # Router, auth gate, top-level routes
-├── index.css                 # Global styles (50 KB; the main visual system)
+├── index.css                 # Global styles (~168 KB; the main visual system)
 ├── vite-env.d.ts
 ├── api/
 │   ├── client.ts             # apiFetch() wrapper: auto auth header, JSON, errors
@@ -40,13 +40,16 @@ Router is in `App.tsx`. Routes:
 | Path | Component | Required role |
 |---|---|---|
 | `/login` | `LoginPage` | none |
-| `/lobby` | `LobbyPage` | pilot+ |
+| `/lobby` | `LobbyPage` | any signed-in user (guests included) |
 | `/room/:id` | redirects to `/tower` (legacy URL) | — |
 | `/dm` | `DmDesk` | `chat:dm` capability |
-| `/tower` | `TowerPage` → `TowerDesk` | controller+ |
-| `/tower/wall` | `TowerWallPage` → `TowerWall` (same component as desk embed) | controller+ |
-| `/tower/wall/row` | `TowerWallRowPopoutPage` — one popped-out wall row | controller+ |
+| `/tower` | `TowerPage` → `TowerDesk` | signed-in non-guest with an active room (tower actions need `controller:assume`) |
+| `/tower/wall` | `TowerWallPage` → `TowerWall` (same component as desk embed) | non-guest with active room + `controller:assume` |
+| `/tower/wall/row` | `TowerWallRowPopoutPage` — one popped-out wall row | non-guest with an active room |
+| `/charts` | `ChartsPage` | signed-in |
+| `/settings` | settings page | signed-in |
 | `/admin` | `AdminDesk` | mod+ |
+| `/owner` | owner page | owner |
 | `/voice` | redirects to `/tower` (legacy URL) | — |
 | `/chat` | redirects to `/tower` (legacy URL) | — |
 
@@ -68,7 +71,7 @@ in [settings-reference](../reference/settings-reference/backend-env.md#telemetry
    `auth/session.ts` stores the user object under `ksc_tower_user`.
 4. Every subsequent fetch goes through `api/client.ts`'s `apiFetch()`, which
    attaches `Authorization: Bearer <token>` and parses JSON.
-5. On any 401 the wrapper clears the session and redirects to `/login`.
+5. `apiFetch` just returns `{ ok:false, status }`. Only `auth/useAuthMe.ts` clears the stored session when `/v1/auth/me` returns 401/403; routes then fall back to `/login`.
 6. On `/auth/me`, the server returns the canonical role + capabilities; the
    client uses that, never a derived guess.
 
@@ -123,7 +126,7 @@ helpers used by the Kerbalizer graph.
 
 ## Pages worth knowing
 
-### `TowerDesk.tsx` (~90 KB, the cockpit)
+### `TowerDesk.tsx` (~58 KB, the cockpit)
 
 Single-pane controller workstation. Features:
 
@@ -228,12 +231,12 @@ queue" button (calls `POST /v1/queue/join`), lobby chat.
 ### `DmDesk.tsx`
 
 1:1 messaging. Uses `chat:dm` capability. Threads list comes from
-`/v1/dm/threads`; conversation from `/v1/dm/messages?with=<userId>`.
+`/v1/dm/threads`; conversation from `/v1/dm/:peerUserId/messages`.
 
 ## State management
 
-No Redux, no Zustand, no Recoil. Just React state + a few hand-rolled
-custom hooks:
+No Redux, no Zustand, no Recoil. React state plus TanStack Query
+(`web/src/query`) for server state, with a few hand-rolled custom hooks:
 
 - `useLiveKitSessionCaps` — combines token claims + participant metadata.
 - `formatApiError` (in `session/`) — turns `apiFetch` errors into
@@ -246,8 +249,10 @@ custom hook in `session/`. Don't introduce a state library.
 
 ## API client
 
-`api/client.ts` is the **only** allowed `fetch` callsite. Every page
-imports `apiFetch` from there. Reasons:
+`api/client.ts` `apiFetch` is the intended single `fetch` callsite, and pages
+should import it. Known exceptions (binary/static asset or keepalive fetches):
+`HullCamPanel.tsx`, `KerbinTowerMap.tsx`, `TowerPage.tsx` (unload keepalive),
+`ChartsPage.tsx`, `data/systemCatalog.ts`. Reasons for the rule:
 
 - Auto-attaches the bearer token from `auth/session.ts`.
 - Parses JSON, normalizes errors.

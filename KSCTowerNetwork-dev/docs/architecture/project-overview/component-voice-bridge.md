@@ -6,7 +6,7 @@ and subsequent reconnects to reuse the same room. `test/roomLifecycle.test.ts`
 covers successful, no-op, and failed disconnects. The dependency compatibility
 review is recorded in [VOICE_BRIDGE.md](../components/VOICE_BRIDGE.md#upgrade-compatibility-review-2026-10-10).
 
-- Tiny Node app (~390 LOC) that joins LiveKit as a fixed identity (default
+- Node app (~1,000 LOC across `src/`) that joins LiveKit as a fixed identity (default
   `ksp_bridge`) and bridges audio in two halves:
   - **Downlink** (room → KSP): mixes all subscribed remote audio tracks
     (`AudioMixer` from `@livekit/rtc-node`) into one s16le mono 48 kHz stream
@@ -24,7 +24,7 @@ review is recorded in [VOICE_BRIDGE.md](../components/VOICE_BRIDGE.md#upgrade-co
 - Reconnect: handles `RoomEvent.Disconnected` with token refresh + exponential
   backoff (capped at 30 s).
 - Token fetch: `POST {TOWER_API_BASE}/session/{SESSION_ID}/livekit-token`
-  with `x-ksc-voice-identity: ksp_bridge` header, retried up to 40× at 1 s
+  with `Authorization: Bearer $KSC_VOICE_BRIDGE_TOKEN` (HTTPS; without a token, a dev-only `x-ksc-voice-identity` header that production refuses), retried up to 40× at 1 s
   interval (covers the case where the bridge starts before the backend is up).
 
 The shipped runtime in `GameData/KSCTowerNetwork/PluginData/bridge-runtime/`

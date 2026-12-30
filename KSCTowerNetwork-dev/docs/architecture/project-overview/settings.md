@@ -12,7 +12,7 @@
 | `LIVEKIT_BRIDGE_GRANTS_JSON` | Optional hashed, expiring bridge credentials scoped to named sessions. See [voice bridge configuration](../components/VOICE_BRIDGE.md#production-credentials). |
 | `MARIADB_*` / `REDIS_URL` | Persistence. |
 | `CORS_ORIGINS` | CSV allowlist. **Required in prod**: empty value causes startup to refuse with an error (loopback fallback is dev-only). |
-| `WEB_LOGIN_USERS_JSON` | JSON array `[{userId,email,password,role}]` for the email/password login. |
+| `WEB_LOGIN_USERS_JSON` | JSON array `[{userId,email,passwordHash,role}]` (argon2id; plaintext `password` accepted with a warning) for the email/password login. |
 | `OWNER_USER_ID` | Hard-pinned owner. |
 | `CLERK_SECRET_KEY` / `CLERK_JWT_KEY` | Optional Clerk verification path. |
 | `TELEMETRY_DEFAULT_SECONDS` / `TELEMETRY_CLOSE_SECONDS` / `TELEMETRY_CLOSE_AGL_M` | Adaptive cadence knobs. |
@@ -43,11 +43,11 @@
 | `pushToTalkKey` | Unity `KeyCode` name (default `R`). |
 | `autoStartVoiceBridge` | Spawn `start-bridge.cmd` at game start. |
 | `bridgeExecutable` / `bridgeWorkingDirectory` / `bridgeArguments` | Launcher knobs. |
-| `bridgeEnv_*` | Any env var prefixed `bridgeEnv_` is passed through to the child process. |
+| `bridgeEnv_*` | Only `bridgeEnv_PCM_HOST`, `_PCM_PORT`, `_CTL_HOST`, `_CTL_PORT`, `_BRIDGE_IDENTITY` are passed to the bridge process. |
 | `skipTowerLogin` | Bypass the login window (for dev backends with `DEV_OPEN_AUTH`). |
 | `rememberTowerEmail` / `persistTowerSessionToken` | Persist credentials into `auth.cfg`. |
 | `kosBridgeEnabled` / `kosBridgeArchivePath` / `kosBridgeAutoInstallScript` / `kosBridgePollSeconds` | kOS ACARS bridge. |
-| `EnableHullCamRelay` / `HullCamFps` / `HullCamJrtiBaseUrl` / `HullCamMaxBytes` | JRTI HullCam relay. |
+| `enableHullCamRelay` / `hullCamFps` / `hullCamJrtiBaseUrl` / `hullCamMaxBytes` | JRTI HullCam relay. |
 
 ## Voice bridge env (read by `bridge.ts`)
 

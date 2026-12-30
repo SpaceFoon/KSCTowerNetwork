@@ -29,7 +29,8 @@ Base path: `/v1`. All bodies JSON unless noted. Bearer token via the
 |---|---|---|---|
 | `POST` | `/auth/login` | `[public]` | `{ email, password, callsign? or displayName? }` (same field) → `{ token, user }`. Issues `tower_web` JWT. |
 | `POST` | `/auth/guest` | `[public]` | `{}` → `{ token, user }`. Issues `guest` JWT. IP fingerprint stored for IP-ban. |
-| `POST` | `/auth/plugin/exchange` | `[public]` | `{ code }` → `{ token }`. Redeems a 1-time code minted by an authenticated web user; returns long-lived `plugin_session` JWT. |
+| `POST` | `/auth/plugin/exchange-code` | `[auth]` + `plugin:use` | Mints a 1-time code; the plugin calls this itself with its login JWT. |
+| `POST` | `/auth/plugin/exchange` | `[public]` | `{ code }` → `{ token }`. Redeems the code; returns a `plugin_session` JWT that expires after `APP_JWT_EXPIRES_IN_SECONDS`. |
 
 ## Sessions / queue
 
@@ -63,8 +64,8 @@ Base path: `/v1`. All bodies JSON unless noted. Bearer token via the
 | `GET` | `/lobby/rooms` | `[auth]` | List of currently active sessions. |
 | `GET` | `/dm/peers` | `[cap:chat:dm]` | People you may DM. |
 | `GET` | `/dm/threads` | `[cap:chat:dm]` | Conversation summaries. |
-| `GET` | `/dm/messages` | `[cap:chat:dm]` | `?with=<userId>`. |
-| `POST` | `/dm/messages` | `[cap:chat:dm]` | `{ to, text }`. Mute-checked. |
+| `GET` | `/dm/:peerUserId/messages` | `[cap:chat:dm]` | Conversation with that user. |
+| `POST` | `/dm/:peerUserId/messages` | `[cap:chat:dm]` | `{ text }`. Mute-checked. |
 
 ## Telemetry & in-world data
 
@@ -75,7 +76,7 @@ Base path: `/v1`. All bodies JSON unless noted. Bearer token via the
 | `POST` | `/world-inventory/:sessionId` | `[auth]` | Plugin pushes vessel/runway/airfield catalog (matches `worldInventorySchema`). |
 | `GET` | `/world-maps/:sessionId` | `[auth]` | Layer index. |
 | `GET` | `/world-maps/:sessionId/layer/:layerId` | `[auth]` | Layer payload (basemap tile, etc.). |
-| `POST` | `/world-maps/:sessionId/...` | `[auth]` | Plugin uploads a baked basemap layer. |
+| `POST` | `/world-maps/:sessionId` | `[auth]` | Plugin uploads a baked basemap layer. |
 
 ## Live transport & tower awareness
 
@@ -108,7 +109,7 @@ WebSocket upgrades use **`LIVE_WS_PATH`** on the same HTTP server (default `/v1/
 | Method | Path | Gate | Notes |
 |---|---|---|---|
 | `GET` | `/users/:userId/profile` | `[auth]` | Public profile. |
-| `POST` | `/profile/...` | `[auth]` | Profile edits (callsign, etc.). |
+| `POST` | `/me/display-name` | `[auth]` | Display name / callsign. Also `GET /me/moderation-history`, `GET /me/active-room`. |
 
 ## Reports & moderation
 
@@ -119,7 +120,7 @@ WebSocket upgrades use **`LIVE_WS_PATH`** on the same HTTP server (default `/v1/
 | `POST` | `/admin/ban` | `[role:mod]` | `{ userId, durationSeconds?, reason? }`. Permanent ban needs `supermod+`. |
 | `POST` | `/admin/mute` | `[role:mod]` | `{ userId, durationSeconds, reason? }`. |
 | `POST` | `/admin/ban-ip` | `[role:mod]` | `{ guestId, durationSeconds?, reason? }`. Permanent IP ban needs `supermod+`. |
-| `POST` | `/admin/role` | `[role:owner]` | `{ userId, role }`. Owner role excluded — only `OWNER_USER_ID` env grants owner. |
+| `POST` | `/admin/role` | `[role:mod]` | `{ userId, role }`. Only roles below your own, to users below you. Owner role excluded — only `OWNER_USER_ID` env grants owner. |
 | `GET` | `/admin/logs` | `[role:mod]` | Action log. |
 | `GET` | `/admin/bans` | `[role:mod]` | Active bans + mutes. |
 | `GET` | `/admin/rooms/tower` | `[role:mod]` | Active tower rooms. |
@@ -131,8 +132,11 @@ These also live in `api.ts` near the moderation endpoints:
 
 | Method | Path | Gate | Notes |
 |---|---|---|---|
-| `POST` | `/admin/livekit/revoke-publish` | `[role:mod]` | Revokes publish permission for an identity in a room. |
-| `POST` | `/admin/livekit/kick` | `[role:mod]` | Kicks an identity from all rooms. |
+| `POST` | `/admin/kick` | `[role:mod]` | Kicks a user (owner is immune). |
+| `POST` | `/admin/unmute` | `[role:mod]` | Lifts a mute. |
+| `POST` | `/admin/clear-kick-cooldown` | `[role:mod]` | Clears a kick cooldown. |
+
+Publish revocation happens through `/admin/mute`.
 
 > **Update this file** when you add a route. The full source of truth is
 > `backend/src/routes/api.ts`. Run `rg "apiRouter\.(get|post|put|patch|delete)" backend/src/routes/api.ts`

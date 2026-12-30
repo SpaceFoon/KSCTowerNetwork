@@ -23,7 +23,7 @@ means:
 ## What it actually does
 
 1. Fetches a LiveKit token from the backend (`POST /v1/session/{id}/livekit-token`)
-   using `x-ksc-voice-identity: ksp_bridge`.
+   using `Authorization: Bearer $KSC_VOICE_BRIDGE_TOKEN` (or, dev only with no token, the `x-ksc-voice-identity` header).
 2. Connects to LiveKit as participant `ksp_bridge`.
 3. **Subscribe-only**: never publishes audio, never opens a mic.
 4. Mixes all incoming remote audio tracks via `AudioMixer`
@@ -58,7 +58,8 @@ means:
 | `PING\n` | `PONG\n` | Heartbeat / liveness check. |
 | `MIC_ON\n` | `OK mic_on\n` or `ERR …\n` | Bridge publishes `{ type:"ksp_ptt", on:true, from:"ksp_bridge" }` on the LiveKit reliable data channel. |
 | `MIC_OFF\n` | `OK mic_off\n` or `ERR …\n` | Same with `on:false`. |
-| anything else | `ERR unknown command\n` | — |
+| `SESSION:<id>\n` | `OK session <id>\n` (or `ERR session id missing`) | Re-joins LiveKit for that session. |
+| anything else | `ERR unknown command\n` | — (an over-long unterminated line gets `ERR control buffer overflow` and the socket is closed) |
 
 The data-channel packet is the only reason the bridge talks to LiveKit
 **outbound** at all. The actual audio for the pilot's voice is published
@@ -72,7 +73,7 @@ by the **tower's browser tab** when it sees this packet.
 ```
 
 Sent with `reliable: true`. Don't change `type` without updating the
-listener in the web SPA (`web/src/voice/livekit.ts` and `TowerDesk.tsx`).
+listener in the web SPA (`web/src/voice/kspPttWire.ts`, `livekit.ts`, `pages/VoiceDesk.tsx`, `components/AppShell.tsx`).
 
 ## Reconnect / token refresh
 

@@ -19,8 +19,8 @@ Skim **AUDIT.md** before changing auth, persistence, or the voice bridge.
 1. **Voice bridge → backend authentication — [FIXED]**
    The production bridge uses an expiring bearer grant scoped to ops token requests for explicit sessions. The existing session access check still runs. See [provisioning and rotation](../../architecture/components/VOICE_BRIDGE.md#production-credentials).
 
-2. **JWT verification without explicit `algorithms`**  
-   `jwt.verify` in `backend/src/middleware/auth.ts` should ideally pass `algorithms: ['HS256']` to pin algorithm choice (defense in depth).
+2. **JWT verification without explicit `algorithms`** — **FIXED**  
+   All app JWT verifies in `backend/src/middleware/auth.ts` pass `{ algorithms: ["HS256"] }`.
 
 3. **`KSC-TOWER-*` hullcam namespace + predictable ids**  
    Tower stream ids are derived from a hash of normalized email. Anyone who knows the pilot’s email can compute the same `KSC-TOWER-*` id. Any authenticated user can publish frames to that namespace (no pilot-only check). That’s a targeted harassment / stream-spoof vector if email is known.
@@ -42,12 +42,12 @@ Skim **AUDIT.md** before changing auth, persistence, or the voice bridge.
 8. **Fragile JSON parsing in the plugin**  
    `TowerLoginGui` still extracts `"token"` / `"code"` with regex. Fine until the API shape changes.
 
-9. **`ResolveUnderKspRoot` allows absolute paths**  
-   Rooted `BridgeExecutable` / working directory bypass the KSP root — misconfiguration can run the wrong binary (local footgun).
+9. **`ResolveUnderKspRoot` allows absolute paths** — **FIXED**  
+   Rooted paths are resolved and refused if outside the KSP root.
 
 ## Voice bridge (still relevant)
 
-10. **Control socket**: data buffers until `\n` — no max line length → memory pressure if something sends garbage without newlines (local).
+10. **Control socket** — **FIXED**: buffer capped by `CTL_MAX_BUFFER_BYTES`; overflow replies `ERR control buffer overflow` and destroys the socket.
 
 11. **Concurrent `MIC_ON`/`MIC_OFF`**: async handlers can complete out of order under load (PTT edge cases).
 

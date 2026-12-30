@@ -7,7 +7,7 @@ you want every advertised feature to work, install them. CKAN identifiers match
 
 | Mod | CKAN id | Tier | What it unlocks | What you lose without it |
 |---|---|---|---|---|
-| **ModuleManager** | `ModuleManager` | Required for patches | Applies `GameData/KSCTowerNetwork/Patches/*.cfg` (`MM_HookCommRadio.cfg`, `MM_AddTowerMicProp_DE_mk1Cockpit.cfg`). Listed as a hard `depends` in CKAN. | Patches are skipped: IVA PTT prop never spawns, comm-radio hook never attaches. The compiled C# (`KSCTowerNetwork.dll`) still loads and the toolbar/HUD still work. |
+| **ModuleManager** | `ModuleManager` | Required for patches | Applies `GameData/KSCTowerNetwork/Patches/*.cfg` (`MM_HookCommRadio.cfg`, `MM_AddTowerMicProp_DE_mk1Cockpit.cfg`). Listed as a hard `depends` in CKAN. | Patches are skipped: IVA PTT prop never spawns, comm-radio hook never attaches. The compiled C# (`KSCTowerNetwork.Client.dll`) still loads and the toolbar/HUD still work. |
 | **RasterPropMonitor** (RPM) | `RasterPropMonitor` | Recommended | `KSCTowerRpmMic.cs` (`JSIActionGroupSwitch` IVA prop `pb_KSCTOWER_mic_PTT`) + the RPM half of `KSCTowerCommRadioPtt.cs` / `TowerCommRadioFreqSync.cs` that watch the ASET COMM Radio dial's persistents. | No in-cockpit IVA push-to-talk button, no IVA freq sync. Toolbar `R`-key PTT and the radio panel still work. |
 | **HullcamVDSContinued** (JRTI HullCam) | `HullcamVDSContinued` | Recommended | `TowerHullCamRelay.cs` polls JRTI's local HTTP server at `127.0.0.1:8080` and POSTs JPEGs to `/v1/hullcam/{sessionId}/{camId}` for the Tower Desk `HullCamPanel`. | Tower-side hull-cam panel stays empty. Relay backs off silently with a long retry. |
 | **kOS** | `kOS` | Recommended | Two independent integrations: (a) `TowerAcarsKosBridge.cs` writes ACARS messages into the kOS Archive (`Ships/Script/`) so KerboScript can read/send tower text via the auto-installed `acars.ks` / `acars_lib.ks`; (b) `TowerKosScreenAutoCapture.cs` mirrors **all** kOS terminal output to the web `KosScreenPanel` via reflection on `kOS.Module.kOSProcessor` (no compile-time dep on `kOS.dll`). | ACARS-from-kerboscript stops working; the web KosScreenPanel never fills. Web ACARS chat still flows normally. |
@@ -20,12 +20,11 @@ you want every advertised feature to work, install them. CKAN identifiers match
 CKAN ships the catalog declaration roughly aligned to these tiers:
 
 - `depends`: `ModuleManager`
-- `recommends`: `RasterPropMonitor`, `ASETProps`, `ASETAvionics`
-- `suggests`: `AvionicsSystems`, `DE-IVAExtension`, `Chatterer`, `kOS`, `HullcamVDSContinued`
+- `recommends`: `ClickThroughBlocker`, `RasterPropMonitor`, `ASETProps`, `ASETAvionics`, `AvionicsSystems`, `kOS`, `HullcamVDSContinued`, `JustReadTheInstructions`
+- `suggests`: `KSAIVAUpgrade`, `Reviva`, `FreeIva`, `kOSPropMonitor`, `VesselView`, `DE-IVAExtension`, `Kerbalism`, `Chatterer`
 
 `Chatterer` is **not** recommended (same rationale as `INTEGRATIONS.md`); it appears in `suggests` so CKAN users who already run it get a known compatibility path, not as encouragement to install it.
 
-`HullcamVDSContinued` and `kOS` are filed as `suggests` in CKAN today even
-though they unlock major features, because some controllers/pilots prefer to
-run a leaner install. Move them up to `recommends` in your fork if your tower
-community treats those features as standard.
+`HullcamVDSContinued` and `kOS` are filed as `recommends` in CKAN (see
+`ckan/KSCTowerNetwork.netkan`), not hard dependencies, because some
+controllers/pilots prefer a leaner install.

@@ -12,8 +12,9 @@ to fix.
 
 ### `Error: DEV_* auth flags must not be set in production`
 
-One of `DEV_OPEN_AUTH`, `DEV_BEARER_SECRET`, `DEV_VOICE_IDENTITY_HEADER`,
-`DEV_DEFAULT_WEB_USER`, `DEV_IN_MEMORY` is set with `NODE_ENV=production`.
+A dev flag is set with `NODE_ENV=production`. `DEV_BEARER_SECRET` and
+`DEV_OPEN_AUTH` produce this message; `DEV_VOICE_IDENTITY_HEADER`,
+`DEV_DEFAULT_WEB_USER` and `DEV_IN_MEMORY` throw `<NAME> must not be set in production`.
 Unset it. Don't bypass the guard — those flags exist because each one was
 a real prod foot-gun.
 
@@ -25,8 +26,10 @@ URL is empty string instead of unset.
 
 ### `connect ECONNREFUSED 127.0.0.1:3306`
 
-MariaDB unreachable. Either start MariaDB, set `MARIADB_HOST` correctly,
-or set `DEV_IN_MEMORY=true` (dev only) to use the in-memory store.
+MariaDB unreachable. In development the backend falls back to in-memory data
+and logs `MariaDB not used - in-memory data (connection refused)`. In
+production it refuses to start (`Refusing to start: NODE_ENV=production requires
+a reachable MariaDB`): start MariaDB or fix `MARIADB_HOST`.
 
 ## Web SPA
 
@@ -53,8 +56,8 @@ doesn't validate. Likely the backend was restarted with a new
 
 `worldMaps` layer hasn't been baked yet. The KSP plugin's
 `TowerBasemapBaker` must run at least once with a vessel on Kerbin to
-publish `/v1/world-maps/:sessionId/...`. Until then, the map shows the
-fallback grid.
+publish `/v1/world-maps/:sessionId`. Until a bake exists the map uses the
+bundled per-body basemap (`web/public/maps/basemap.json`) or the schematic fallback.
 
 ### Mic active but other participants hear silence
 
@@ -101,12 +104,13 @@ Open `<KSP>/KSP.log`. Search for `KSCTowerNetwork`. Common:
 
 A blocking TCP send is happening on the main thread. Make sure the call
 goes through `TowerVoiceBridgeControl.EnqueueSend` (background thread),
-not raw `socket.Write`. See `AUDIT.md` "High Severity" entry.
+not raw `socket.Write`. See `AUDIT.md` H-P1.
 
 ### `auth.cfg` exists but plugin asks for login again
 
-`/v1/auth/me` returned 401. Likely backend rotated `APP_JWT_SECRET` or
-the session was banned. Pair again via the login GUI.
+Plugin API calls return 401: the `plugin_session` token expired (default 7 days,
+`APP_JWT_EXPIRES_IN_SECONDS`), `APP_JWT_SECRET` changed, or the account was banned.
+Sign in again via the Tower login GUI.
 
 ### Voice bridge doesn't auto-start
 
@@ -115,12 +119,13 @@ Check `settings.cfg`:
 - `autoStartVoiceBridge = True`
 - `bridgeExecutable` points to an existing `start-bridge.cmd`
 
-Check the KSP log for the spawn line. If you see `Win32Exception: file
-not found`, the path in `bridgeExecutable` is wrong.
+Check the KSP log for the spawn line. Search KSP.log for
+`bridge executable not found`; if present, the path in `bridgeExecutable` is wrong.
 
-### "Bridge runtime missing" warning
+### `[voice-bridge] FATAL: ... is missing`
 
-The bundled `bridge-runtime/` folder isn't where the plugin expects it.
+`start-bridge.cmd` prints `[voice-bridge] FATAL: ...node\node.exe is missing` (exit 87)
+or `...app\dist\bridge.js is missing` (exit 88): the bundled `bridge-runtime/` folder isn't where the plugin expects it.
 Re-run `build-bridge-runtime.ps1` or extract a fresh release ZIP.
 
 ## Voice bridge
@@ -189,19 +194,19 @@ On **Booth (spectators)**, the meter appears only after **Join booth voice**
 
 ### Sessions disappear on restart
 
-The backend uses in-memory persistence in two cases: `DEV_IN_MEMORY=true` is set,
+In development the backend uses in-memory persistence when `DEV_IN_MEMORY=true`
 or the startup DB ping fails (the pool is marked skipped and `isDbAvailable()` returns
-false). Setting `DEV_IN_MEMORY=false` does not prevent the fallback when the DB is
-unreachable at startup. Fix: ensure MariaDB is running before starting the backend,
-and check `DB_*` / `MARIADB_*` env vars.
+false). In production a failed ping refuses to start instead of falling back.
+Fix: ensure MariaDB is running before starting the backend, and check the
+`MARIADB_*` env vars.
 
 ## Build scripts
 
-### `build-plugin.ps1: KSP appears to be running`
+### `build-plugin.ps1: Copy to GameData failed ... Quit KSP`
 
-Close KSP. Unity holds the DLL handle.
+The compile succeeds but the copy fails because KSP locks `Plugins\KSCTowerNetwork.Client.dll`. Close KSP and rebuild.
 
-### `build-plugin.ps1: GameData/KSCTowerNetwork has unexpected entries: ...`
+### `build-plugin.ps1: GameData hygiene check failed for <ModRoot> / Disallowed entries ...`
 
 Something not in the allowlist (`Plugins`, `Patches`, `Props`,
 `PluginData`, `Localization`, `Scripts`) is in the mod root. Move or

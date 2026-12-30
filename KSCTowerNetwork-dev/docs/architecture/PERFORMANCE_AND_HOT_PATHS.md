@@ -77,7 +77,7 @@ counters from `backend/src/live/metrics.ts`, including:
 
 - `udp_packets_in`, `udp_packets_dropped`, `udp_decode_errors`, `udp_auth_errors`, `udp_handler_errors`, `udp_replies_out`
 - `live_http_requests` (incremented on selected hot HTTP routes)
-- `ws_messages_out`, `ws_subscribers`
+- `ws_messages_out`
 - `snapshot_builds` and `snapshot_encode_ms` (avg/max) for cached live snapshots
 
 Use this during load tests instead of guessing from logs alone.

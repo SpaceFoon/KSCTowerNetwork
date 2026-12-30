@@ -10,7 +10,8 @@
   - `/room/:roomId` — redirects to `/tower` (legacy URL; no room page exists).
   - `/dm` — direct-message threads.
   - `/tower` — controller workstation (queue, strips, map, hull cams, voice).
-    Requires `controller:assume` capability.
+    Needs a signed-in non-guest with an active room; tower actions need the
+    `controller:assume` capability (which also gates `/tower/wall`).
   - `/admin` — bans, mutes, role grants, reports, logs. Requires mod+.
 - `src/audio/kerbalizer*.ts` — outbound mic DSP (high-pass, band-limit, soft
   saturation, formant peaking). Uses AudioWorklet with biquad fallback.
@@ -26,7 +27,7 @@ Key files:
 | `src/components/AppShell.tsx` | Nav + role-aware menu. |
 | `src/components/HullCamPanel.tsx` | Polls `/hullcam` and renders frames. |
 | `src/components/PilotProfile.tsx` | Pilot identity card. |
-| `src/pages/TowerDesk.tsx` | The big one (~90 KB) — controller's full workstation. |
+| `src/pages/TowerDesk.tsx` | The big one (~58 KB) — controller's full workstation. |
 | `src/components/TowerWall.tsx` | Customizable monitor wall; per-pilot status + telemetry cards (`status` / legacy `telemetry` slot). |
 | `src/components/TowerRadarScope.tsx` + `FlightWallCard.tsx` + `flightWall.css` | Flightwall radar and selected craft photo/details; existing `tower-radar` wall source. |
 | `src/components/TowerRadarScope.test.ts` | Sweep crossing across skipped frames and rotation wrap; phosphor decay and repaint checks. |

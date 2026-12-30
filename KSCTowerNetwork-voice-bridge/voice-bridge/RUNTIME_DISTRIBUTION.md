@@ -16,7 +16,7 @@ GameData/KSCTowerNetwork/PluginData/bridge-runtime contains:
 
 The client archive also includes root install instructions, MIT license, project
 notices, dependency notices and a SHA256 file manifest. KSP and other mods are
-not bundled. Pilots configure their operator's server in settings.cfg; public
+not bundled. Pilots enter their operator's server address in Tower login; public
 releases do not embed a maintainer's deployment or login credentials.
 
 ## Local bridge build

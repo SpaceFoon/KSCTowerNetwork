@@ -73,11 +73,11 @@ warnings in `TowerAcarsGui` deserialization fields.
 - **H-B3. `bans` table key collision. — [FIXED]** Composite `PRIMARY KEY (user_id, kind)` is set by `db.ts:218-245`; existing tables without it are migrated on startup.
 - **H-B4. Inconsistent ban check on Redis-down path. — [FIXED]** The Redis path calls `isUserBanned(userId)` (`repository.ts:1311`); the local fallback uses `getActiveLocalRecord(userId, "ban")` which routes through `localBanIsActive`.
 - **H-B5. Lobby roster leak. — [FIXED]** `GET /lobby/rooms` scrubs `pilotUserId` and `assignedTowerUserId` for non-mods; identifying fields are exposed only to mods and participants of the session (`routes/api.ts:2503-2510, 2533-2550`).
-- **H-B6. Reflective CORS with credentials. — [FIXED]** `backend/src/index.ts` no longer uses `cors({ origin: true, credentials: true })`. Origins now come from an explicit `CORS_ORIGINS` allowlist; in dev a loopback regex (`localhost`/`127.0.0.1`/`[::1]` on any port) is allowed. The startup code refuses to boot in production if the resolved config would allow `*` or the loopback fallback (`resolveCorsOrigins` + the `NODE_ENV === "production"` guard in `index.ts`). `credentials` is auto-disabled when `*` is allowed.
+- **H-B6. Reflective CORS with credentials. — [FIXED]** `backend/src/httpApp.ts` (`resolveCorsOrigins` and the production guard) no longer uses `cors({ origin: true, credentials: true })`. Origins now come from an explicit `CORS_ORIGINS` allowlist; in dev a loopback regex (`localhost`/`127.0.0.1`/`[::1]` on any port) is allowed. The startup code refuses to boot in production if the resolved config would allow `*` or the loopback fallback (`resolveCorsOrigins` + the `NODE_ENV === "production"` guard in `index.ts`). `credentials` is auto-disabled when `*` is allowed.
 
 ### Frontend
 
-- **H-F1. RoomPage doesn't tear down on remote disconnect.** `web/src/pages/RoomPage.tsx:286-294` `onConnectionState=Disconnected` only clears `handleRef`/`setConnecting(false)`. Mic meter, `getUserMedia` track, and `subscribeIncomingLevel` RAF leak. Fix: call the same cleanup that `disconnectVoice` runs.
+- **H-F1. [OBSOLETE: `RoomPage.tsx` no longer exists; `/room/:roomId` redirects to `/tower`]** RoomPage doesn't tear down on remote disconnect.** `web/src/pages/RoomPage.tsx:286-294` `onConnectionState=Disconnected` only clears `handleRef`/`setConnecting(false)`. Mic meter, `getUserMedia` track, and `subscribeIncomingLevel` RAF leak. Fix: call the same cleanup that `disconnectVoice` runs.
 - **H-F2. VoiceDesk unmount (resolved in current tree).** Unmount cleanup runs the same `disconnect()` used by the Leave button, which tears down LiveKit, Kerbalizer/`releaseKerbalizerMic`, and incoming-level subscription. Re-open if a new embed path mounts VoiceDesk without that effect.
 - **H-F3. LiveKit caps race.** `web/src/session/useLiveKitSessionCaps.ts:39-69` has no abort or sequence id. Fix: AbortController keyed by `sessionId`, or a request-id guard.
 
@@ -97,11 +97,11 @@ warnings in `TowerAcarsGui` deserialization fields.
 
 ### Backend
 
-- **M-B1.** `jwt.verify` without `algorithms: ['HS256']`. `backend/src/middleware/auth.ts:87-118`.
+- **M-B1. [FIXED: `{ algorithms: ["HS256"] }` at `auth.ts:118,220,310`]** `jwt.verify` without `algorithms: ['HS256']`. `backend/src/middleware/auth.ts:87-118`.
 - **M-B2.** `e.message` echoed to client in `/ban`/`/mute`/`/role` catches. `backend/src/routes/api.ts:736-813`.
 - **M-B3.** Process-local `Map`/`Set` everywhere - split brain on multi-process. `backend/src/services/repository.ts` (multiple).
 - **M-B4.** `MARIADB_PASSWORD=""`, `MARIADB_USER=root` defaults. `backend/src/config/env.ts:53-56`.
-- **M-B5.** `redisSkipped` never recovers. `backend/src/lib/redis.ts:9-31`.
+- **M-B5. [FIXED: `startRedisRecovery` in `redis.ts`, started by `httpApp.ts`]** `redisSkipped` never recovers. `backend/src/lib/redis.ts:9-31`.
 - **M-B6.** Guest creation logs IP + display name (PII). `backend/src/services/guestAuth.ts` via `logAction`.
 
 ### Frontend
@@ -119,7 +119,7 @@ warnings in `TowerAcarsGui` deserialization fields.
 - **M-P1.** `Thread.Join(1200)` on main thread. `PluginSrc/TowerVoicePlayback.cs:205-232`.
 - **M-P2.** `taskkill /F /T` + `WaitForExit(8000)` blocks quit up to 8 s. `PluginSrc/TowerModSettings.cs:753-776`.
 - **M-P3.** Duplicate `TowerLoginGui` uses `Destroy(this)` not `Destroy(gameObject)`. `PluginSrc/TowerLoginGui.cs:20-29`.
-- **M-P4.** `ResolveUnderKspRoot` allows absolute paths outside the KSP tree. `PluginSrc/TowerModSettings.cs:108-109`.
+- **M-P4. [FIXED: paths escaping the KSP root are refused]** `ResolveUnderKspRoot` allows absolute paths outside the KSP tree. `PluginSrc/TowerModSettings.cs:108-109`.
 - **M-P5.** `EnsureLoaded()` reads settings once and never re-reads. `PluginSrc/TowerModSettings.cs:77-85`.
 - **M-P6.** Empty / silent catches drop diagnostic info. `PluginSrc/TowerVoiceBridgeControl.cs:61-65`, `PluginSrc/TowerModSettings.cs:576-636`.
 - **M-P7.** `ReadHeaderLine` flips `_headerDone = true` even on malformed header. `PluginSrc/TowerVoicePlayback.cs:405-448`.
@@ -128,10 +128,10 @@ warnings in `TowerAcarsGui` deserialization fields.
 ### Voice bridge
 
 - **M-V1.** Watchdog disabled by default + `tasklist` failure fail-open. `voice-bridge/src/bridge.ts:52-71`. Non-Windows always returns true.
-- **M-V2.** Unbounded control-socket buffer (no `\n` -> OOM). `voice-bridge/src/bridge.ts:217-254`.
+- **M-V2. [FIXED: `CTL_MAX_BUFFER_BYTES` cap + destroy]** Unbounded control-socket buffer (no `\n` -> OOM). `voice-bridge/src/bridge.ts:217-254`.
 - **M-V3.** Concurrent `MIC_ON`/`MIC_OFF` IIFEs can complete out of order. Same range.
 - **M-V4.** LiveKit token API errors stringified into `Error` messages (secret echo risk). `voice-bridge/src/bridge.ts:100-107`.
-- **M-V5.** No `process.on('unhandledRejection'/'uncaughtException')`. `voice-bridge/src/bridge.ts:335-339`.
+- **M-V5. [FIXED: handlers at `bridge.ts:818-822`]** No `process.on('unhandledRejection'/'uncaughtException')`. `voice-bridge/src/bridge.ts:335-339`.
 - **M-V6.** `start-bridge.cmd` sets `KSP_WATCHDOG=1` while raw `node dist/bridge.js` doesn't - dev/prod divergence. `voice-bridge/scripts/build-bridge-runtime.ps1:74-85`.
 - **M-V7.** `npm start` doesn't pre-build. `voice-bridge/package.json:11`.
 
@@ -139,10 +139,10 @@ warnings in `TowerAcarsGui` deserialization fields.
 
 ## Low
 
-- **L-B1.** No graceful shutdown - no `server.close()`/`pool.end()`/Redis `quit()`. `backend/src/index.ts:53-68`.
+- **L-B1. [PARTIALLY FIXED: `server.close()` on SIGTERM/SIGINT; DB pool and Redis not closed]** No graceful shutdown - no `server.close()`/`pool.end()`/Redis `quit()`. `backend/src/index.ts:53-68`.
 - **L-B2.** `livekit.ts updateParticipant` sets `canPublishData: true` on mute. `backend/src/services/livekit.ts:150-154`.
-- **L-B3.** `services/store.ts` is unused dead code.
-- **L-F1.** `formatApiError` has no `"handoff"` branch but `ChatDesk.tsx:114` passes it.
+- **L-B3. [FIXED: `services/store.ts` deleted]** `services/store.ts` was unused dead code.
+- **L-F1. [FIXED: `formatApiError.ts` has a `"handoff"` branch]** `formatApiError` has no `"handoff"` branch but `ChatDesk.tsx:114` passes it.
 - **L-F2.** Admin/chat mutations have no optimistic-concurrency token.
 - **L-P1. [FIXED]** Login checkboxes now say Remember email / Stay logged in; server/login preferences are saved in plugin-owned `auth.cfg`.
 - **L-P2.** Regex JSON extraction is fragile. `PluginSrc/TowerLoginGui.cs:233-257`. `JsonEscape` doesn't handle all control chars.

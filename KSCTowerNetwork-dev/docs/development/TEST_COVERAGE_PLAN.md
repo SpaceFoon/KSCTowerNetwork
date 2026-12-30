@@ -6,9 +6,9 @@ This document turns the [review gap analysis](#background) into an ordered roadm
 
 Today:
 
-- **Backend** (`backend/`, `npm test`): broad unit coverage for pure helpers, CSRF, hullcam pipeline, repository slices, scoring, checklists, world inventory/maps, etc., plus narrow HTTP integration tests for messages and craft thumbnails. There is still no broad HTTP-level coverage for `routes/api.ts`.
+- **Backend** (`backend/`, `npm test`): broad unit coverage for pure helpers, CSRF, hullcam pipeline, repository slices, scoring, checklists, world inventory/maps, etc., plus narrow HTTP integration tests for messages, craft thumbnails and review open items. There is still no broad HTTP-level coverage for `routes/api.ts`.
 - **Web** (`web/`, `npm test`): tests for data parsers, hooks, small API/auth/voice helpers. **No page or component tests.**
-- **KSP plugin** (`PluginSrc/`): **no** Unity test project; **minimal** `csc` harness for `TowerVoiceListenUiLogic` (helmet ON AIR / BRIDGE rules) under `plugin-tests/`. See [plugin → Automated tests](../architecture/components/plugin/listen-ui-and-tests.md#automated-tests-listen-ui-logic).
+- **KSP plugin** (`PluginSrc/`): **no** Unity test project; five `csc` harnesses under `plugin-tests/`: listen-UI logic (helmet ON AIR / BRIDGE rules), comm-radio pure logic, craft-thumbnail paths, server address, and server persistence. See [plugin → Automated tests](../architecture/components/plugin/listen-ui-and-tests.md#automated-tests-listen-ui-logic).
 - **Voice bridge** (`KSCTowerNetwork-voice-bridge/voice-bridge/`): three tracked `node:test` suites cover bridge protocol, LiveKit token errors, and room lifecycle.
 - **CI and coverage**: [`.github/workflows/coverage.yml`](../../../.github/workflows/coverage.yml) runs backend, web, and bridge coverage on pull requests and pushes to `main`. It publishes LCOV reports as workflow artifacts and attempts the combined JavaScript/TypeScript upload to Codecov from `main` using GitHub OIDC. Codecov currently does not recognize this repository, so that upload is non-blocking until the repository is authorized there. The C# plugin is not included.
 

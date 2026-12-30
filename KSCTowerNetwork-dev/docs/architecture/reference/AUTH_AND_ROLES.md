@@ -14,8 +14,8 @@ All app-issued tokens are HS256 JWTs signed with `APP_JWT_SECRET`. The
 | `token_type` | Issued by | Lifetime | Used by |
 |---|---|---|---|
 | `tower_web` | `POST /v1/auth/login` | `APP_JWT_EXPIRES_IN_SECONDS` (default 7 days) | Browser tab after login. |
-| `plugin_session` | `POST /v1/auth/plugin/exchange` | Long-lived (effectively until revoked) | KSP plugin, persisted in `auth.cfg`. |
-| `guest` | `POST /v1/auth/guest` | `APP_JWT_EXPIRES_IN_SECONDS` | Browser-only spectator/co-pilot sessions. IP-bannable. |
+| `plugin_session` | `POST /v1/auth/plugin/exchange` | `APP_JWT_EXPIRES_IN_SECONDS` (default 7 days) | KSP plugin, persisted in `auth.cfg`. |
+| `guest` | `POST /v1/auth/guest` | 12 hours (fixed) | Browser-only spectator/co-pilot sessions. IP-bannable. |
 | Clerk session | Clerk SDK | Clerk-managed | When `CLERK_SECRET_KEY` / `CLERK_JWT_KEY` set; `requireAuth` falls through to `verifyToken`. |
 | dev bearer | Static `DEV_BEARER_SECRET` | n/a | Local dev only. Constant-time compared. |
 | dev open | None | n/a | Local dev only when `DEV_OPEN_AUTH=true`. |
@@ -24,7 +24,8 @@ All app-issued tokens are HS256 JWTs signed with `APP_JWT_SECRET`. The
 
 ```ts
 { userId: string,
-  tokenType: "clerk" | "plugin" | "guest",
+  tokenType: "clerk" | "plugin" | "guest" | "bridge",
+  role?, bridgeSessionIds?, authSource?,
   email?: string,
   displayName?: string,
   ip: string }
@@ -55,7 +56,7 @@ outside that file.
 | `controller` | Pilot capabilities + can be assigned to tower seats. Sees `TowerDesk`. |
 | `mod` | Controller capabilities + temp ban / mute / IP ban / report queue. |
 | `supermod` | Mod capabilities + permanent bans. |
-| `owner` | Everything, including grant/revoke roles. |
+| `owner` | Everything. `mod`+ can grant roles below their own (`POST /admin/role`); owner can grant up to `supermod`. The `owner:grant_role` capability is defined but reserved: no route checks it. |
 
 ### Owner immunity
 
@@ -124,7 +125,7 @@ a per-user override (currently not supported on purpose).
 | `mod:ban_perm`      |   |   |   |   | ✓ | ✓ |
 | `owner:grant_role`  |   |   |   |   |   | ✓ |
 
-> Verify against `capabilitiesFor` in `repository.ts` if you suspect drift.
+> Verify against `CAPS_BY_MIN_ROLE`/`capabilitiesFor` in `repository.ts` if you suspect drift.
 
 ## Mute
 
@@ -148,15 +149,14 @@ through it.
 `loadIpBan` runs **before every route**, including `/auth/guest`. A banned
 IP cannot mint a fresh guest token. The match is exact-string against
 `req.ip` (Express trust-proxy aware). To trust `X-Forwarded-For` from a
-load balancer, set `app.set('trust proxy', 1)` in `index.ts` (already
-done for one hop).
+load balancer, set `TRUST_PROXY` (default `loopback, linklocal, uniquelocal`; applied in `httpApp.ts`).
 
 ## Adding a new role
 
 1. Add it to the `Role` union in `repository.ts`.
 2. Add a rank in `ROLE_RANK` (gap-leave if you want; ordering is what
    matters).
-3. Add a row to the `capabilitiesFor` switch.
+3. Add a `[cap, minRole]` entry to `CAPS_BY_MIN_ROLE` in `repository.ts`.
 4. Update the dev-role mapping in `env.ts` if any old `.env.development`
    files reference the legacy name.
 5. Update this file's matrix.

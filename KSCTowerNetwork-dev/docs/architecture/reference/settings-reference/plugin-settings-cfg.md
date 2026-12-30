@@ -52,23 +52,23 @@ uses HTTPS and does not require an inbound UDP firewall rule. See
 | Key | Default | Notes |
 |---|---|---|
 | `pushToTalkKey` | `R` | KeyCode name. |
-| `skipTowerLogin` | `False` | If `True`, plugin runs as guest only (no login UI). |
+| `skipTowerLogin` | `False` | If `True`, no login UI and no bearer is sent (dev backends with `DEV_OPEN_AUTH` only). |
 | `rememberTowerEmail` | `True` | Pre-fills email field. |
 | `persistTowerSessionToken` | `True` | Save `plugin_session` JWT to `auth.cfg` via `TowerSecureStore`. |
-| `autoConnectDelaySeconds` | `2.5` | Delay before auto voice connect (seconds, clamped `0..60` at load). |
+| `autoConnectDelaySeconds` | `2.5` | (code default; `settings.example.cfg` ships `3`) Delay before auto voice connect (seconds, clamped `0..60` at load). |
 | `autoConnectVoiceListen` | `True` | Auto-open the PCM downlink at game start. |
 | `autoBridgeMicAfterListen` | `False` | Auto-arm PTT path after listen connects (rare). |
-| `blockChattererInFlight` | `False` | When `True`, Chatterer + ASET `ATC_*` clips stay muted for the entire Flight scene (`TowerChattererDuck`). When `False`, only PTT-based ducking applies. |
+| `blockChattererInFlight` | `True` | When `True`, Chatterer + ASET `ATC_*` clips stay muted for the entire Flight scene (`TowerChattererDuck`). When `False`, only PTT-based ducking applies. |
 
 ## Voice bridge auto-launch
 
 | Key | Default | Notes |
 |---|---|---|
-| `autoStartVoiceBridge` | `True` | |
+| `autoStartVoiceBridge` | `False` | Code default is `False`; `settings.example.cfg` ships `True`. |
 | `bridgeExecutable` | `GameData/KSCTowerNetwork/PluginData/bridge-runtime/start-bridge.cmd` | |
 | `bridgeWorkingDirectory` | `GameData/KSCTowerNetwork/PluginData/bridge-runtime` | |
 | `bridgeArguments` | empty | |
-| `bridgeEnv_*` | none | Each `bridgeEnv_KEY = VAL` becomes an env var on the spawned process. The runtime expects at least `bridgeEnv_BRIDGE_IDENTITY = ksp_bridge`. |
+| `bridgeEnv_*` | none | Only `bridgeEnv_PCM_HOST`, `_PCM_PORT`, `_CTL_HOST`, `_CTL_PORT` and `_BRIDGE_IDENTITY` are forwarded to the spawned bridge; other keys are ignored. The runtime expects at least `bridgeEnv_BRIDGE_IDENTITY = ksp_bridge`. |
 
 ## HullCam relay
 

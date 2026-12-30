@@ -87,7 +87,7 @@ Don't strip the `Authorization` header. Don't rewrite paths under `/v1`.
 
 ### MariaDB
 
-Schema is created automatically by `runMigrations()`. The user needs:
+Schema is created automatically by `initDbSchema()` at startup. The user needs:
 
 ```sql
 CREATE USER 'ksc_tower'@'%' IDENTIFIED BY '...';
@@ -196,7 +196,7 @@ Then in a browser:
 - Web SPA: pure static; redeploy whenever.
 - LiveKit: managed by provider.
 - Plugin/bridge: ship a new release ZIP. Old `auth.cfg` JWTs keep working
-  unless you rotated `APP_JWT_SECRET`.
+  until they expire (`APP_JWT_EXPIRES_IN_SECONDS`, default 7 days) or `APP_JWT_SECRET` changes.
 
 ## Things that will break players
 
